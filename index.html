@@ -4,108 +4,72 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Hichem Cheriet — Cours &amp; TDs Universitaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    /* =====================================================================
-       WARM PARCHMENT ACADEMIC DESIGN SYSTEM (SELF-CONTAINED CSS)
-       Ground: #F7F5F0 | Surface: #FCFBF8 | Ink: #132238
-       Sapphire Accent: #1E3A8A | Terracotta Highlight: #B45309
-       ===================================================================== */
     :root {
-      --bg-ground: #F7F5F0;
-      --bg-surface: #FCFBF8;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #EFECE4;
-      --ink-primary: #132238;
-      --ink-secondary: #334155;
-      --ink-muted: #64748B;
-      --accent-sapphire: #1E3A8A;
-      --accent-sapphire-hover: #172E6E;
-      --accent-sapphire-soft: #EFF4FF;
-      --accent-terracotta: #B45309;
-      --accent-terracotta-soft: #FEF3C7;
-      --accent-emerald: #047857;
-      --accent-emerald-soft: #ECFDF5;
-      --border-soft: #E2DDD2;
-      --border-strong: #CBD5E1;
+      --bg: #F7F5F0;
+      --surface: #FCFBF8;
+      --surface-alt: #F1EDE4;
+      --ink: #132238;
+      --muted: #526074;
+      --border: #E2DDD2;
+      --navy: #132238;
+      --sapphire: #1E3A8A;
+      --sapphire-bright: #1D4ED8;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: 'IBM Plex Sans Arabic', sans-serif;
       --shadow-sm: 0 1px 2px rgba(19, 34, 56, 0.05);
-      --shadow-md: 0 6px 18px -6px rgba(19, 34, 56, 0.08), 0 1px 3px rgba(19, 34, 56, 0.04);
-      --shadow-lg: 0 18px 40px -16px rgba(19, 34, 56, 0.18), 0 4px 12px rgba(19, 34, 56, 0.06);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 22px;
-      --radius-pill: 9999px;
-      --font-sans: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-arabic: 'Tahoma', 'Arial', 'Segoe UI', sans-serif;
-      --font-serif: Georgia, 'Times New Roman', serif;
+      --shadow-md: 0 8px 24px rgba(19, 34, 56, 0.06);
     }
 
-    *,
-    *::before,
-    *::after {
+    [dir="rtl"] {
+      font-family: var(--font-ar), var(--font-sans);
+    }
+
+    * {
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      min-height: 100vh;
-      background-color: var(--bg-ground);
-      background-image: radial-gradient(rgba(19, 34, 56, 0.06) 1px, transparent 1px);
-      background-size: 22px 22px;
-      color: var(--ink-primary);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(19, 34, 56, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 15px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    html[dir="rtl"] body {
-      font-family: var(--font-arabic);
+    [dir="rtl"] h1,
+    [dir="rtl"] h2,
+    [dir="rtl"] h3,
+    [dir="rtl"] .display-title {
+      font-family: var(--font-ar), var(--font-display);
     }
 
-    .serif-title {
-      font-family: var(--font-serif);
-      letter-spacing: -0.015em;
-    }
-
-    html[dir="rtl"] .serif-title {
-      font-family: var(--font-arabic);
-      letter-spacing: 0;
-    }
-
-    .tabular-num {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* =====================================================================
-       TOP NAVIGATION BAR
-       ===================================================================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(252, 251, 248, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-sm);
+      background: rgba(252, 251, 248, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
     .container {
-      width: 100%;
-      max-width: 1180px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 16px;
-      padding-right: 16px;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
     .topbar-inner {
@@ -114,56 +78,38 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 68px;
-      padding-top: 8px;
-      padding-bottom: 8px;
+      padding: 12px 0;
     }
 
-    .brand-block {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      padding: 4px 6px;
-      border-radius: var(--radius-md);
-      text-align: start;
-      color: inherit;
-    }
-
-    .brand-block:hover {
-      background: var(--bg-subtle);
     }
 
     .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--accent-sapphire), #132238);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--sapphire);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
       flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
     }
 
     .brand-title {
-      margin: 0;
-      font-size: 16px;
       font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.25;
+      font-size: 1rem;
+      color: var(--ink);
     }
 
-    .brand-subtitle {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--ink-muted);
-      line-height: 1.25;
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .topbar-actions {
@@ -173,272 +119,199 @@
       gap: 8px;
     }
 
-    .lang-switcher {
+    .lang-group {
       display: inline-flex;
-      align-items: center;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
       padding: 3px;
-      gap: 2px;
     }
 
     .lang-btn {
-      border: none;
+      border: 0;
       background: transparent;
-      color: var(--ink-secondary);
-      font-size: 12px;
+      color: var(--muted);
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .lang-btn:hover {
-      color: var(--ink-primary);
+      transition: all 0.15s ease;
     }
 
     .lang-btn.active {
-      background: var(--accent-sapphire);
-      color: #FFFFFF;
+      background: var(--sapphire);
+      color: #ffffff;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-soft);
-      background: var(--bg-card);
-      color: var(--ink-primary);
-      font-size: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 600;
+      padding: 8px 14px;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-      text-decoration: none;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
     }
 
     .btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--border-strong);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
+      border-color: var(--sapphire);
+      color: var(--sapphire);
     }
 
     .btn-primary {
-      background: var(--accent-sapphire);
-      border-color: var(--accent-sapphire);
-      color: #FFFFFF;
+      background: var(--sapphire-bright);
+      border-color: var(--sapphire-bright);
+      color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: var(--accent-sapphire-hover);
-      border-color: var(--accent-sapphire-hover);
+      background: var(--sapphire);
+      color: #ffffff;
     }
 
-    .btn-terracotta {
-      background: var(--accent-terracotta);
-      border-color: var(--accent-terracotta);
-      color: #FFFFFF;
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
     }
 
-    .btn-terracotta:hover {
-      background: #92400E;
-      border-color: #92400E;
-    }
-
-    .btn-edit-active {
-      background: var(--accent-terracotta-soft);
-      border-color: var(--accent-terracotta);
-      color: #92400E;
+    .btn-amber:hover {
+      background: #92400e;
+      color: #ffffff;
     }
 
     .btn-sm {
-      padding: 6px 11px;
-      font-size: 12px;
-      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
     }
 
-    .btn-danger-ghost {
-      background: transparent;
-      border-color: transparent;
-      color: #B91C1C;
-      padding: 5px 8px;
-      font-size: 12px;
+    .hero-wrap {
+      padding: 28px 0 12px;
     }
 
-    .btn-danger-ghost:hover {
-      background: #FEF2F2;
-      border-color: #FECACA;
-    }
-
-    /* =====================================================================
-       MAIN LAYOUT & EDIT MODE BANNER
-       ===================================================================== */
-    .main-content {
-      padding-top: 24px;
-      padding-bottom: 56px;
-    }
-
-    .edit-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--accent-terracotta-soft);
-      border: 1px solid #F59E0B;
-      color: #78350F;
-      padding: 12px 16px;
-      border-radius: var(--radius-lg);
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-
-    /* =====================================================================
-       HERO BANNER
-       ===================================================================== */
-    .hero-card {
-      background: linear-gradient(125deg, #132238 0%, #1E3A8A 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #101d30 0%, #1b3668 62%, #244785 100%);
+      color: #ffffff;
+      padding: 34px;
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 24px;
-      align-items: stretch;
-      margin-bottom: 24px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
     }
 
-    @media (max-width: 860px) {
-      .hero-card {
-        grid-template-columns: 1fr;
-        padding: 22px;
-      }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -70px;
+      top: -70px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
     }
 
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-block;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FDE68A;
-      font-size: 12px;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .hero-title {
-      margin: 0 0 10px;
-      font-size: 28px;
-      line-height: 1.2;
+    .display-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
       font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    @media (max-width: 600px) {
-      .hero-title {
-        font-size: 23px;
-      }
     }
 
     .hero-desc {
-      margin: 0 0 18px;
-      font-size: 14.5px;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 62ch;
+      margin: 0 0 20px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
+      max-width: 58ch;
     }
 
-    .quick-jump-row {
+    .hero-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .quick-jump-btn {
+    .hero-chip {
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      padding: 7px 13px;
-      border-radius: var(--radius-md);
-      font-size: 12.5px;
-      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .quick-jump-btn:hover {
+    .hero-chip:hover {
       background: rgba(255, 255, 255, 0.22);
-      border-color: #FDE68A;
     }
 
-    .hero-summary-box {
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow-md);
+    .hero-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
     }
 
-    .hero-summary-label {
-      font-size: 11px;
+    .hero-card-label {
+      font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin: 0 0 8px;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
-    .hero-meta-row {
+    .stat-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 13px;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
     }
 
-    .hero-meta-row:last-child {
-      border-bottom: none;
+    .stat-row:last-of-type {
+      border-bottom: 0;
     }
 
-    .hero-meta-key {
-      color: var(--ink-muted);
-    }
-
-    .hero-meta-val {
+    .stat-val {
       font-weight: 700;
-      color: var(--ink-primary);
-      text-align: end;
+      font-variant-numeric: tabular-nums;
+      color: var(--sapphire);
     }
 
-    /* =====================================================================
-       ANNOUNCEMENTS SECTION
-       ===================================================================== */
-    .section-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+    .section {
+      padding: 24px 0;
     }
 
-    .section-header {
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -448,77 +321,57 @@
     }
 
     .section-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
       margin: 0;
-      font-size: 19px;
       font-weight: 700;
-      color: var(--ink-primary);
     }
 
     .announcements-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
     }
 
-    .announcement-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-inline-start: 4px solid var(--accent-terracotta);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
     }
 
-    .announcement-top {
+    .ann-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      font-size: 11.5px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
     }
 
-    .announcement-tag {
-      background: var(--accent-terracotta-soft);
-      color: #92400E;
+    .badge-tag {
+      background: var(--amber-soft);
+      color: var(--amber);
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
     }
 
-    .announcement-date {
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .announcement-title {
-      margin: 6px 0 4px;
-      font-size: 14.5px;
+    .ann-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--ink-primary);
     }
 
-    .announcement-body {
+    .ann-body {
       margin: 0;
-      font-size: 13px;
-      color: var(--ink-secondary);
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    .edit-controls-inline {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-soft);
-    }
-
-    /* =====================================================================
-       FILTER & SEARCH BAR + MODULE TABS
-       ===================================================================== */
-    .toolbar-row {
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -527,2081 +380,1049 @@
       margin-bottom: 18px;
     }
 
-    .module-tabs {
+    .pill-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .module-tab {
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-soft);
-      background: var(--bg-card);
-      color: var(--ink-secondary);
-      font-size: 13px;
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .module-tab:hover {
-      border-color: var(--accent-sapphire);
-      color: var(--accent-sapphire);
+    .filter-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
     }
 
-    .module-tab.active {
-      background: var(--accent-sapphire);
-      border-color: var(--accent-sapphire);
-      color: #FFFFFF;
-    }
-
-    .search-filter-group {
+    .search-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      flex: 1 1 320px;
-      justify-content: flex-end;
     }
 
     .search-input {
-      flex: 1 1 200px;
-      min-width: 180px;
-      max-width: 320px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
       padding: 8px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--ink-primary);
-      font-size: 13px;
+      font-size: 0.88rem;
+      min-width: 230px;
     }
 
-    .search-input:focus {
-      outline: 2px solid rgba(30, 58, 138, 0.25);
-      border-color: var(--accent-sapphire);
-    }
-
-    .type-filter-pills {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      background: var(--bg-subtle);
-      padding: 3px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-soft);
-    }
-
-    .type-pill {
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-    }
-
-    .type-pill.active {
-      background: var(--bg-card);
-      color: var(--accent-sapphire);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* =====================================================================
-       MODULE BLOCK, COLLAPSIBLE CHAPTERS & RESOURCE CARDS
-       ===================================================================== */
     .module-block {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .module-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 12px;
     }
 
     .module-code {
-      display: inline-block;
-      font-size: 11.5px;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--accent-sapphire);
-      background: var(--accent-sapphire-soft);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+      color: var(--sapphire);
+      text-transform: uppercase;
     }
 
     .module-title {
-      margin: 0 0 4px;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .module-desc {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 2px 0 0;
     }
 
     .chapter-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       margin-bottom: 12px;
       overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
 
-    .chapter-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .chapter-trigger {
-      width: 100%;
+    .chapter-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      background: var(--bg-card);
-      border: none;
-      text-align: start;
+      padding: 16px 20px;
       cursor: pointer;
-      color: var(--ink-primary);
-      font-family: inherit;
-    }
-
-    .chapter-trigger:hover {
-      background: #FAF9F6;
-    }
-
-    .chapter-title-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      user-select: none;
     }
 
     .chapter-title {
-      font-size: 15px;
+      margin: 0;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--ink-primary);
     }
 
     .chapter-meta {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .chapter-chevron {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-sapphire);
-      transition: transform 0.15s ease;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .chapter-body {
-      padding: 0 16px 16px;
-      border-top: 1px solid var(--border-soft);
-      background: #FDFCFA;
+      padding: 0 20px 18px;
+      border-top: 1px solid var(--border);
     }
 
-    .chapter-summary {
-      margin: 12px 0;
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-
-    .resources-grid {
+    .res-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    .resource-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+    .res-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .resource-badge {
-      display: inline-block;
-      font-size: 11px;
+    .res-type {
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
       text-transform: uppercase;
+      color: var(--sapphire);
     }
 
-    .badge-cours {
-      background: var(--accent-sapphire-soft);
-      color: var(--accent-sapphire);
+    .res-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 2px;
     }
 
-    .badge-td {
-      background: var(--accent-terracotta-soft);
-      color: #92400E;
-    }
-
-    .badge-corrige {
-      background: var(--accent-emerald-soft);
-      color: var(--accent-emerald);
-    }
-
-    .resource-title {
-      margin: 6px 0 4px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .resource-note {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    .resource-actions {
+    .res-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--ink-muted);
-      font-size: 14px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-    }
-
-    /* =====================================================================
-       MODALS (PREVIEW MODAL, SYLLABUS MODAL, EDIT FORM MODAL)
-       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(19, 34, 56, 0.6);
-      display: flex;
+      background: rgba(19, 34, 56, 0.52);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      max-height: 88vh;
       overflow-y: auto;
     }
 
-    .modal-panel {
-      width: 100%;
-      max-width: 640px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
-      padding: 22px;
-      color: var(--ink-primary);
+    .field {
+      margin-bottom: 12px;
     }
 
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .modal-close {
-      border: 1px solid var(--border-soft);
-      background: var(--bg-card);
-      color: var(--ink-primary);
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-sm);
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .modal-close:hover {
-      background: var(--bg-subtle);
-    }
-
-    .preview-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 16px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .form-input,
-    .form-select,
-    .form-textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--ink-primary);
-      font-family: inherit;
-      font-size: 13.5px;
-    }
-
-    .form-textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    /* =====================================================================
-       TOAST NOTIFICATION & FOOTER
-       ===================================================================== */
-    .toast-bar {
-      position: fixed;
-      bottom: 20px;
-      inset-inline-end: 20px;
-      z-index: 80;
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      font-size: 13px;
+    .field label {
+      display: block;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
+      margin-bottom: 4px;
     }
 
-    .site-footer {
-      border-top: 1px solid var(--border-soft);
-      background: var(--bg-surface);
-      padding: 18px 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--ink);
     }
 
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 24px 0 40px;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- =====================================================================
-       TOP NAVIGATION BAR
-       ===================================================================== -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <button type="button" class="brand-block" onclick="scrollToTop()">
-        <span class="brand-badge">HC</span>
-        <span>
-          <span id="brandTitle" class="brand-title">Dr. Hichem Cheriet — Cours &amp; TDs</span>
-          <span id="brandSubtitle" class="brand-subtitle">Portail Pédagogique Universitaire</span>
-        </span>
-      </button>
+      <div class="brand">
+        <div class="brand-badge">HC</div>
+        <div>
+          <div class="brand-title" id="ui-brand-title">Dr. Hichem Cheriet — Cours &amp; TDs</div>
+          <div class="brand-sub" id="ui-brand-sub">Portail Pédagogique Universitaire</div>
+        </div>
+      </div>
 
       <div class="topbar-actions">
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" id="lang-fr" class="lang-btn active" onclick="setLanguage('fr')">FR</button>
-          <button type="button" id="lang-ar" class="lang-btn" onclick="setLanguage('ar')">العربية</button>
-          <button type="button" id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        <div class="lang-group" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-
-        <button type="button" id="syllabusBtn" class="btn btn-sm" onclick="openSyllabusModal()">
-          Syllabus &amp; Permanences
-        </button>
-
-        <button type="button" id="editModeBtn" class="btn btn-sm" onclick="toggleEditMode()" aria-pressed="false">
-          Mode Édition
-        </button>
+        <button type="button" class="btn" id="open-syllabus-btn">Syllabus &amp; Permanences</button>
+        <button type="button" class="btn" id="toggle-edit-btn">Mode Édition</button>
       </div>
     </div>
   </header>
 
-  <!-- =====================================================================
-       MAIN CONTENT
-       ===================================================================== -->
-  <main class="container main-content">
-    <!-- Edit Mode Banner (visible when Edit Mode is active) -->
-    <div id="editBanner" class="edit-banner hidden" role="status">
-      <span id="editBannerText">Mode Édition actif : vous pouvez ajouter ou modifier les annonces, chapitres et ressources.</span>
-      <button type="button" id="resetDataBtn" class="btn btn-sm" onclick="resetDemoData()">
-        Réinitialiser
-      </button>
-    </div>
-
-    <!-- Hero Banner -->
-    <section class="hero-card" aria-labelledby="heroTitle">
-      <div>
-        <div id="heroBadge" class="hero-pill">Année Universitaire · Licence &amp; Master</div>
-        <h1 id="heroTitle" class="hero-title serif-title">Dr. Hichem Cheriet — Cours &amp; TDs Universitaires</h1>
-        <p id="heroDesc" class="hero-desc">
-          Supports de cours, séries de travaux dirigés (TD) et corrigés organisés par chapitre pour vos modules d'Analyse des Données, Algorithmique et Traitement du Signal.
-        </p>
-        <div id="quickJumpRow" class="quick-jump-row"></div>
-      </div>
-
-      <aside class="hero-summary-box" aria-label="Aperçu des modules">
+  <main class="container">
+    <section class="hero-wrap">
+      <div class="hero">
         <div>
-          <p id="heroSummaryLabel" class="hero-summary-label">Aperçu Académique</p>
-          <div class="hero-meta-row">
-            <span id="metaProfLabel" class="hero-meta-key">Enseignant</span>
-            <span class="hero-meta-val">Dr. Hichem Cheriet</span>
-          </div>
-          <div class="hero-meta-row">
-            <span id="metaModulesLabel" class="hero-meta-key">Modules actifs</span>
-            <span id="metaModulesVal" class="hero-meta-val tabular-num">3</span>
-          </div>
-          <div class="hero-meta-row">
-            <span id="metaResourcesLabel" class="hero-meta-key">Documents</span>
-            <span id="metaResourcesVal" class="hero-meta-val tabular-num">0</span>
-          </div>
-          <div class="hero-meta-row">
-            <span id="metaHoursLabel" class="hero-meta-key">Permanences</span>
-            <span id="metaHoursVal" class="hero-meta-val">Mar 14:00–16:00</span>
-          </div>
+          <div class="hero-pill" id="ui-hero-pill">Année Universitaire · Licence &amp; Master</div>
+          <h1 class="display-title" id="ui-hero-title">Dr. Hichem Cheriet — Cours &amp; TDs Universitaires</h1>
+          <p class="hero-desc" id="ui-hero-desc">
+            Retrouvez les supports de cours, séries de travaux dirigés (TD) et corrigés organisés par chapitre pour l’Analyse des Données, l’Algorithmique et le Traitement du Signal.
+          </p>
+          <div class="hero-chips" id="hero-module-chips"></div>
         </div>
-        <button type="button" id="heroSyllabusCta" class="btn btn-primary btn-sm" onclick="openSyllabusModal()">
-          Consulter le Syllabus &amp; Horaires
-        </button>
-      </aside>
-    </section>
 
-    <!-- Announcements Section -->
-    <section id="announcementsSection" class="section-card" aria-labelledby="announcementsTitle">
-      <div class="section-header">
-        <h2 id="announcementsTitle" class="section-title serif-title">Annonces récentes</h2>
-        <button type="button" id="addAnnouncementBtn" class="btn btn-terracotta btn-sm hidden" onclick="openAnnouncementModal(null)">
-          + Nouvelle annonce
-        </button>
-      </div>
-      <div id="announcementsList" class="announcements-grid"></div>
-    </section>
-
-    <!-- Filter & Search Bar + Module Selector -->
-    <section aria-label="Filtres et modules">
-      <div class="toolbar-row">
-        <div id="moduleTabs" class="module-tabs" role="tablist" aria-label="Modules"></div>
-
-        <div class="search-filter-group">
-          <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="Rechercher un chapitre, TD, corrigé..."
-            oninput="handleSearchInput(this.value)"
-            aria-label="Rechercher"
-          />
-          <div id="typeFilterPills" class="type-filter-pills" role="group" aria-label="Type de document">
-            <button type="button" data-type="all" class="type-pill active" onclick="setTypeFilter('all')">Tous</button>
-            <button type="button" data-type="cours" class="type-pill" onclick="setTypeFilter('cours')">Cours</button>
-            <button type="button" data-type="td" class="type-pill" onclick="setTypeFilter('td')">TD</button>
-            <button type="button" data-type="corrige" class="type-pill" onclick="setTypeFilter('corrige')">Corrigé</button>
+        <aside class="hero-card">
+          <div class="hero-card-label" id="ui-stats-label">APERÇU ACADÉMIQUE</div>
+          <div class="stat-row">
+            <span id="ui-stat-teacher-k">Enseignant</span>
+            <span class="stat-val">Dr. Hichem Cheriet</span>
           </div>
+          <div class="stat-row">
+            <span id="ui-stat-modules-k">Modules actifs</span>
+            <span class="stat-val" id="stat-modules-val">3</span>
+          </div>
+          <div class="stat-row">
+            <span id="ui-stat-docs-k">Documents</span>
+            <span class="stat-val" id="stat-docs-val">0</span>
+          </div>
+          <div class="stat-row">
+            <span id="ui-stat-hours-k">Permanences</span>
+            <span class="stat-val" id="ui-stat-hours-v">Mar 14:00–16:00</span>
+          </div>
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn btn-primary" style="width: 100%; justify-content: center;" id="hero-syllabus-btn">
+              Consulter le Syllabus &amp; Horaires
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title" id="ui-ann-heading">Annonces récentes</h2>
+        <button type="button" class="btn btn-amber btn-sm" id="add-ann-btn" style="display: none;">+ Nouvelle annonce</button>
+      </div>
+      <div class="announcements-grid" id="announcements-list"></div>
+    </section>
+
+    <section class="section">
+      <div class="filter-bar">
+        <div class="pill-group" id="module-filter-pills"></div>
+        <div class="search-controls">
+          <input type="search" class="search-input" id="search-input" placeholder="Rechercher un chapitre, TD, corrigé..." />
+          <div class="pill-group" id="type-filter-pills"></div>
         </div>
       </div>
 
-      <!-- Modules Container -->
-      <div id="modulesContainer"></div>
+      <div id="modules-container"></div>
     </section>
   </main>
 
-  <!-- =====================================================================
-       FOOTER
-       ===================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span id="footerLeft">Dr. Hichem Cheriet — Portail des Cours &amp; TDs</span>
-      <span id="footerRight">FR · العربية · EN — Supports pédagogiques universitaires</span>
+  <footer class="footer">
+    <div class="container" id="ui-footer-text">
+      Dr. Hichem Cheriet — Espace Pédagogique Universitaire · Cours, Fiches TD &amp; Corrigés
     </div>
   </footer>
 
-  <!-- =====================================================================
-       MODAL 1: RESOURCE PREVIEW MODAL
-       ===================================================================== -->
-  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <span id="previewBadge" class="resource-badge badge-cours">COURS</span>
-          <h3 id="previewModalTitle" class="modal-title" style="margin-top: 6px;">Aperçu du document</h3>
+  <!-- Auth / Edit Email Modal -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-box">
+      <h3 style="margin-top: 0;" id="auth-modal-title">Accès Enseignant</h3>
+      <p style="color: var(--muted); font-size: 0.9rem;" id="auth-modal-desc">
+        Entrez votre adresse e-mail autorisée pour activer le mode édition.
+      </p>
+      <form id="auth-form">
+        <div class="field">
+          <label for="auth-email-input" id="auth-email-label">Adresse e-mail</label>
+          <input type="email" id="auth-email-input" required placeholder="name@example.com" />
         </div>
-        <button type="button" class="modal-close" onclick="closePreviewModal()" aria-label="Fermer">&times;</button>
-      </div>
-      <div class="preview-box">
-        <p id="previewModuleChapter" style="margin: 0 0 8px; font-weight: 700; color: var(--ink-primary);"></p>
-        <p id="previewDescription" style="margin: 0 0 12px;"></p>
-        <p id="previewUrlLabel" style="margin: 0; font-size: 12px; color: var(--ink-muted); word-break: break-all;"></p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="previewCloseBtn" class="btn" onclick="closePreviewModal()">Fermer</button>
-        <a id="previewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Ouvrir le document
-        </a>
-      </div>
+        <div id="auth-error" style="color: #b91c1c; font-size: 0.84rem; margin-bottom: 10px; display: none;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn" id="close-auth-btn">Annuler</button>
+          <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 2: SYLLABUS & OFFICE HOURS MODAL
-       ===================================================================== -->
-  <div id="syllabusModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syllabusModalTitle">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="syllabusModalTitle" class="modal-title serif-title">Syllabus &amp; Permanences</h3>
-        <button type="button" class="modal-close" onclick="closeSyllabusModal()" aria-label="Fermer">&times;</button>
+  <!-- Syllabus Modal -->
+  <div class="modal-backdrop" id="syllabus-modal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="margin: 0;" id="syllabus-modal-title">Syllabus &amp; Permanences</h3>
+        <button type="button" class="btn btn-sm" id="close-syllabus-btn">✕</button>
       </div>
-      <div id="syllabusModalBody" class="preview-box" style="margin-bottom: 0;"></div>
-      <div class="modal-footer">
-        <button type="button" id="syllabusCloseBtn" class="btn btn-primary" onclick="closeSyllabusModal()">Fermer</button>
-      </div>
+      <div id="syllabus-modal-body" style="color: var(--muted); font-size: 0.94rem;"></div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 3: ANNOUNCEMENT CREATE / EDIT MODAL
-       ===================================================================== -->
-  <div id="announcementModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="announcementModalTitle" class="modal-title">Annonce</h3>
-        <button type="button" class="modal-close" onclick="closeAnnouncementModal()" aria-label="Fermer">&times;</button>
-      </div>
-      <form id="announcementForm" onsubmit="saveAnnouncement(event)" class="form-grid">
-        <input type="hidden" id="annEditId" />
-        <div class="form-field">
-          <label for="annTagInput" id="annTagLabel" class="form-label">Catégorie</label>
-          <input type="text" id="annTagInput" class="form-input" required placeholder="Ex: TD / Examen" />
-        </div>
-        <div class="form-field">
-          <label for="annDateInput" id="annDateLabel" class="form-label">Date</label>
-          <input type="text" id="annDateInput" class="form-input" required placeholder="Ex: 30 Nov 2026" />
-        </div>
-        <div class="form-field">
-          <label for="annTitleInput" id="annTitleLabel" class="form-label">Titre</label>
-          <input type="text" id="annTitleInput" class="form-input" required />
-        </div>
-        <div class="form-field">
-          <label for="annBodyInput" id="annBodyLabel" class="form-label">Message</label>
-          <textarea id="annBodyInput" class="form-textarea" required></textarea>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" onclick="closeAnnouncementModal()">Annuler</button>
+  <!-- Generic Form Modal -->
+  <div class="modal-backdrop" id="form-modal">
+    <div class="modal-box">
+      <h3 style="margin-top: 0;" id="form-modal-title">Édition</h3>
+      <form id="dynamic-form">
+        <div id="form-fields"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+          <button type="button" class="btn" id="cancel-form-btn">Annuler</button>
           <button type="submit" class="btn btn-primary">Enregistrer</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 4: CHAPTER CREATE / EDIT MODAL
-       ===================================================================== -->
-  <div id="chapterModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="chapterModalTitle">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="chapterModalTitle" class="modal-title">Chapitre</h3>
-        <button type="button" class="modal-close" onclick="closeChapterModal()" aria-label="Fermer">&times;</button>
-      </div>
-      <form id="chapterForm" onsubmit="saveChapter(event)" class="form-grid">
-        <input type="hidden" id="chapModuleId" />
-        <input type="hidden" id="chapEditId" />
-        <div class="form-field">
-          <label for="chapTitleInput" id="chapTitleLabel" class="form-label">Titre du chapitre</label>
-          <input type="text" id="chapTitleInput" class="form-input" required />
-        </div>
-        <div class="form-field">
-          <label for="chapSummaryInput" id="chapSummaryLabel" class="form-label">Résumé / Objectifs</label>
-          <textarea id="chapSummaryInput" class="form-textarea" required></textarea>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" onclick="closeChapterModal()">Annuler</button>
-          <button type="submit" class="btn btn-primary">Enregistrer</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 5: RESOURCE CREATE / EDIT MODAL
-       ===================================================================== -->
-  <div id="resourceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="resourceModalTitle" class="modal-title">Ressource pédagogique</h3>
-        <button type="button" class="modal-close" onclick="closeResourceModal()" aria-label="Fermer">&times;</button>
-      </div>
-      <form id="resourceForm" onsubmit="saveResource(event)" class="form-grid">
-        <input type="hidden" id="resModuleId" />
-        <input type="hidden" id="resChapterId" />
-        <input type="hidden" id="resEditId" />
-        <div class="form-field">
-          <label for="resTypeSelect" id="resTypeLabel" class="form-label">Type de support</label>
-          <select id="resTypeSelect" class="form-select">
-            <option value="cours">Cours (PDF)</option>
-            <option value="td">TD (Fiche d'exercices)</option>
-            <option value="corrige">Corrigé</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="resTitleInput" id="resTitleLabel" class="form-label">Titre du document</label>
-          <input type="text" id="resTitleInput" class="form-input" required />
-        </div>
-        <div class="form-field">
-          <label for="resNoteInput" id="resNoteLabel" class="form-label">Description courte</label>
-          <input type="text" id="resNoteInput" class="form-input" required />
-        </div>
-        <div class="form-field">
-          <label for="resUrlInput" id="resUrlLabel" class="form-label">Lien (Google Drive / PDF)</label>
-          <input type="text" id="resUrlInput" class="form-input" value="https://drive.google.com" required />
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" onclick="closeResourceModal()">Annuler</button>
-          <button type="submit" class="btn btn-primary">Enregistrer</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toastBar" class="toast-bar hidden" role="status" aria-live="polite"></div>
-
-  <!-- =====================================================================
-       APPLICATION JAVASCRIPT (SAFE, ERROR-GUARDED, TRILINGUAL)
-       ===================================================================== -->
   <script>
-    (function () {
-      'use strict';
+    // Replace this with your own email address so only you can unlock Edit Mode
+    const AUTHORIZED_EDITOR_EMAIL = "hichem.cheriet@example.com";
 
-      /* -------------------------------------------------------------------
-         INITIAL TRILINGUAL DATA (FRENCH, ARABIC RTL, ENGLISH)
-         ------------------------------------------------------------------- */
-      function createInitialData() {
-        return {
-          fr: {
-            ui: {
-              brandTitle: 'Dr. Hichem Cheriet — Cours & TDs',
-              brandSubtitle: 'Portail Pédagogique Universitaire',
-              syllabusBtn: 'Syllabus & Permanences',
-              editModeOff: 'Mode Édition',
-              editModeOn: 'Édition Active',
-              editBannerText: 'Mode Édition actif : ajoutez, modifiez ou supprimez des annonces, chapitres et ressources.',
-              resetBtn: 'Réinitialiser',
-              heroBadge: 'Année Universitaire · Licence & Master',
-              heroTitle: 'Dr. Hichem Cheriet — Cours & TDs Universitaires',
-              heroDesc: "Retrouvez les supports de cours, séries de travaux dirigés (TD) et corrigés organisés par chapitre pour l'Analyse des Données, l'Algorithmique et le Traitement du Signal.",
-              heroSummaryLabel: 'Aperçu Académique',
-              metaProfLabel: 'Enseignant',
-              metaModulesLabel: 'Modules actifs',
-              metaResourcesLabel: 'Documents',
-              metaHoursLabel: 'Permanences',
-              metaHoursVal: 'Mar 14:00–16:00',
-              heroSyllabusCta: 'Consulter le Syllabus & Horaires',
-              allModulesTab: 'Tous les modules',
-              searchPlaceholder: 'Rechercher un chapitre, TD, corrigé...',
-              filterAll: 'Tous',
-              filterCours: 'Cours',
-              filterTd: 'TD',
-              filterCorrige: 'Corrigé',
-              announcementsTitle: 'Annonces récentes',
-              addAnnouncementBtn: '+ Nouvelle annonce',
-              addChapterBtn: '+ Ajouter un chapitre',
-              addResourceBtn: '+ Ressource',
-              previewBtn: 'Aperçu',
-              editBtn: 'Modifier',
-              deleteBtn: 'Supprimer',
-              expandAll: 'Ouvrir',
-              collapseAll: 'Réduire',
-              chaptersWord: 'chapitres',
-              resourcesWord: 'documents',
-              emptyResult: 'Aucun contenu ne correspond aux filtres ou à la recherche actuelle.',
-              footerLeft: 'Dr. Hichem Cheriet — Portail des Cours & TDs',
-              footerRight: 'FR · العربية · EN — Supports pédagogiques universitaires',
-              badgeLabels: { cours: 'COURS', td: 'TD', corrige: 'CORRIGÉ' },
-              syllabusTitle: 'Syllabus & Permanences — Dr. Hichem Cheriet',
-              syllabusContent: [
-                '<strong>Permanences &amp; Accueil étudiants :</strong> Mardi de 14h00 à 16h00 (Département d\'Informatique, Bureau 204).',
-                '<strong>Évaluation :</strong> Contrôle continu (40% : fiches de TD, exercices en séance et interrogations) + Examen final (60%).',
-                '<strong>Organisation :</strong> Chaque chapitre associe le support de cours, la fiche de TD correspondante et son corrigé détaillé.'
-              ],
-              toastSaved: 'Modifications enregistrées.',
-              toastDeleted: 'Élément supprimé.',
-              toastReset: 'Données initiales restaurées.'
+    const I18N = {
+      fr: {
+        brandTitle: "Dr. Hichem Cheriet — Cours & TDs",
+        brandSub: "Portail Pédagogique Universitaire",
+        syllabusBtn: "Syllabus & Permanences",
+        editOff: "Mode Édition",
+        editOn: "Édition Active (Verrouiller)",
+        heroPill: "Année Universitaire · Licence & Master",
+        heroTitle: "Dr. Hichem Cheriet — Cours & TDs Universitaires",
+        heroDesc: "Retrouvez les supports de cours, séries de travaux dirigés (TD) et corrigés organisés par chapitre pour l’Analyse des Données, l’Algorithmique et le Traitement du Signal.",
+        statsLabel: "APERÇU ACADÉMIQUE",
+        statTeacher: "Enseignant",
+        statModules: "Modules actifs",
+        statDocs: "Documents",
+        statHours: "Permanences",
+        statHoursVal: "Mar 14:00–16:00",
+        heroSyllabusBtn: "Consulter le Syllabus & Horaires",
+        annHeading: "Annonces récentes",
+        addAnn: "+ Nouvelle annonce",
+        allModules: "Tous les modules",
+        searchPlaceholder: "Rechercher un chapitre, TD, corrigé...",
+        typeAll: "Tous",
+        typeCours: "Cours",
+        typeTd: "TD",
+        typeCorrige: "Corrigé",
+        expandAll: "Ouvrir",
+        collapseAll: "Réduire",
+        addChapter: "+ Ajouter un chapitre",
+        addRes: "+ Ressource",
+        editBtn: "Modifier",
+        deleteBtn: "Supprimer",
+        openBtn: "Ouvrir",
+        footer: "Dr. Hichem Cheriet — Espace Pédagogique Universitaire · Cours, Fiches TD & Corrigés",
+        authTitle: "Accès Enseignant",
+        authDesc: "Entrez l’adresse e-mail autorisée pour déverrouiller le mode édition.",
+        authError: "Cette adresse e-mail n’est pas autorisée à modifier le site.",
+        syllabusTitle: "Syllabus & Permanences",
+        syllabusHtml: "<p><strong>Permanences :</strong> Mardi de 14h00 à 16h00 (ou sur rendez-vous par courriel).</p><p><strong>Modalités d’évaluation :</strong> Contrôle continu (TD / interrogations) et examen final écrit.</p><p><strong>Conseil :</strong> Préparez les fiches de TD avant chaque séance dirigée.</p>"
+      },
+      ar: {
+        brandTitle: "د. هشام شريط — الدروس والأعمال الموجهة",
+        brandSub: "البوابة البيداغوجية الجامعية",
+        syllabusBtn: "البرنامج والساعات المكتبية",
+        editOff: "وضع التحرير",
+        editOn: "التحرير مفعل (إغلاق)",
+        heroPill: "السنة الجامعية · الليسانس والماستر",
+        heroTitle: "د. هشام شريط — الدروس والأعمال الموجهة الجامعية",
+        heroDesc: "اطلع على مطبوعات الدروس وسلاسل الأعمال الموجهة (TD) والحلول النموذجية منظمة حسب الفصول في تحليل البيانات، الخوارزميات وهياكل البيانات، ومعالجة الإشارة.",
+        statsLabel: "نظرة أكاديمية",
+        statTeacher: "الأستاذ",
+        statModules: "المقاييس النشطة",
+        statDocs: "الوثائق",
+        statHours: "الاستقبال",
+        statHoursVal: "الثلاثاء 14:00–16:00",
+        heroSyllabusBtn: "الاطلاع على البرنامج والتوقيت",
+        annHeading: "الإعلانات الحديثة",
+        addAnn: "+ إعلان جديد",
+        allModules: "كل المقاييس",
+        searchPlaceholder: "ابحث عن فصل، سلسلة TD، أو تصحيح...",
+        typeAll: "الكل",
+        typeCours: "درس",
+        typeTd: "TD",
+        typeCorrige: "تصحيح",
+        expandAll: "فتح الكل",
+        collapseAll: "طي الكل",
+        addChapter: "+ إضافة فصل",
+        addRes: "+ إضافة وثيقة",
+        editBtn: "تعديل",
+        deleteBtn: "حذف",
+        openBtn: "فتح",
+        footer: "د. هشام شريط — الفضاء البيداغوجي الجامعي · الدروس والأعمال الموجهة والحلول",
+        authTitle: "دخول الأستاذ",
+        authDesc: "أدخل البريد الإلكتروني المعتمد لتفعيل وضع التحرير.",
+        authError: "هذا البريد الإلكتروني غير مخول لتعديل الموقع.",
+        syllabusTitle: "البرنامج والساعات المكتبية",
+        syllabusHtml: "<p><strong>ساعات الاستقبال:</strong> الثلاثاء من 14:00 إلى 16:00 (أو عبر البريد الإلكتروني).</p><p><strong>التقييم:</strong> المراقبة المستمرة (الأعمال الموجهة والاستجوابات) والامتحان النهائي.</p><p><strong>إرشاد:</strong> يُنصح بمحاولة حل سلاسل TD قبل حصة الأعمال الموجهة.</p>"
+      },
+      en: {
+        brandTitle: "Dr. Hichem Cheriet — Courses & TDs",
+        brandSub: "University Teaching Portal",
+        syllabusBtn: "Syllabus & Office Hours",
+        editOff: "Edit Mode",
+        editOn: "Editing Active (Lock)",
+        heroPill: "Academic Year · Undergraduate & Graduate",
+        heroTitle: "Dr. Hichem Cheriet — University Courses & TDs",
+        heroDesc: "Access lecture notes, problem sets (TD sheets), and solutions organized by chapter across Data Analysis, Algorithms & Data Structures, and Signal Processing.",
+        statsLabel: "ACADEMIC OVERVIEW",
+        statTeacher: "Instructor",
+        statModules: "Active Modules",
+        statDocs: "Resources",
+        statHours: "Office Hours",
+        statHoursVal: "Tue 14:00–16:00",
+        heroSyllabusBtn: "View Syllabus & Schedule",
+        annHeading: "Recent Announcements",
+        addAnn: "+ New Announcement",
+        allModules: "All Modules",
+        searchPlaceholder: "Search a chapter, TD sheet, solution...",
+        typeAll: "All",
+        typeCours: "Lecture",
+        typeTd: "TD",
+        typeCorrige: "Solution",
+        expandAll: "Expand",
+        collapseAll: "Collapse",
+        addChapter: "+ Add Chapter",
+        addRes: "+ Resource",
+        editBtn: "Edit",
+        deleteBtn: "Delete",
+        openBtn: "Open",
+        footer: "Dr. Hichem Cheriet — University Teaching Portal · Lectures, TD Sheets & Solutions",
+        authTitle: "Instructor Access",
+        authDesc: "Enter your authorized email address to unlock Edit Mode.",
+        authError: "This email address is not authorized to edit the site.",
+        syllabusTitle: "Syllabus & Office Hours",
+        syllabusHtml: "<p><strong>Office Hours:</strong> Tuesdays 14:00–16:00 (or by email appointment).</p><p><strong>Grading:</strong> Continuous assessment (TDs & quizzes) plus final written exam.</p><p><strong>Tip:</strong> Attempt TD exercises ahead of each tutorial session.</p>"
+      }
+    };
+
+    const INITIAL_STATE = {
+      lang: "fr",
+      // Always defaults to false so students only see a read-only portal
+      editMode: false,
+      selectedModule: "ALL",
+      selectedType: "ALL",
+      searchQuery: "",
+      announcements: [
+        {
+          id: "ann-1",
+          tag: "TD & Corrigé",
+          date: "30 Nov 2026",
+          title: "Fiche TD n°3 (ACP & Clustering) et corrigé TD n°2 disponibles",
+          body: "Les exercices d’application sur la réduction de dimension et la classification hiérarchique sont en ligne dans le module Analyse des Données."
+        },
+        {
+          id: "ann-2",
+          tag: "Permanence",
+          date: "27 Nov 2026",
+          title: "Séance de questions-réponses avant l’interrogation",
+          body: "Une permanence supplémentaire est ouverte mardi à 14h00 pour réviser les arbres binaires, la complexité et la transformée de Fourier."
+        }
+      ],
+      modules: [
+        {
+          id: "mod-ad",
+          code: "MOD-AD301",
+          title: "Analyse des Données",
+          chapters: [
+            {
+              id: "ch-ad-1",
+              title: "Chapitre 1 : Statistiques descriptives & Analyse en Composantes Principales (ACP)",
+              summary: "Matrices de covariance, valeurs propres, inertie et interprétation des axes factoriels.",
+              open: true,
+              resources: [
+                { id: "r-1", type: "cours", name: "Cours 01 — Introduction à l’ACP (PDF)", url: "#cours-acp" },
+                { id: "r-2", type: "td", name: "Fiche TD n°1 — ACP sur données quantitatives", url: "#td-acp-1" },
+                { id: "r-3", type: "corrige", name: "Corrigé TD n°1 — Détails et interprétation", url: "#corr-acp-1" }
+              ]
             },
-            announcements: [
-              {
-                id: 'ann-1',
-                tag: 'TD & Corrigé',
-                date: '30 Nov 2026',
-                title: 'Fiche TD n°3 (ACP & Clustering) et corrigé TD n°2 disponibles',
-                body: 'Les exercices d\'application sur la réduction de dimension et la classification hiérarchique sont en ligne dans le module Analyse des Données.'
-              },
-              {
-                id: 'ann-2',
-                tag: 'Permanence',
-                date: '27 Nov 2026',
-                title: 'Séance de questions-réponses avant l\'interrogation',
-                body: 'Une permanence supplémentaire est ouverte mardi à 14h00 pour réviser les arbres binaires, la complexité et la transformée de Fourier.'
-              }
-            ],
-            modules: [
-              {
-                id: 'data-analysis',
-                code: 'MOD-AD301',
-                title: 'Analyse des Données',
-                description: 'Statistique exploratoire, Analyse en Composantes Principales (ACP), classification automatique et réduction de dimension.',
-                chapters: [
-                  {
-                    id: 'ad-ch1',
-                    title: 'Chapitre 1 : Statistiques descriptives multivariées & distances',
-                    summary: 'Matrices de variance-covariance, corrélation, centrage-réduction et distances euclidienne / de Mahalanobis.',
-                    expanded: true,
-                    resources: [
-                      {
-                        id: 'r-ad1',
-                        type: 'cours',
-                        title: 'Cours 01 — Données multivariées & métriques',
-                        note: 'Support complet (PDF · 28 diapositives)',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad2',
-                        type: 'td',
-                        title: 'Fiche TD 01 — Calcul matriciel & distances',
-                        note: 'Série de 4 exercices progressifs',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad3',
-                        type: 'corrige',
-                        title: 'Corrigé TD 01 — Solutions détaillées',
-                        note: 'Rédaction pas à pas et remarques d\'examen',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  },
-                  {
-                    id: 'ad-ch2',
-                    title: 'Chapitre 2 : Analyse en Composantes Principales (ACP)',
-                    summary: 'Valeurs propres, vecteurs propres, inertie expliquée, cercle des corrélations et interprétation des axes.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-ad4',
-                        type: 'cours',
-                        title: 'Cours 02 — Fondements de l\'ACP',
-                        note: 'Décomposition spectrale et projection factorielle',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad5',
-                        type: 'td',
-                        title: 'Fiche TD 02 — Étude d\'un tableau individus × variables',
-                        note: 'Applications numériques et interprétation',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: 'algorithms',
-                code: 'MOD-ASD202',
-                title: 'Algorithmique & Structures de Données',
-                description: 'Analyse de complexité, récursivité, structures linéaires et arborescentes, graphes et algorithmes fondamentaux.',
-                chapters: [
-                  {
-                    id: 'algo-ch1',
-                    title: 'Chapitre 1 : Complexité algorithmique & récursivité',
-                    summary: 'Notations asymptotiques O, Θ, Ω, équations de récurrence et conception d\'algorithmes récursifs.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-al1',
-                        type: 'cours',
-                        title: 'Cours 01 — Complexité & récurrence',
-                        note: 'Méthodes d\'analyse et exemples types',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al2',
-                        type: 'td',
-                        title: 'Fiche TD 01 — Complexité et suites récurrentes',
-                        note: 'Exercices corrigés en séance de TD',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al3',
-                        type: 'corrige',
-                        title: 'Corrigé TD 01 — Complexité & récurrence',
-                        note: 'Corrigé détaillé avec variantes',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  },
-                  {
-                    id: 'algo-ch2',
-                    title: 'Chapitre 2 : Arbres binaires, tas & parcours de graphes',
-                    summary: 'Parcours en largeur (BFS), parcours en profondeur (DFS), arbres binaires de recherche et files de priorité.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-al4',
-                        type: 'cours',
-                        title: 'Cours 02 — Arbres et graphes',
-                        note: 'Représentations et algorithmes de parcours',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al5',
-                        type: 'td',
-                        title: 'Fiche TD 02 — Parcours BFS/DFS & ABR',
-                        note: 'Série d\'exercices d\'entraînement',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: 'signal-processing',
-                code: 'MOD-TDS304',
-                title: 'Traitement du Signal',
-                description: 'Signaux déterministes et aléatoires, échantillonnage, séries et transformée de Fourier, filtrage linéaire invariant.',
-                chapters: [
-                  {
-                    id: 'sig-ch1',
-                    title: 'Chapitre 1 : Signaux, systèmes LTI & convolution',
-                    summary: 'Linéarité, invariance temporelle, réponse impulsionnelle et produit de convolution continu et discret.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-si1',
-                        type: 'cours',
-                        title: 'Cours 01 — Systèmes LTI et convolution',
-                        note: 'Propriétés fondamentales des systèmes',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-si2',
-                        type: 'td',
-                        title: 'Fiche TD 01 — Calcul de convolution',
-                        note: 'Exercices graphiques et analytiques',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-si3',
-                        type: 'corrige',
-                        title: 'Corrigé TD 01 — Systèmes LTI',
-                        note: 'Correction complète étape par étape',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          ar: {
-            ui: {
-              brandTitle: 'د. هشام شريط — الدروس والأعمال الموجهة',
-              brandSubtitle: 'البوابة البيداغوجية الجامعية',
-              syllabusBtn: 'المقرر ومواعيد الاستقبال',
-              editModeOff: 'وضع التحرير',
-              editModeOn: 'التحرير نشط',
-              editBannerText: 'وضع التحرير نشط: يمكنك إضافة أو تعديل أو حذف الإعلانات والفصول والموارد التعليمية.',
-              resetBtn: 'إعادة الضبط',
-              heroBadge: 'السنة الجامعية · الليسانس والماستر',
-              heroTitle: 'د. هشام شريط — الدروس والأعمال الموجهة الجامعية',
-              heroDesc: 'تجدون هنا دعائم الدروس وسلاسل الأعمال الموجهة (TD) والحلول منظمة حسب الفصول لمقاييس تحليل البيانات والخوارزميات وهياكل البيانات ومعالجة الإشارة.',
-              heroSummaryLabel: 'ملخص أكاديمي',
-              metaProfLabel: 'الأستاذ',
-              metaModulesLabel: 'المقاييس النشطة',
-              metaResourcesLabel: 'الملفات',
-              metaHoursLabel: 'الاستقبال',
-              metaHoursVal: 'الثلاثاء 14:00–16:00',
-              heroSyllabusCta: 'عرض المقرر ومواعيد الاستقبال',
-              allModulesTab: 'جميع المقاييس',
-              searchPlaceholder: 'ابحث عن فصل، عمل موجه، أو حل...',
-              filterAll: 'الكل',
-              filterCours: 'الدروس',
-              filterTd: 'أعمال موجهة',
-              filterCorrige: 'الحلول',
-              announcementsTitle: 'الإعلانات الحديثة',
-              addAnnouncementBtn: '+ إعلان جديد',
-              addChapterBtn: '+ إضافة فصل',
-              addResourceBtn: '+ مورد جديد',
-              previewBtn: 'معاينة',
-              editBtn: 'تعديل',
-              deleteBtn: 'حذف',
-              expandAll: 'فتح الكل',
-              collapseAll: 'طي الكل',
-              chaptersWord: 'فصول',
-              resourcesWord: 'ملفات',
-              emptyResult: 'لا توجد نتائج مطابقة للبحث أو الفلاتر الحالية.',
-              footerLeft: 'د. هشام شريط — بوابة الدروس والأعمال الموجهة',
-              footerRight: 'FR · العربية · EN — دعائم بيداغوجية جامعية',
-              badgeLabels: { cours: 'درس', td: 'عمل موجه', corrige: 'حل' },
-              syllabusTitle: 'المقرر ومواعيد الاستقبال — د. هشام شريط',
-              syllabusContent: [
-                '<strong>مواعيد الاستقبال:</strong> الثلاثاء من 14:00 إلى 16:00 (قسم الإعلام الآلي، مكتب 204).',
-                '<strong>التقييم:</strong> المراقبة المستمرة (40%: سلاسل الأعمال الموجهة والاختبارات القصيرة) + الامتحان النهائي (60%).',
-                '<strong>التنظيم:</strong> يضم كل فصل دعامة الدرس وسلسلة الأعمال الموجهة وحلها المفصل.'
-              ],
-              toastSaved: 'تم حفظ التغييرات.',
-              toastDeleted: 'تم حذف العنصر.',
-              toastReset: 'تمت استعادة البيانات الأولية.'
+            {
+              id: "ch-ad-2",
+              title: "Chapitre 2 : Classification automatique & Clustering",
+              summary: "K-moyennes, distances et classification ascendante hiérarchique (CAH).",
+              open: false,
+              resources: [
+                { id: "r-4", type: "cours", name: "Cours 02 — Clustering & Partitionnement", url: "#cours-clust" },
+                { id: "r-5", type: "td", name: "Fiche TD n°2 — K-Means & Dendrogrammes", url: "#td-clust-2" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "mod-asd",
+          code: "MOD-ASD202",
+          title: "Algorithmique & Structures de Données",
+          chapters: [
+            {
+              id: "ch-asd-1",
+              title: "Chapitre 1 : Listes chaînées, récursivité et complexité",
+              summary: "Pointeurs, allocation dynamique, parcours récursifs et analyse asymptotique.",
+              open: false,
+              resources: [
+                { id: "r-6", type: "cours", name: "Cours 01 — Listes Chaînées & Récursivité", url: "#cours-listes" },
+                { id: "r-7", type: "td", name: "Fiche TD n°1 — Manipulation de listes en C", url: "#td-listes-1" },
+                { id: "r-8", type: "corrige", name: "Corrigé TD n°1 — Algorithmes commentés", url: "#corr-listes-1" }
+              ]
             },
-            announcements: [
-              {
-                id: 'ann-1',
-                tag: 'أعمال موجهة وحلول',
-                date: '30 نوفمبر 2026',
-                title: 'إتاحة سلسلة الأعمال الموجهة رقم 3 وحل السلسلة رقم 2',
-                body: 'تم نشر تمارين التحليل الأساسي والتصنيف الآلي ضمن مقياس تحليل البيانات.'
-              },
-              {
-                id: 'ann-2',
-                tag: 'استقبال',
-                date: '27 نوفمبر 2026',
-                title: 'حصة إجابة عن التساؤلات قبل الاختبار',
-                body: 'حصة استقبال إضافية يوم الثلاثاء على 14:00 لمراجعة الأشجار الثنائية والتعقيد وتحويل فورييه.'
-              }
-            ],
-            modules: [
-              {
-                id: 'data-analysis',
-                code: 'MOD-AD301',
-                title: 'تحليل البيانات',
-                description: 'الإحصاء الوصفي متعدد المتغيرات، تحليل المركبات الأساسية (ACP)، التصنيف الآلي وتقليص الأبعاد.',
-                chapters: [
-                  {
-                    id: 'ad-ch1',
-                    title: 'الفصل 1: الإحصاء الوصفي متعدد المتغيرات والمسافات',
-                    summary: 'مصفوفات التباين والتغاير، الارتباط، التمركز والاختزال، والمسافات الإقليدية وماهالانوبس.',
-                    expanded: true,
-                    resources: [
-                      {
-                        id: 'r-ad1',
-                        type: 'cours',
-                        title: 'الدرس 01 — البيانات متعددة المتغيرات والمقاييس',
-                        note: 'ملف الدرس الكامل (PDF · 28 شريحة)',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad2',
-                        type: 'td',
-                        title: 'سلسلة TD 01 — الحساب المصفوفي والمسافات',
-                        note: 'سلسلة من 4 تمارين تدريجية',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad3',
-                        type: 'corrige',
-                        title: 'حل السلسلة TD 01 — حلول مفصلة',
-                        note: 'شرح خطوة بخطوة وملاحظات الامتحان',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  },
-                  {
-                    id: 'ad-ch2',
-                    title: 'الفصل 2: تحليل المركبات الأساسية (ACP)',
-                    summary: 'القيم الذاتية والمتجهات الذاتية، التباين المفسّر، دائرة الارتباط وتفسير المحاور.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-ad4',
-                        type: 'cours',
-                        title: 'الدرس 02 — أسس تحليل المركبات الأساسية',
-                        note: 'التفكيك الطيفي والإسقاط العاملي',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad5',
-                        type: 'td',
-                        title: 'سلسلة TD 02 — دراسة جدول الأفراد والمتغيرات',
-                        note: 'تطبيقات عددية وتفسير النتائج',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: 'algorithms',
-                code: 'MOD-ASD202',
-                title: 'الخوارزميات وهياكل البيانات',
-                description: 'تحليل التعقيد، العودية، الهياكل الخطية والشجرية، المخططات والخوارزميات الأساسية.',
-                chapters: [
-                  {
-                    id: 'algo-ch1',
-                    title: 'الفصل 1: التعقيد الخوارزمي والعودية',
-                    summary: 'الترميزات التقاربية، معادلات التكرر وتصميم الخوارزميات العودية.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-al1',
-                        type: 'cours',
-                        title: 'الدرس 01 — التعقيد والتكرر',
-                        note: 'طرق التحليل وأمثلة نموذجية',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al2',
-                        type: 'td',
-                        title: 'سلسلة TD 01 — التعقيد والمتتاليات التكرارية',
-                        note: 'تمارين منجزة في حصص الأعمال الموجهة',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al3',
-                        type: 'corrige',
-                        title: 'حل السلسلة TD 01 — التعقيد والتكرر',
-                        note: 'حل مفصل مع حالات متنوعة',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  },
-                  {
-                    id: 'algo-ch2',
-                    title: 'الفصل 2: الأشجار الثنائية والمرور في المخططات',
-                    summary: 'المرور بالعرض (BFS) والمرور بالعمق (DFS) وأشجار البحث الثنائية.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-al4',
-                        type: 'cours',
-                        title: 'الدرس 02 — الأشجار والمخططات',
-                        note: 'التمثيل وخوارزميات المرور',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al5',
-                        type: 'td',
-                        title: 'سلسلة TD 02 — خوارزميات BFS/DFS والأشجار',
-                        note: 'سلسلة تمارين تطبيقية',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: 'signal-processing',
-                code: 'MOD-TDS304',
-                title: 'معالجة الإشارة',
-                description: 'الإشارات الحتمية والعشوائية، أخذ العينات، متسلسلات وتحويل فورييه، والترشيح الخطي.',
-                chapters: [
-                  {
-                    id: 'sig-ch1',
-                    title: 'الفصل 1: الإشارات والأنظمة الخطية الثابتة والالتفاف',
-                    summary: 'الخطية، الثبات الزمني، الاستجابة النبضية وجداء الالتفاف المستمر والمتقطع.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-si1',
-                        type: 'cours',
-                        title: 'الدرس 01 — الأنظمة الخطية والالتفاف',
-                        note: 'الخصائص الأساسية للأنظمة',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-si2',
-                        type: 'td',
-                        title: 'سلسلة TD 01 — حساب الالتفاف',
-                        note: 'تمارين بيانية وتحليلية',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-si3',
-                        type: 'corrige',
-                        title: 'حل السلسلة TD 01 — الأنظمة الخطية',
-                        note: 'تصحيح كامل خطوة بخطوة',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          en: {
-            ui: {
-              brandTitle: 'Dr. Hichem Cheriet — Courses & TDs',
-              brandSubtitle: 'University Teaching Portal',
-              syllabusBtn: 'Syllabus & Office Hours',
-              editModeOff: 'Edit Mode',
-              editModeOn: 'Editing Active',
-              editBannerText: 'Edit Mode active: add, update, or remove announcements, chapters, and course resources.',
-              resetBtn: 'Reset Data',
-              heroBadge: 'Academic Year · B.Sc. & M.Sc.',
-              heroTitle: 'Dr. Hichem Cheriet — University Courses & TDs',
-              heroDesc: 'Lecture handouts, tutorial problem sets (TDs), and worked solutions organized by chapter for Data Analysis, Algorithms & Data Structures, and Signal Processing.',
-              heroSummaryLabel: 'Academic Overview',
-              metaProfLabel: 'Instructor',
-              metaModulesLabel: 'Active modules',
-              metaResourcesLabel: 'Documents',
-              metaHoursLabel: 'Office hours',
-              metaHoursVal: 'Tue 14:00–16:00',
-              heroSyllabusCta: 'View Syllabus & Office Hours',
-              allModulesTab: 'All modules',
-              searchPlaceholder: 'Search a chapter, TD sheet, solution...',
-              filterAll: 'All',
-              filterCours: 'Lectures',
-              filterTd: 'TDs',
-              filterCorrige: 'Solutions',
-              announcementsTitle: 'Recent announcements',
-              addAnnouncementBtn: '+ New announcement',
-              addChapterBtn: '+ Add chapter',
-              addResourceBtn: '+ Resource',
-              previewBtn: 'Preview',
-              editBtn: 'Edit',
-              deleteBtn: 'Delete',
-              expandAll: 'Expand',
-              collapseAll: 'Collapse',
-              chaptersWord: 'chapters',
-              resourcesWord: 'items',
-              emptyResult: 'No items match the current search query or filter.',
-              footerLeft: 'Dr. Hichem Cheriet — University Courses & TDs Portal',
-              footerRight: 'FR · العربية · EN — University Teaching Materials',
-              badgeLabels: { cours: 'LECTURE', td: 'TD SHEET', corrige: 'SOLUTION' },
-              syllabusTitle: 'Syllabus & Office Hours — Dr. Hichem Cheriet',
-              syllabusContent: [
-                '<strong>Office Hours:</strong> Tuesdays 14:00–16:00 (Computer Science Department, Office 204).',
-                '<strong>Assessment:</strong> Continuous assessment (40%: TD problem sheets, in-class exercises, quizzes) + Final exam (60%).',
-                '<strong>Structure:</strong> Each chapter pairs lecture notes with its TD problem sheet and worked solution.'
-              ],
-              toastSaved: 'Changes saved.',
-              toastDeleted: 'Item removed.',
-              toastReset: 'Initial demo data restored.'
-            },
-            announcements: [
-              {
-                id: 'ann-1',
-                tag: 'TD & Solution',
-                date: '30 Nov 2026',
-                title: 'TD Sheet #3 (PCA & Clustering) and TD #2 solution posted',
-                body: 'Exercises on dimensionality reduction and hierarchical clustering are now available under Data Analysis.'
-              },
-              {
-                id: 'ann-2',
-                tag: 'Office Hours',
-                date: '27 Nov 2026',
-                title: 'Pre-quiz Q&A session this Tuesday',
-                body: 'An open review session runs Tuesday at 14:00 covering binary trees, algorithmic complexity, and Fourier transforms.'
-              }
-            ],
-            modules: [
-              {
-                id: 'data-analysis',
-                code: 'MOD-AD301',
-                title: 'Data Analysis',
-                description: 'Exploratory multivariate statistics, Principal Component Analysis (PCA), clustering, and dimensionality reduction.',
-                chapters: [
-                  {
-                    id: 'ad-ch1',
-                    title: 'Chapter 1: Multivariate descriptive statistics & distances',
-                    summary: 'Covariance matrices, correlation, standardization, and Euclidean / Mahalanobis distances.',
-                    expanded: true,
-                    resources: [
-                      {
-                        id: 'r-ad1',
-                        type: 'cours',
-                        title: 'Lecture 01 — Multivariate data & metrics',
-                        note: 'Full slide deck (PDF · 28 slides)',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad2',
-                        type: 'td',
-                        title: 'TD Sheet 01 — Matrix algebra & distances',
-                        note: 'Set of 4 progressive exercises',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad3',
-                        type: 'corrige',
-                        title: 'TD Solution 01 — Detailed solutions',
-                        note: 'Step-by-step derivations and exam notes',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  },
-                  {
-                    id: 'ad-ch2',
-                    title: 'Chapter 2: Principal Component Analysis (PCA)',
-                    summary: 'Eigenvalues, eigenvectors, explained variance, correlation circle, and factor axis interpretation.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-ad4',
-                        type: 'cours',
-                        title: 'Lecture 02 — Foundations of PCA',
-                        note: 'Spectral decomposition and projection',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-ad5',
-                        type: 'td',
-                        title: 'TD Sheet 02 — Individuals × variables table analysis',
-                        note: 'Numerical practice and interpretation',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: 'algorithms',
-                code: 'MOD-ASD202',
-                title: 'Algorithms & Data Structures',
-                description: 'Complexity analysis, recursion, linear and tree data structures, graphs, and core algorithms.',
-                chapters: [
-                  {
-                    id: 'algo-ch1',
-                    title: 'Chapter 1: Algorithmic complexity & recursion',
-                    summary: 'Asymptotic notation O, Θ, Ω, recurrence relations, and recursive algorithm design.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-al1',
-                        type: 'cours',
-                        title: 'Lecture 01 — Complexity & recurrences',
-                        note: 'Analysis techniques and worked examples',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al2',
-                        type: 'td',
-                        title: 'TD Sheet 01 — Complexity & recurrence relations',
-                        note: 'Tutorial problem set',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al3',
-                        type: 'corrige',
-                        title: 'TD Solution 01 — Complexity & recurrences',
-                        note: 'Complete worked solutions',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  },
-                  {
-                    id: 'algo-ch2',
-                    title: 'Chapter 2: Binary trees & graph traversal',
-                    summary: 'Breadth-first search (BFS), depth-first search (DFS), and binary search trees.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-al4',
-                        type: 'cours',
-                        title: 'Lecture 02 — Trees and graphs',
-                        note: 'Representations and traversal algorithms',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-al5',
-                        type: 'td',
-                        title: 'TD Sheet 02 — BFS/DFS & BST exercises',
-                        note: 'Practice problem sheet',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: 'signal-processing',
-                code: 'MOD-TDS304',
-                title: 'Signal Processing',
-                description: 'Deterministic and random signals, sampling, Fourier analysis, and linear time-invariant filtering.',
-                chapters: [
-                  {
-                    id: 'sig-ch1',
-                    title: 'Chapter 1: Signals, LTI systems & convolution',
-                    summary: 'Linearity, time invariance, impulse response, and continuous/discrete convolution.',
-                    expanded: false,
-                    resources: [
-                      {
-                        id: 'r-si1',
-                        type: 'cours',
-                        title: 'Lecture 01 — LTI systems and convolution',
-                        note: 'Core system properties',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-si2',
-                        type: 'td',
-                        title: 'TD Sheet 01 — Computing convolution',
-                        note: 'Graphical and analytical problems',
-                        url: 'https://drive.google.com'
-                      },
-                      {
-                        id: 'r-si3',
-                        type: 'corrige',
-                        title: 'TD Solution 01 — LTI systems',
-                        note: 'Full step-by-step solutions',
-                        url: 'https://drive.google.com'
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        };
-      }
-
-      /* -------------------------------------------------------------------
-         APPLICATION STATE
-         ------------------------------------------------------------------- */
-      const state = {
-        lang: 'fr',
-        editMode: false,
-        activeModuleId: 'all',
-        typeFilter: 'all',
-        searchQuery: '',
-        data: createInitialData()
-      };
-
-      /* -------------------------------------------------------------------
-         SAFE HELPERS
-         ------------------------------------------------------------------- */
-      function escapeHtml(value) {
-        return String(value == null ? '' : value)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function sanitizeUrl(url) {
-        const trimmed = String(url || '').trim();
-        if (/^https?:\/\//i.test(trimmed)) {
-          return trimmed;
+            {
+              id: "ch-asd-2",
+              title: "Chapitre 2 : Arbres binaires et parcours",
+              summary: "Parcours préfixe, infixe, suffixe et arbres binaires de recherche.",
+              open: false,
+              resources: [
+                { id: "r-9", type: "cours", name: "Cours 02 — Arbres Binaires", url: "#cours-arbres" },
+                { id: "r-10", type: "td", name: "Fiche TD n°2 — Parcours et hauteur d’un arbre", url: "#td-arbres-2" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "mod-ts",
+          code: "MOD-TS303",
+          title: "Traitement du Signal",
+          chapters: [
+            {
+              id: "ch-ts-1",
+              title: "Chapitre 1 : Signaux déterministes, échantillonnage et séries de Fourier",
+              summary: "Théorème de Shannon-Nyquist, décomposition spectrale et énergie/puissance.",
+              open: false,
+              resources: [
+                { id: "r-11", type: "cours", name: "Cours 01 — Signaux & Échantillonnage", url: "#cours-signal" },
+                { id: "r-12", type: "td", name: "Fiche TD n°1 — Séries de Fourier & Spectre", url: "#td-signal-1" },
+                { id: "r-13", type: "corrige", name: "Corrigé TD n°1 — Calculs spectraux", url: "#corr-signal-1" }
+              ]
+            }
+          ]
         }
-        return 'https://drive.google.com';
-      }
-
-      function getLangBundle() {
-        return state.data[state.lang] || state.data.fr;
-      }
-
-      function showToast(message) {
-        try {
-          const el = document.getElementById('toastBar');
-          if (!el) return;
-          el.textContent = message;
-          el.classList.remove('hidden');
-          clearTimeout(window.__portalToastTimer);
-          window.__portalToastTimer = setTimeout(() => {
-            el.classList.add('hidden');
-          }, 2600);
-        } catch (err) {
-          // Ignore toast errors safely
-        }
-      }
-
-      function scrollToTop() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      /* -------------------------------------------------------------------
-         LANGUAGE & EDIT MODE CONTROLS
-         ------------------------------------------------------------------- */
-      function setLanguage(lang) {
-        if (!state.data[lang]) return;
-        state.lang = lang;
-        const isRtl = lang === 'ar';
-        document.documentElement.lang = lang;
-        document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
-
-        ['fr', 'ar', 'en'].forEach(code => {
-          const btn = document.getElementById('lang-' + code);
-          if (btn) {
-            btn.classList.toggle('active', code === lang);
-          }
-        });
-
-        renderAll();
-      }
-
-      function toggleEditMode() {
-        state.editMode = !state.editMode;
-        const btn = document.getElementById('editModeBtn');
-        if (btn) {
-          btn.setAttribute('aria-pressed', String(state.editMode));
-        }
-        renderAll();
-      }
-
-      function resetDemoData() {
-        state.data = createInitialData();
-        state.activeModuleId = 'all';
-        state.typeFilter = 'all';
-        state.searchQuery = '';
-        const searchEl = document.getElementById('searchInput');
-        if (searchEl) searchEl.value = '';
-        renderAll();
-        showToast(getLangBundle().ui.toastReset);
-      }
-
-      /* -------------------------------------------------------------------
-         FILTERING & SEARCH
-         ------------------------------------------------------------------- */
-      function setTypeFilter(type) {
-        state.typeFilter = type;
-        document.querySelectorAll('#typeFilterPills .type-pill').forEach(pill => {
-          pill.classList.toggle('active', pill.getAttribute('data-type') === type);
-        });
-        renderModules();
-      }
-
-      function handleSearchInput(val) {
-        state.searchQuery = String(val || '').trim().toLowerCase();
-        renderModules();
-      }
-
-      function selectModuleTab(moduleId) {
-        state.activeModuleId = moduleId;
-        renderModuleTabs();
-        renderModules();
-      }
-
-      function jumpToModule(moduleId) {
-        state.activeModuleId = moduleId;
-        renderModuleTabs();
-        renderModules();
-        const target = document.getElementById('modulesContainer');
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      function toggleChapter(moduleId, chapterId) {
-        const bundle = getLangBundle();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        if (!mod) return;
-        const chap = mod.chapters.find(c => c.id === chapterId);
-        if (!chap) return;
-        chap.expanded = !chap.expanded;
-        renderModules();
-      }
-
-      function setAllChapters(moduleId, expanded) {
-        const bundle = getLangBundle();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        if (!mod) return;
-        mod.chapters.forEach(c => {
-          c.expanded = expanded;
-        });
-        renderModules();
-      }
-
-      /* -------------------------------------------------------------------
-         RENDERING FUNCTIONS
-         ------------------------------------------------------------------- */
-      function renderChrome() {
-        const bundle = getLangBundle();
-        const ui = bundle.ui;
-
-        document.title = ui.brandTitle;
-        document.getElementById('brandTitle').textContent = ui.brandTitle;
-        document.getElementById('brandSubtitle').textContent = ui.brandSubtitle;
-        document.getElementById('syllabusBtn').textContent = ui.syllabusBtn;
-
-        const editBtn = document.getElementById('editModeBtn');
-        editBtn.textContent = state.editMode ? ui.editModeOn : ui.editModeOff;
-        editBtn.classList.toggle('btn-edit-active', state.editMode);
-
-        document.getElementById('editBanner').classList.toggle('hidden', !state.editMode);
-        document.getElementById('editBannerText').textContent = ui.editBannerText;
-        document.getElementById('resetDataBtn').textContent = ui.resetBtn;
-
-        document.getElementById('heroBadge').textContent = ui.heroBadge;
-        document.getElementById('heroTitle').textContent = ui.heroTitle;
-        document.getElementById('heroDesc').textContent = ui.heroDesc;
-        document.getElementById('heroSummaryLabel').textContent = ui.heroSummaryLabel;
-        document.getElementById('metaProfLabel').textContent = ui.metaProfLabel;
-        document.getElementById('metaModulesLabel').textContent = ui.metaModulesLabel;
-        document.getElementById('metaResourcesLabel').textContent = ui.metaResourcesLabel;
-        document.getElementById('metaHoursLabel').textContent = ui.metaHoursLabel;
-        document.getElementById('metaHoursVal').textContent = ui.metaHoursVal;
-        document.getElementById('heroSyllabusCta').textContent = ui.heroSyllabusCta;
-
-        const totalModules = bundle.modules.length;
-        const totalResources = bundle.modules.reduce(
-          (sum, mod) => sum + mod.chapters.reduce((cSum, ch) => cSum + ch.resources.length, 0),
-          0
-        );
-        document.getElementById('metaModulesVal').textContent = String(totalModules);
-        document.getElementById('metaResourcesVal').textContent = String(totalResources);
-
-        const quickJumpRow = document.getElementById('quickJumpRow');
-        quickJumpRow.innerHTML = bundle.modules
-          .map(
-            mod =>
-              `<button type="button" class="quick-jump-btn" onclick="jumpToModule('${escapeHtml(mod.id)}')">${escapeHtml(mod.title)}</button>`
-          )
-          .join('');
-
-        document.getElementById('announcementsTitle').textContent = ui.announcementsTitle;
-        const addAnnBtn = document.getElementById('addAnnouncementBtn');
-        addAnnBtn.textContent = ui.addAnnouncementBtn;
-        addAnnBtn.classList.toggle('hidden', !state.editMode);
-
-        document.getElementById('searchInput').placeholder = ui.searchPlaceholder;
-        const typeMap = {
-          all: ui.filterAll,
-          cours: ui.filterCours,
-          td: ui.filterTd,
-          corrige: ui.filterCorrige
-        };
-        document.querySelectorAll('#typeFilterPills .type-pill').forEach(pill => {
-          const t = pill.getAttribute('data-type');
-          if (typeMap[t]) pill.textContent = typeMap[t];
-          pill.classList.toggle('active', t === state.typeFilter);
-        });
-
-        document.getElementById('footerLeft').textContent = ui.footerLeft;
-        document.getElementById('footerRight').textContent = ui.footerRight;
-      }
-
-      function renderAnnouncements() {
-        const bundle = getLangBundle();
-        const ui = bundle.ui;
-        const listEl = document.getElementById('announcementsList');
-        const items = bundle.announcements || [];
-
-        if (!items.length) {
-          listEl.innerHTML = `<div class="empty-state">${escapeHtml(ui.emptyResult)}</div>`;
-          return;
-        }
-
-        listEl.innerHTML = items
-          .map(ann => {
-            const editBar = state.editMode
-              ? `<div class="edit-controls-inline">
-                  <button type="button" class="btn btn-sm" onclick="openAnnouncementModal('${escapeHtml(ann.id)}')">${escapeHtml(ui.editBtn)}</button>
-                  <button type="button" class="btn btn-danger-ghost" onclick="deleteAnnouncement('${escapeHtml(ann.id)}')">${escapeHtml(ui.deleteBtn)}</button>
-                </div>`
-              : '';
-            return `
-              <article class="announcement-item">
-                <div>
-                  <div class="announcement-top">
-                    <span class="announcement-tag">${escapeHtml(ann.tag)}</span>
-                    <span class="announcement-date tabular-num">${escapeHtml(ann.date)}</span>
-                  </div>
-                  <h3 class="announcement-title">${escapeHtml(ann.title)}</h3>
-                  <p class="announcement-body">${escapeHtml(ann.body)}</p>
-                </div>
-                ${editBar}
-              </article>
-            `;
-          })
-          .join('');
-      }
-
-      function renderModuleTabs() {
-        const bundle = getLangBundle();
-        const ui = bundle.ui;
-        const tabsEl = document.getElementById('moduleTabs');
-
-        const tabs = [
-          `<button type="button" class="module-tab ${state.activeModuleId === 'all' ? 'active' : ''}" onclick="selectModuleTab('all')">${escapeHtml(ui.allModulesTab)}</button>`
-        ];
-
-        bundle.modules.forEach(mod => {
-          const activeClass = state.activeModuleId === mod.id ? 'active' : '';
-          tabs.push(
-            `<button type="button" class="module-tab ${activeClass}" onclick="selectModuleTab('${escapeHtml(mod.id)}')">${escapeHtml(mod.title)}</button>`
-          );
-        });
-
-        tabsEl.innerHTML = tabs.join('');
-      }
-
-      function renderModules() {
-        const bundle = getLangBundle();
-        const ui = bundle.ui;
-        const container = document.getElementById('modulesContainer');
-        const q = state.searchQuery;
-        const tFilter = state.typeFilter;
-
-        const targetModules =
-          state.activeModuleId === 'all'
-            ? bundle.modules
-            : bundle.modules.filter(m => m.id === state.activeModuleId);
-
-        const renderedBlocks = targetModules.map(mod => {
-          const filteredChapters = mod.chapters
-            .map(chap => {
-              const matchingResources = chap.resources.filter(res => {
-                const typeOk = tFilter === 'all' || res.type === tFilter;
-                if (!typeOk) return false;
-                if (!q) return true;
-                const haystack = `${chap.title} ${chap.summary} ${res.title} ${res.note} ${mod.title}`.toLowerCase();
-                return haystack.includes(q);
-              });
-
-              const chapterMatchesQuery =
-                !q ||
-                `${chap.title} ${chap.summary} ${mod.title}`.toLowerCase().includes(q) ||
-                matchingResources.length > 0;
-
-              if (!chapterMatchesQuery) return null;
-              if (tFilter !== 'all' && matchingResources.length === 0) return null;
-
-              return {
-                chapter: chap,
-                resources: matchingResources
-              };
-            })
-            .filter(Boolean);
-
-          if ((q || tFilter !== 'all') && filteredChapters.length === 0 && !state.editMode) {
-            return '';
-          }
-
-          const chaptersHtml = filteredChapters.length
-            ? filteredChapters
-                .map(({ chapter, resources }) => {
-                  const isOpen = Boolean(chapter.expanded || q || tFilter !== 'all');
-                  const addResBtn = state.editMode
-                    ? `<button type="button" class="btn btn-sm" onclick="openResourceModal('${escapeHtml(mod.id)}', '${escapeHtml(chapter.id)}', null)">${escapeHtml(ui.addResourceBtn)}</button>`
-                    : '';
-                  const chapEditActions = state.editMode
-                    ? `<div class="edit-controls-inline" style="margin-bottom: 10px;">
-                        <button type="button" class="btn btn-sm" onclick="openChapterModal('${escapeHtml(mod.id)}', '${escapeHtml(chapter.id)}')">${escapeHtml(ui.editBtn)}</button>
-                        <button type="button" class="btn btn-danger-ghost" onclick="deleteChapter('${escapeHtml(mod.id)}', '${escapeHtml(chapter.id)}')">${escapeHtml(ui.deleteBtn)}</button>
-                        ${addResBtn}
-                      </div>`
-                    : '';
-
-                  const cardsHtml = resources.length
-                    ? resources
-                        .map(res => {
-                          const badgeClass =
-                            res.type === 'td'
-                              ? 'badge-td'
-                              : res.type === 'corrige'
-                              ? 'badge-corrige'
-                              : 'badge-cours';
-                          const badgeText = ui.badgeLabels[res.type] || res.type.toUpperCase();
-                          const editResButtons = state.editMode
-                            ? `<div class="edit-controls-inline">
-                                <button type="button" class="btn btn-sm" onclick="openResourceModal('${escapeHtml(mod.id)}', '${escapeHtml(chapter.id)}', '${escapeHtml(res.id)}')">${escapeHtml(ui.editBtn)}</button>
-                                <button type="button" class="btn btn-danger-ghost" onclick="deleteResource('${escapeHtml(mod.id)}', '${escapeHtml(chapter.id)}', '${escapeHtml(res.id)}')">${escapeHtml(ui.deleteBtn)}</button>
-                              </div>`
-                            : '';
-
-                          return `
-                            <div class="resource-card">
-                              <div>
-                                <span class="resource-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
-                                <h4 class="resource-title">${escapeHtml(res.title)}</h4>
-                                <p class="resource-note">${escapeHtml(res.note)}</p>
-                              </div>
-                              <div>
-                                <div class="resource-actions">
-                                  <button type="button" class="btn btn-primary btn-sm" onclick="openPreviewModal('${escapeHtml(mod.id)}', '${escapeHtml(chapter.id)}', '${escapeHtml(res.id)}')">${escapeHtml(ui.previewBtn)}</button>
-                                  <a href="${escapeHtml(sanitizeUrl(res.url))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Drive / PDF</a>
-                                </div>
-                                ${editResButtons}
-                              </div>
-                            </div>
-                          `;
-                        })
-                        .join('')
-                    : `<div class="empty-state">${escapeHtml(ui.emptyResult)}</div>`;
-
-                  return `
-                    <div class="chapter-card">
-                      <button type="button" class="chapter-trigger" onclick="toggleChapter('${escapeHtml(mod.id)}', '${escapeHtml(chapter.id)}')" aria-expanded="${String(isOpen)}">
-                        <span class="chapter-title-wrap">
-                          <span class="chapter-title">${escapeHtml(chapter.title)}</span>
-                          <span class="chapter-meta tabular-num">(${resources.length} ${escapeHtml(ui.resourcesWord)})</span>
-                        </span>
-                        <span class="chapter-chevron">${isOpen ? '−' : '+'}</span>
-                      </button>
-                      <div class="chapter-body ${isOpen ? '' : 'hidden'}">
-                        <p class="chapter-summary">${escapeHtml(chapter.summary)}</p>
-                        ${chapEditActions}
-                        <div class="resources-grid">${cardsHtml}</div>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')
-            : `<div class="empty-state">${escapeHtml(ui.emptyResult)}</div>`;
-
-          const addChapBtn = state.editMode
-            ? `<button type="button" class="btn btn-terracotta btn-sm" onclick="openChapterModal('${escapeHtml(mod.id)}', null)">${escapeHtml(ui.addChapterBtn)}</button>`
-            : '';
-
-          return `
-            <article class="module-block">
-              <div class="module-header">
-                <div>
-                  <span class="module-code">${escapeHtml(mod.code)}</span>
-                  <h3 class="module-title serif-title">${escapeHtml(mod.title)}</h3>
-                  <p class="module-desc">${escapeHtml(mod.description)}</p>
-                </div>
-                <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
-                  <button type="button" class="btn btn-sm" onclick="setAllChapters('${escapeHtml(mod.id)}', true)">${escapeHtml(ui.expandAll)}</button>
-                  <button type="button" class="btn btn-sm" onclick="setAllChapters('${escapeHtml(mod.id)}', false)">${escapeHtml(ui.collapseAll)}</button>
-                  ${addChapBtn}
-                </div>
-              </div>
-              <div>${chaptersHtml}</div>
-            </article>
-          `;
-        }).filter(Boolean);
-
-        if (!renderedBlocks.length) {
-          container.innerHTML = `<div class="empty-state">${escapeHtml(ui.emptyResult)}</div>`;
-          return;
-        }
-
-        container.innerHTML = renderedBlocks.join('');
-      }
-
-      function renderAll() {
-        renderChrome();
-        renderAnnouncements();
-        renderModuleTabs();
-        renderModules();
-      }
-
-      /* -------------------------------------------------------------------
-         MODAL HANDLERS (PREVIEW, SYLLABUS, ANNOUNCEMENTS, CHAPTERS, RESOURCES)
-         ------------------------------------------------------------------- */
-      function openPreviewModal(moduleId, chapterId, resourceId) {
-        const bundle = getLangBundle();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        const chap = mod && mod.chapters.find(c => c.id === chapterId);
-        const res = chap && chap.resources.find(r => r.id === resourceId);
-        if (!res) return;
-
-        const badge = document.getElementById('previewBadge');
-        badge.textContent = bundle.ui.badgeLabels[res.type] || res.type.toUpperCase();
-        badge.className =
-          'resource-badge ' +
-          (res.type === 'td' ? 'badge-td' : res.type === 'corrige' ? 'badge-corrige' : 'badge-cours');
-
-        document.getElementById('previewModalTitle').textContent = res.title;
-        document.getElementById('previewModuleChapter').textContent = `${mod.title} — ${chap.title}`;
-        document.getElementById('previewDescription').textContent = res.note;
-        const safeUrl = sanitizeUrl(res.url);
-        document.getElementById('previewUrlLabel').textContent = safeUrl;
-        const extLink = document.getElementById('previewExternalLink');
-        extLink.href = safeUrl;
-
-        document.getElementById('previewModal').classList.remove('hidden');
-      }
-
-      function closePreviewModal() {
-        document.getElementById('previewModal').classList.add('hidden');
-      }
-
-      function openSyllabusModal() {
-        const bundle = getLangBundle();
-        document.getElementById('syllabusModalTitle').textContent = bundle.ui.syllabusTitle;
-        document.getElementById('syllabusModalBody').innerHTML = bundle.ui.syllabusContent
-          .map(line => `<p style="margin: 0 0 10px;">${line}</p>`)
-          .join('');
-        document.getElementById('syllabusModal').classList.remove('hidden');
-      }
-
-      function closeSyllabusModal() {
-        document.getElementById('syllabusModal').classList.add('hidden');
-      }
-
-      function openAnnouncementModal(annId) {
-        const bundle = getLangBundle();
-        const existing = annId ? bundle.announcements.find(a => a.id === annId) : null;
-        document.getElementById('annEditId').value = existing ? existing.id : '';
-        document.getElementById('annTagInput').value = existing ? existing.tag : '';
-        document.getElementById('annDateInput').value = existing ? existing.date : '30 Nov 2026';
-        document.getElementById('annTitleInput').value = existing ? existing.title : '';
-        document.getElementById('annBodyInput').value = existing ? existing.body : '';
-        document.getElementById('announcementModal').classList.remove('hidden');
-      }
-
-      function closeAnnouncementModal() {
-        document.getElementById('announcementModal').classList.add('hidden');
-      }
-
-      function saveAnnouncement(event) {
-        event.preventDefault();
-        const bundle = getLangBundle();
-        const editId = document.getElementById('annEditId').value.trim();
-        const payload = {
-          id: editId || 'ann-' + Date.now(),
-          tag: document.getElementById('annTagInput').value.trim(),
-          date: document.getElementById('annDateInput').value.trim(),
-          title: document.getElementById('annTitleInput').value.trim(),
-          body: document.getElementById('annBodyInput').value.trim()
-        };
-
-        if (editId) {
-          bundle.announcements = bundle.announcements.map(a => (a.id === editId ? payload : a));
-        } else {
-          bundle.announcements.unshift(payload);
-        }
-
-        closeAnnouncementModal();
-        renderAnnouncements();
-        showToast(bundle.ui.toastSaved);
-      }
-
-      function deleteAnnouncement(annId) {
-        const bundle = getLangBundle();
-        bundle.announcements = bundle.announcements.filter(a => a.id !== annId);
-        renderAnnouncements();
-        showToast(bundle.ui.toastDeleted);
-      }
-
-      function openChapterModal(moduleId, chapterId) {
-        const bundle = getLangBundle();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        if (!mod) return;
-        const existing = chapterId ? mod.chapters.find(c => c.id === chapterId) : null;
-        document.getElementById('chapModuleId').value = moduleId;
-        document.getElementById('chapEditId').value = existing ? existing.id : '';
-        document.getElementById('chapTitleInput').value = existing ? existing.title : '';
-        document.getElementById('chapSummaryInput').value = existing ? existing.summary : '';
-        document.getElementById('chapterModal').classList.remove('hidden');
-      }
-
-      function closeChapterModal() {
-        document.getElementById('chapterModal').classList.add('hidden');
-      }
-
-      function saveChapter(event) {
-        event.preventDefault();
-        const bundle = getLangBundle();
-        const moduleId = document.getElementById('chapModuleId').value;
-        const editId = document.getElementById('chapEditId').value.trim();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        if (!mod) return;
-
-        const title = document.getElementById('chapTitleInput').value.trim();
-        const summary = document.getElementById('chapSummaryInput').value.trim();
-
-        if (editId) {
-          const target = mod.chapters.find(c => c.id === editId);
-          if (target) {
-            target.title = title;
-            target.summary = summary;
-          }
-        } else {
-          mod.chapters.push({
-            id: 'ch-' + Date.now(),
-            title,
-            summary,
-            expanded: true,
-            resources: []
-          });
-        }
-
-        closeChapterModal();
-        renderAll();
-        showToast(bundle.ui.toastSaved);
-      }
-
-      function deleteChapter(moduleId, chapterId) {
-        const bundle = getLangBundle();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        if (!mod) return;
-        mod.chapters = mod.chapters.filter(c => c.id !== chapterId);
-        renderAll();
-        showToast(bundle.ui.toastDeleted);
-      }
-
-      function openResourceModal(moduleId, chapterId, resourceId) {
-        const bundle = getLangBundle();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        const chap = mod && mod.chapters.find(c => c.id === chapterId);
-        if (!chap) return;
-        const existing = resourceId ? chap.resources.find(r => r.id === resourceId) : null;
-
-        document.getElementById('resModuleId').value = moduleId;
-        document.getElementById('resChapterId').value = chapterId;
-        document.getElementById('resEditId').value = existing ? existing.id : '';
-        document.getElementById('resTypeSelect').value = existing ? existing.type : 'cours';
-        document.getElementById('resTitleInput').value = existing ? existing.title : '';
-        document.getElementById('resNoteInput').value = existing ? existing.note : '';
-        document.getElementById('resUrlInput').value = existing ? existing.url : 'https://drive.google.com';
-        document.getElementById('resourceModal').classList.remove('hidden');
-      }
-
-      function closeResourceModal() {
-        document.getElementById('resourceModal').classList.add('hidden');
-      }
-
-      function saveResource(event) {
-        event.preventDefault();
-        const bundle = getLangBundle();
-        const moduleId = document.getElementById('resModuleId').value;
-        const chapterId = document.getElementById('resChapterId').value;
-        const editId = document.getElementById('resEditId').value.trim();
-
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        const chap = mod && mod.chapters.find(c => c.id === chapterId);
-        if (!chap) return;
-
-        const payload = {
-          id: editId || 'res-' + Date.now(),
-          type: document.getElementById('resTypeSelect').value,
-          title: document.getElementById('resTitleInput').value.trim(),
-          note: document.getElementById('resNoteInput').value.trim(),
-          url: sanitizeUrl(document.getElementById('resUrlInput').value.trim())
-        };
-
-        if (editId) {
-          chap.resources = chap.resources.map(r => (r.id === editId ? payload : r));
-        } else {
-          chap.resources.push(payload);
-        }
-
-        chap.expanded = true;
-        closeResourceModal();
-        renderAll();
-        showToast(bundle.ui.toastSaved);
-      }
-
-      function deleteResource(moduleId, chapterId, resourceId) {
-        const bundle = getLangBundle();
-        const mod = bundle.modules.find(m => m.id === moduleId);
-        const chap = mod && mod.chapters.find(c => c.id === chapterId);
-        if (!chap) return;
-        chap.resources = chap.resources.filter(r => r.id !== resourceId);
-        renderAll();
-        showToast(bundle.ui.toastDeleted);
-      }
-
-      /* -------------------------------------------------------------------
-         EXPOSE INLINE HANDLERS & INITIALIZE SAFELY ON DOM LOAD
-         ------------------------------------------------------------------- */
-      window.setLanguage = setLanguage;
-      window.toggleEditMode = toggleEditMode;
-      window.resetDemoData = resetDemoData;
-      window.setTypeFilter = setTypeFilter;
-      window.handleSearchInput = handleSearchInput;
-      window.selectModuleTab = selectModuleTab;
-      window.jumpToModule = jumpToModule;
-      window.toggleChapter = toggleChapter;
-      window.setAllChapters = setAllChapters;
-      window.scrollToTop = scrollToTop;
-      window.openPreviewModal = openPreviewModal;
-      window.closePreviewModal = closePreviewModal;
-      window.openSyllabusModal = openSyllabusModal;
-      window.closeSyllabusModal = closeSyllabusModal;
-      window.openAnnouncementModal = openAnnouncementModal;
-      window.closeAnnouncementModal = closeAnnouncementModal;
-      window.saveAnnouncement = saveAnnouncement;
-      window.deleteAnnouncement = deleteAnnouncement;
-      window.openChapterModal = openChapterModal;
-      window.closeChapterModal = closeChapterModal;
-      window.saveChapter = saveChapter;
-      window.deleteChapter = deleteChapter;
-      window.openResourceModal = openResourceModal;
-      window.closeResourceModal = closeResourceModal;
-      window.saveResource = saveResource;
-      window.deleteResource = deleteResource;
-
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-          closePreviewModal();
-          closeSyllabusModal();
-          closeAnnouncementModal();
-          closeChapterModal();
-          closeResourceModal();
-        }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+    let formCallback = null;
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.fr[key] || key;
+    }
+
+    function applyLanguage() {
+      const isAr = state.lang === "ar";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
       });
 
-      function bootPortal() {
-        try {
-          renderAll();
-        } catch (err) {
-          const fallback = document.getElementById('modulesContainer');
-          if (fallback) {
-            fallback.innerHTML = '<div class="empty-state">Dr. Hichem Cheriet — Cours &amp; TDs</div>';
-          }
-        }
-      }
+      document.getElementById("ui-brand-title").textContent = t("brandTitle");
+      document.getElementById("ui-brand-sub").textContent = t("brandSub");
+      document.getElementById("open-syllabus-btn").textContent = t("syllabusBtn");
+      document.getElementById("toggle-edit-btn").textContent = state.editMode ? t("editOn") : t("editOff");
+      document.getElementById("ui-hero-pill").textContent = t("heroPill");
+      document.getElementById("ui-hero-title").textContent = t("heroTitle");
+      document.getElementById("ui-hero-desc").textContent = t("heroDesc");
+      document.getElementById("ui-stats-label").textContent = t("statsLabel");
+      document.getElementById("ui-stat-teacher-k").textContent = t("statTeacher");
+      document.getElementById("ui-stat-modules-k").textContent = t("statModules");
+      document.getElementById("ui-stat-docs-k").textContent = t("statDocs");
+      document.getElementById("ui-stat-hours-k").textContent = t("statHours");
+      document.getElementById("ui-stat-hours-v").textContent = t("statHoursVal");
+      document.getElementById("hero-syllabus-btn").textContent = t("heroSyllabusBtn");
+      document.getElementById("ui-ann-heading").textContent = t("annHeading");
+      document.getElementById("add-ann-btn").textContent = t("addAnn");
+      document.getElementById("search-input").placeholder = t("searchPlaceholder");
+      document.getElementById("ui-footer-text").textContent = t("footer");
+      document.getElementById("add-ann-btn").style.display = state.editMode ? "inline-flex" : "none";
+    }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bootPortal);
-      } else {
-        bootPortal();
+    function countDocs() {
+      return state.modules.reduce(
+        (sum, mod) => sum + mod.chapters.reduce((cSum, ch) => cSum + ch.resources.length, 0),
+        0
+      );
+    }
+
+    function renderHeroChips() {
+      const wrap = document.getElementById("hero-module-chips");
+      wrap.innerHTML = "";
+      state.modules.forEach((mod) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "hero-chip";
+        chip.textContent = mod.title;
+        chip.onclick = () => {
+          state.selectedModule = mod.id;
+          render();
+          document.getElementById("module-filter-pills").scrollIntoView({ behavior: "smooth" });
+        };
+        wrap.appendChild(chip);
+      });
+    }
+
+    function renderAnnouncements() {
+      const grid = document.getElementById("announcements-list");
+      grid.innerHTML = "";
+      state.announcements.forEach((ann) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="ann-top">
+            <span class="badge-tag">${escapeHtml(ann.tag)}</span>
+            <span style="color: var(--muted);">${escapeHtml(ann.date)}</span>
+          </div>
+          <h3 class="ann-title">${escapeHtml(ann.title)}</h3>
+          <p class="ann-body">${escapeHtml(ann.body)}</p>
+        `;
+
+        if (state.editMode) {
+          const actions = document.createElement("div");
+          actions.style.marginTop = "12px";
+          actions.style.display = "flex";
+          actions.style.gap = "8px";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.textContent = t("editBtn");
+          editBtn.onclick = () => openAnnouncementForm(ann);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-sm";
+          delBtn.textContent = t("deleteBtn");
+          delBtn.onclick = () => {
+            state.announcements = state.announcements.filter((item) => item.id !== ann.id);
+            render();
+          };
+
+          actions.append(editBtn, delBtn);
+          card.appendChild(actions);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFilters() {
+      const modWrap = document.getElementById("module-filter-pills");
+      modWrap.innerHTML = "";
+
+      const allPill = document.createElement("button");
+      allPill.type = "button";
+      allPill.className = "filter-pill" + (state.selectedModule === "ALL" ? " active" : "");
+      allPill.textContent = t("allModules");
+      allPill.onclick = () => {
+        state.selectedModule = "ALL";
+        render();
+      };
+      modWrap.appendChild(allPill);
+
+      state.modules.forEach((mod) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "filter-pill" + (state.selectedModule === mod.id ? " active" : "");
+        pill.textContent = mod.title;
+        pill.onclick = () => {
+          state.selectedModule = mod.id;
+          render();
+        };
+        modWrap.appendChild(pill);
+      });
+
+      const typeWrap = document.getElementById("type-filter-pills");
+      typeWrap.innerHTML = "";
+      const types = [
+        { key: "ALL", label: t("typeAll") },
+        { key: "cours", label: t("typeCours") },
+        { key: "td", label: t("typeTd") },
+        { key: "corrige", label: t("typeCorrige") }
+      ];
+      types.forEach((tp) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "filter-pill" + (state.selectedType === tp.key ? " active" : "");
+        pill.textContent = tp.label;
+        pill.onclick = () => {
+          state.selectedType = tp.key;
+          render();
+        };
+        typeWrap.appendChild(pill);
+      });
+    }
+
+    function matchesResource(res, query) {
+      const typeOk = state.selectedType === "ALL" || res.type === state.selectedType;
+      const q = query.trim().toLowerCase();
+      const textOk = !q || res.name.toLowerCase().includes(q) || res.type.toLowerCase().includes(q);
+      return typeOk && textOk;
+    }
+
+    function renderModules() {
+      const container = document.getElementById("modules-container");
+      container.innerHTML = "";
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const visibleModules = state.modules.filter(
+        (mod) => state.selectedModule === "ALL" || mod.id === state.selectedModule
+      );
+
+      visibleModules.forEach((mod) => {
+        const block = document.createElement("div");
+        block.className = "module-block";
+
+        const head = document.createElement("div");
+        head.className = "module-header";
+
+        const left = document.createElement("div");
+        left.innerHTML = `
+          <div class="module-code">${escapeHtml(mod.code)}</div>
+          <h3 class="module-title">${escapeHtml(mod.title)}</h3>
+        `;
+
+        const right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.flexWrap = "wrap";
+        right.style.gap = "8px";
+
+        const expandBtn = document.createElement("button");
+        expandBtn.type = "button";
+        expandBtn.className = "btn btn-sm";
+        expandBtn.textContent = t("expandAll");
+        expandBtn.onclick = () => {
+          mod.chapters.forEach((ch) => { ch.open = true; });
+          renderModules();
+        };
+
+        const collapseBtn = document.createElement("button");
+        collapseBtn.type = "button";
+        collapseBtn.className = "btn btn-sm";
+        collapseBtn.textContent = t("collapseAll");
+        collapseBtn.onclick = () => {
+          mod.chapters.forEach((ch) => { ch.open = false; });
+          renderModules();
+        };
+
+        right.append(expandBtn, collapseBtn);
+
+        if (state.editMode) {
+          const addChBtn = document.createElement("button");
+          addChBtn.type = "button";
+          addChBtn.className = "btn btn-amber btn-sm";
+          addChBtn.textContent = t("addChapter");
+          addChBtn.onclick = () => openChapterForm(mod);
+          right.appendChild(addChBtn);
+        }
+
+        head.append(left, right);
+        block.appendChild(head);
+
+        mod.chapters.forEach((ch) => {
+          const filteredRes = ch.resources.filter((r) => matchesResource(r, state.searchQuery));
+          const chMatch =
+            !q ||
+            ch.title.toLowerCase().includes(q) ||
+            ch.summary.toLowerCase().includes(q) ||
+            filteredRes.length > 0;
+
+          if (!chMatch) return;
+
+          const chCard = document.createElement("div");
+          chCard.className = "chapter-card";
+
+          const chHead = document.createElement("div");
+          chHead.className = "chapter-head";
+          chHead.innerHTML = `
+            <div>
+              <h4 class="chapter-title">${escapeHtml(ch.title)}</h4>
+              <div class="chapter-meta">${escapeHtml(ch.summary)}</div>
+            </div>
+            <span style="font-weight: 700; color: var(--muted);">${ch.open ? "−" : "+"}</span>
+          `;
+          chHead.onclick = () => {
+            ch.open = !ch.open;
+            renderModules();
+          };
+          chCard.appendChild(chHead);
+
+          if (ch.open) {
+            const body = document.createElement("div");
+            body.className = "chapter-body";
+
+            if (state.editMode) {
+              const chToolbar = document.createElement("div");
+              chToolbar.style.marginTop = "12px";
+              chToolbar.style.display = "flex";
+              chToolbar.style.gap = "8px";
+
+              const addResBtn = document.createElement("button");
+              addResBtn.type = "button";
+              addResBtn.className = "btn btn-sm btn-primary";
+              addResBtn.textContent = t("addRes");
+              addResBtn.onclick = () => openResourceForm(ch);
+
+              const delChBtn = document.createElement("button");
+              delChBtn.type = "button";
+              delChBtn.className = "btn btn-sm";
+              delChBtn.textContent = t("deleteBtn");
+              delChBtn.onclick = () => {
+                mod.chapters = mod.chapters.filter((item) => item.id !== ch.id);
+                render();
+              };
+
+              chToolbar.append(addResBtn, delChBtn);
+              body.appendChild(chToolbar);
+            }
+
+            const resList = document.createElement("div");
+            resList.className = "res-list";
+
+            filteredRes.forEach((res) => {
+              const item = document.createElement("div");
+              item.className = "res-item";
+              item.innerHTML = `
+                <div>
+                  <div class="res-type">${escapeHtml(res.type)}</div>
+                  <div class="res-name">${escapeHtml(res.name)}</div>
+                </div>
+              `;
+
+              const actions = document.createElement("div");
+              actions.className = "res-actions";
+
+              const link = document.createElement("a");
+              link.className = "btn btn-sm btn-primary";
+              link.style.textDecoration = "none";
+              link.textContent = t("openBtn");
+              link.href = res.url || "#";
+              if (res.url && res.url.startsWith("http")) {
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+              }
+              actions.appendChild(link);
+
+              if (state.editMode) {
+                const delRes = document.createElement("button");
+                delRes.type = "button";
+                delRes.className = "btn btn-sm";
+                delRes.textContent = t("deleteBtn");
+                delRes.onclick = () => {
+                  ch.resources = ch.resources.filter((itemRes) => itemRes.id !== res.id);
+                  render();
+                };
+                actions.appendChild(delRes);
+              }
+
+              item.appendChild(actions);
+              resList.appendChild(item);
+            });
+
+            body.appendChild(resList);
+            chCard.appendChild(body);
+          }
+
+          block.appendChild(chCard);
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function render() {
+      applyLanguage();
+      document.getElementById("stat-modules-val").textContent = String(state.modules.length);
+      document.getElementById("stat-docs-val").textContent = String(countDocs());
+      renderHeroChips();
+      renderAnnouncements();
+      renderFilters();
+      renderModules();
+    }
+
+    function openAnnouncementForm(existing) {
+      document.getElementById("form-modal-title").textContent = existing ? t("editBtn") : t("addAnn");
+      document.getElementById("form-fields").innerHTML = `
+        <div class="field"><label>Tag</label><input name="tag" required value="${escapeAttr(existing ? existing.tag : "TD & Corrigé")}" /></div>
+        <div class="field"><label>Date</label><input name="date" required value="${escapeAttr(existing ? existing.date : "30 Nov 2026")}" /></div>
+        <div class="field"><label>Title</label><input name="title" required value="${escapeAttr(existing ? existing.title : "")}" /></div>
+        <div class="field"><label>Message</label><textarea name="body" rows="3" required>${escapeHtml(existing ? existing.body : "")}</textarea></div>
+      `;
+      formCallback = (data) => {
+        if (existing) {
+          Object.assign(existing, data);
+        } else {
+          state.announcements.unshift({ id: "ann-" + Date.now(), ...data });
+        }
+        render();
+      };
+      document.getElementById("form-modal").classList.add("open");
+    }
+
+    function openChapterForm(mod) {
+      document.getElementById("form-modal-title").textContent = t("addChapter");
+      document.getElementById("form-fields").innerHTML = `
+        <div class="field"><label>Chapter Title</label><input name="title" required placeholder="Chapitre 3 : ..." /></div>
+        <div class="field"><label>Summary</label><input name="summary" required placeholder="Résumé du chapitre..." /></div>
+      `;
+      formCallback = (data) => {
+        mod.chapters.push({
+          id: "ch-" + Date.now(),
+          title: data.title,
+          summary: data.summary,
+          open: true,
+          resources: []
+        });
+        render();
+      };
+      document.getElementById("form-modal").classList.add("open");
+    }
+
+    function openResourceForm(ch) {
+      document.getElementById("form-modal-title").textContent = t("addRes");
+      document.getElementById("form-fields").innerHTML = `
+        <div class="field">
+          <label>Type</label>
+          <select name="type">
+            <option value="cours">cours</option>
+            <option value="td">td</option>
+            <option value="corrige">corrige</option>
+          </select>
+        </div>
+        <div class="field"><label>Document Name</label><input name="name" required placeholder="Fiche TD n°3 — ..." /></div>
+        <div class="field"><label>Drive / PDF Link</label><input name="url" required placeholder="https://drive.google.com/..." /></div>
+      `;
+      formCallback = (data) => {
+        ch.resources.push({ id: "res-" + Date.now(), ...data });
+        render();
+      };
+      document.getElementById("form-modal").classList.add("open");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        render();
+      });
+    });
+
+    document.getElementById("toggle-edit-btn").addEventListener("click", () => {
+      if (state.editMode) {
+        state.editMode = false;
+        render();
+        return;
       }
-    })();
+      document.getElementById("auth-modal-title").textContent = t("authTitle");
+      document.getElementById("auth-modal-desc").textContent = t("authDesc");
+      document.getElementById("auth-email-input").value = "";
+      document.getElementById("auth-error").style.display = "none";
+      document.getElementById("auth-modal").classList.add("open");
+    });
+
+    document.getElementById("auth-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("auth-email-input").value.trim().toLowerCase();
+      const allowed = AUTHORIZED_EDITOR_EMAIL.trim().toLowerCase();
+      if (entered && entered === allowed) {
+        state.editMode = true;
+        document.getElementById("auth-modal").classList.remove("open");
+        render();
+      } else {
+        const err = document.getElementById("auth-error");
+        err.textContent = t("authError");
+        err.style.display = "block";
+      }
+    });
+
+    document.getElementById("close-auth-btn").addEventListener("click", () => {
+      document.getElementById("auth-modal").classList.remove("open");
+    });
+
+    const openSyllabus = () => {
+      document.getElementById("syllabus-modal-title").textContent = t("syllabusTitle");
+      document.getElementById("syllabus-modal-body").innerHTML = t("syllabusHtml");
+      document.getElementById("syllabus-modal").classList.add("open");
+    };
+
+    document.getElementById("open-syllabus-btn").addEventListener("click", openSyllabus);
+    document.getElementById("hero-syllabus-btn").addEventListener("click", openSyllabus);
+    document.getElementById("close-syllabus-btn").addEventListener("click", () => {
+      document.getElementById("syllabus-modal").classList.remove("open");
+    });
+
+    document.getElementById("add-ann-btn").addEventListener("click", () => openAnnouncementForm(null));
+    document.getElementById("cancel-form-btn").addEventListener("click", () => {
+      document.getElementById("form-modal").classList.remove("open");
+    });
+
+    document.getElementById("dynamic-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+      if (formCallback) formCallback(data);
+      document.getElementById("form-modal").classList.remove("open");
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderModules();
+    });
+
+    render();
   </script>
 </body>
 </html>
