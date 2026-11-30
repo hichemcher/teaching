@@ -24,6 +24,15 @@
             "ar": "الفصل الثاني التعقيد الخوارزمي",
             "en": "Chapitre 2 - La Complexité Algorithmique"
           }
+        },
+        {
+          "type": "cours",
+          "file": "files/mx3t4th9-les_listes_chainnees.pdf",
+          "title": {
+            "fr": "Chapitre 3 - Les listes chainnées",
+            "ar": "الفصل الثالث  القوائم الخطية المترابطة",
+            "en": "Chapitre 3 - Les listes chainnées"
+          }
         }
       ]
     },
