@@ -15,6 +15,15 @@
             "ar": "الفصل الأول  الذاكرة و المؤشرات",
             "en": "Chapitre 1 - Les Pointeurs"
           }
+        },
+        {
+          "type": "cours",
+          "file": "files/mx3t1hg0-la_complexite_alg.pdf",
+          "title": {
+            "fr": "Chapitre 2 - La Complexité Algorithmique",
+            "ar": "الفصل الثاني التعقيد الخوارزمي",
+            "en": "Chapitre 2 - La Complexité Algorithmique"
+          }
         }
       ]
     },
