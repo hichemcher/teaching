@@ -1,0 +1,20 @@
+{
+  "modules": [
+    {
+      "title": {
+        "fr": "Algorithmique et structures de données",
+        "ar": "الخوارزميات وهياكل المعطيات",
+        "en": "Algorithms and Data Structures"
+      },
+      "items": []
+    },
+    {
+      "title": {
+        "fr": "Traitement du signal",
+        "ar": "معالجة الإشارة",
+        "en": "Signal Processing"
+      },
+      "items": []
+    }
+  ]
+}
