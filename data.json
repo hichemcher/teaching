@@ -33,6 +33,15 @@
             "ar": "الفصل الثالث  القوائم الخطية المترابطة",
             "en": "Chapitre 3 - Les listes chainnées"
           }
+        },
+        {
+          "type": "cours",
+          "file": "files/mx3t6o2h-les_piles_et_les_files.pdf",
+          "title": {
+            "fr": "Chapitre 4 - Les piles et les files",
+            "ar": "الفصل الرابع.  المكدسات و الطوابير",
+            "en": "Chapitre 4 - Les piles et les files"
+          }
         }
       ]
     },
