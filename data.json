@@ -6,7 +6,17 @@
         "ar": "الخوارزميات وهياكل المعطيات",
         "en": "Algorithms and Data Structures"
       },
-      "items": []
+      "items": [
+        {
+          "type": "cours",
+          "file": "files/mx3sxbdt-les_pointeurs.pdf",
+          "title": {
+            "fr": "Chapitre 1 - Les Pointeurs",
+            "ar": "الفصل الأول  الذاكرة و المؤشرات",
+            "en": "Chapitre 1 - Les Pointeurs"
+          }
+        }
+      ]
     },
     {
       "title": {
