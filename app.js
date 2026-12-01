@@ -1,5 +1,5 @@
 /* ===== 1. Texts (edit here) ===== */
-const CONFIG = { email: "", branch: "main" };   // put your email in CONFIG.email, e.g. "h.cheriet@ens-relizane.dz"
+const CONFIG = { email: "", branch: "main", repo: "hichemcher/teaching" };   // put your email in CONFIG.email, e.g. "h.cheriet@ens-relizane.dz"
 const T = {
   fr:{brand:"Dr. Hichem Cheriet",title:"Cours, TD et TP en ligne",
       subtitle:"ENS Relizane — Algorithmique et structures de données, Traitement du signal. Retrouvez les cours, les séries de TD, les TP et les corrigés.",
@@ -106,7 +106,7 @@ document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.close
 
 function guessRepo() {
   const h = location.hostname, p = location.pathname.split("/")[1];
-  return h.endsWith(".github.io") ? h.split(".")[0] + "/" + (p || h) : "";
+  return h.endsWith(".github.io") ? h.split(".")[0] + "/" + (p || h) : CONFIG.repo;
 }
 $("#editLink").onclick = () => { $("#repoIn").value = repo() || guessRepo(); $("#tokenIn").value = ""; $("#loginErr").textContent = ""; $("#loginDlg").showModal(); };
 $("#loginForm").onsubmit = async e => {
