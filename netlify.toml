@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# Always serve the latest course list (updated from the teacher area)
+[[headers]]
+  for = "/data.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
