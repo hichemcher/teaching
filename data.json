@@ -51,7 +51,17 @@
         "ar": "معالجة الإشارة",
         "en": "Signal Processing"
       },
-      "items": []
+      "items": [
+        {
+          "type": "td",
+          "file": "files/mx5775wa-TD3_Numerisation_des_signaux.pdf",
+          "title": {
+            "fr": "Chapitre 2 - Numérisation des signaux",
+            "ar": "الفصل 2  رقمنة الاشارات",
+            "en": "Chapitre 2 - Numérisation des signaux"
+          }
+        }
+      ]
     }
   ]
 }
