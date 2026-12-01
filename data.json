@@ -60,6 +60,15 @@
             "ar": "الفصل 2  رقمنة الاشارات",
             "en": "Chapitre 2 - Numérisation des signaux"
           }
+        },
+        {
+          "type": "td",
+          "file": "files/mx57bkl4-TD2_Signaux_donnees_info.pdf",
+          "title": {
+            "fr": "Chapitre 1 - Signaux, Données, et information",
+            "ar": "الفصل 1  الاشارات ، المعطيات و المعلومة",
+            "en": "Chapitre 1 - Signaux, Données, et information"
+          }
         }
       ]
     }
