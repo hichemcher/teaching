@@ -60,6 +60,15 @@
             "ar": "الفصل 1  الاشارات ، المعطيات و المعلومة",
             "en": "Chapitre 1 - Signaux, Données, et information"
           }
+        },
+        {
+          "type": "td",
+          "file": "files/mx57ejq3-TD3_Numerisation_des_signaux.pdf",
+          "title": {
+            "fr": "Chapitre 2 - Numérisation des signaux",
+            "ar": "الفصل 2  رقمنة الاشارات",
+            "en": "Chapitre 2 - Numérisation des signaux"
+          }
         }
       ]
     }
