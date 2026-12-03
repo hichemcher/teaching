@@ -34,13 +34,8 @@
 </section>
 
 <main id="resources">
-  <nav class="filters" aria-label="Filters">
-    <button data-type="all"></button>
-    <button data-type="cours"></button>
-    <button data-type="td"></button>
-    <button data-type="tp"></button>
-    <button data-type="exam"></button>
-  </nav>
+  <input id="q" class="search" type="search" autocomplete="off">
+  <nav class="filters" id="filters" aria-label="Filters"></nav>
   <div id="modules"></div>
 </main>
 
@@ -65,17 +60,13 @@
   <form id="docForm">
     <h2>Ajouter un document</h2>
     <label>Type
-      <select id="dType">
-        <option value="cours">Cours</option>
-        <option value="td">TD</option>
-        <option value="tp">TP</option>
-        <option value="exam">Examen / corrigé</option>
-      </select>
+      <select id="dType"></select>
     </label>
     <label>Titre en français<input id="dFr" required></label>
     <label>Titre en arabe<input id="dAr" dir="rtl"></label>
     <label>Titre en anglais<input id="dEn"></label>
-    <label>Fichier (PDF recommandé)<input id="dFile" type="file" required></label>
+    <label>Fichier (PDF recommandé)<input id="dFile" type="file"></label>
+    <label>… ou lien externe (vidéo, site)<input id="dUrl" type="url" placeholder="https://"></label>
     <p id="docErr" class="err" role="alert"></p>
     <div class="row"><button type="button" data-close>Annuler</button><button class="primary">Publier</button></div>
   </form>

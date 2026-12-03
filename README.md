@@ -17,3 +17,7 @@ Le jeton n'est gardé que dans l'onglet ouvert. Ne le partagez jamais et ne l'é
 ## Autres réglages
 - Votre e-mail : `CONFIG.email` en haut de `app.js`.
 - Couleurs : variables au début de `style.css`.
+
+## Catégories
+Les catégories sont définies par `TYPES` en haut de la section 2 de `app.js` : cours, td, corr (corrigés), tp, exam, resume (fiches), video (vidéos et liens). Pour en ajouter une : ajoutez sa clé dans `TYPES`, puis son nom (pluriel) et son nom au singulier (`k`) dans les trois langues de `T`. Une catégorie vide est masquée pour les visiteurs.
+Dans l'Espace enseignant, un document peut aussi être un lien externe (vidéo, site) au lieu d'un fichier.
