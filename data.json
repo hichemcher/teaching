@@ -44,12 +44,12 @@
           }
         },
         {
-          "type": "td",
-          "file": "files/mx82wuj2-fiche4_lespiles.pdf",
+          "type": "tp",
+          "file": "files/mx82y99n-fiche4_lespiles.pdf",
           "title": {
-            "fr": "Chapitre 5 - Les Piles et les files",
-            "ar": "الفصل 4  المكدسات و الظوابير",
-            "en": "Chapitre 5 - Les Piles et les files"
+            "fr": "Chapitre 4 - Les Piles et les files",
+            "ar": "الفصل الرابع  المكدسات و الظوابير",
+            "en": "Chapitre 4 - Les Piles et les files"
           }
         }
       ]
