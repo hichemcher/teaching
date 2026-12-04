@@ -21,3 +21,6 @@ Le jeton n'est gardé que dans l'onglet ouvert. Ne le partagez jamais et ne l'é
 ## Catégories
 Les catégories sont définies par `TYPES` en haut de la section 2 de `app.js` : cours, td, corr (corrigés), tp, exam, resume (fiches), video (vidéos et liens). Pour en ajouter une : ajoutez sa clé dans `TYPES`, puis son nom (pluriel) et son nom au singulier (`k`) dans les trois langues de `T`. Une catégorie vide est masquée pour les visiteurs.
 Dans l'Espace enseignant, un document peut aussi être un lien externe (vidéo, site) au lieu d'un fichier.
+
+## Chapitres
+Chaque module contient des chapitres ; cliquer sur « + » ouvre le chapitre et affiche ses cours, TD, corrigés, TP… Dans l'Espace enseignant : *Ajouter un chapitre*, puis *Ajouter un document* dans le chapitre (avec une date « visible à partir du » facultative, un lien externe possible). Le bouton *Annonce* affiche un bandeau en haut du site. Chaque chapitre a un lien direct (🔗). Attention : la date de visibilité masque seulement le lien ; le fichier reste dans le dépôt public.

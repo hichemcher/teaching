@@ -12,16 +12,22 @@
 <body>
 <header class="top">
   <a class="brand" href="#" data-i18n="brand"></a>
-  <div class="lang" role="group" aria-label="Language">
-    <button data-lang="fr">Français</button>
-    <button data-lang="ar">العربية</button>
-    <button data-lang="en">English</button>
+  <div class="hs">
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="fr">Français</button>
+      <button data-lang="ar">العربية</button>
+      <button data-lang="en">English</button>
+    </div>
+    <button id="theme" class="icon" aria-label="Theme">◐</button>
   </div>
 </header>
+
+<div id="ann" class="ann" hidden></div>
 
 <div id="bar" class="bar" hidden>
   <span id="status">Mode édition activé</span>
   <span>
+    <button id="editAnn">Annonce</button>
     <button id="addModule">Ajouter un module</button>
     <button id="logout">Quitter l'édition</button>
   </span>
@@ -36,6 +42,7 @@
 <main id="resources">
   <input id="q" class="search" type="search" autocomplete="off">
   <nav class="filters" id="filters" aria-label="Filters"></nav>
+  <div class="tools"><button id="expAll" class="mini"></button><button id="colAll" class="mini"></button></div>
   <div id="modules"></div>
 </main>
 
@@ -59,17 +66,21 @@
 <dialog id="docDlg">
   <form id="docForm">
     <h2>Ajouter un document</h2>
-    <label>Type
-      <select id="dType"></select>
-    </label>
+    <label>Catégorie<select id="dType"></select></label>
     <label>Titre en français<input id="dFr" required></label>
     <label>Titre en arabe<input id="dAr" dir="rtl"></label>
     <label>Titre en anglais<input id="dEn"></label>
     <label>Fichier (PDF recommandé)<input id="dFile" type="file"></label>
     <label>… ou lien externe (vidéo, site)<input id="dUrl" type="url" placeholder="https://"></label>
+    <label>Visible à partir du (facultatif, ex. pour un corrigé)<input id="dAvail" type="date"></label>
     <p id="docErr" class="err" role="alert"></p>
     <div class="row"><button type="button" data-close>Annuler</button><button class="primary">Publier</button></div>
   </form>
+</dialog>
+
+<dialog id="pvDlg" class="wide">
+  <iframe id="pvFrame" title="PDF"></iframe>
+  <div class="row"><button type="button" data-close>×</button></div>
 </dialog>
 <script src="app.js"></script>
 </body>
