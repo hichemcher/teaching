@@ -51,6 +51,15 @@
             "ar": "الفصل الرابع  المكدسات و الظوابير",
             "en": "Chapitre 4 - Les Piles et les files"
           }
+        },
+        {
+          "type": "td",
+          "file": "files/mxkbqv1d-TD5_recursivite.pdf",
+          "title": {
+            "fr": "Chapitre 5 - Recursivité",
+            "ar": "الفصل 5  التراجعية",
+            "en": "Chapitre 5 - Recursivité"
+          }
         }
       ]
     },
@@ -77,15 +86,6 @@
             "fr": "Chapitre 2 - Numérisation des signaux",
             "ar": "الفصل 2  رقمنة الاشارات",
             "en": "Chapitre 2 - Numérisation des signaux"
-          }
-        },
-        {
-          "type": "td",
-          "file": "files/mxfurdmx-TD4_TS.pdf",
-          "title": {
-            "fr": "Chapitre 3 - analyse frequentielle numerique",
-            "ar": "الفصل 3  التحليل الترددي الرقمي",
-            "en": "Chapitre 3 - analyse frequentielle numerique"
           }
         }
       ]
