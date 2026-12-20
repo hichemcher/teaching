@@ -26,9 +26,10 @@
 
 <div id="bar" class="bar" hidden>
   <span id="status">Mode édition activé</span>
-  <span>
+  <span class="acts">
     <button id="editAnn">Annonce</button>
     <button id="addModule">Ajouter un module</button>
+    <button id="manageGrades">Notes &amp; Copies</button>
     <button id="logout">Quitter l'édition</button>
   </span>
 </div>
@@ -36,7 +37,10 @@
 <section class="hero">
   <h1 data-i18n="title"></h1>
   <p data-i18n="subtitle"></p>
-  <a class="btn" href="#resources" data-i18n="cta"></a>
+  <div class="hero-btns">
+    <a class="btn" href="#resources" data-i18n="cta"></a>
+    <a class="btn btn-outline" href="#student-space" data-i18n="marksCta"></a>
+  </div>
 </section>
 
 <main id="resources">
@@ -44,6 +48,21 @@
   <nav class="filters" id="filters" aria-label="Filters"></nav>
   <div class="tools"><button id="expAll" class="mini"></button><button id="colAll" class="mini"></button></div>
   <div id="modules"></div>
+
+  <!-- ===== STUDENT MARKS & COPY SPACE ===== -->
+  <section id="student-space" class="student-box">
+    <div class="student-head">
+      <div>
+        <h2 data-i18n="marksTitle"></h2>
+        <p class="hint" data-i18n="marksSub"></p>
+      </div>
+    </div>
+    <form id="idLookupForm" class="id-form">
+      <input id="studentIdInput" type="text" required autocomplete="off">
+      <button type="submit" class="btn-teal" data-i18n="marksBtn"></button>
+    </form>
+    <div id="studentResult"></div>
+  </section>
 </main>
 
 <footer>
@@ -55,7 +74,7 @@
 <dialog id="loginDlg">
   <form id="loginForm">
     <h2>Espace enseignant</h2>
-    <label>Dépôt GitHub (utilisateur/dépôt)<input id="repoIn" required placeholder="hichem/mes-cours"></label>
+    <label>Dépôt GitHub (utilisateur/dépôt)<input id="repoIn" required placeholder="hichemcher/teaching"></label>
     <label>Jeton d'accès GitHub<input id="tokenIn" type="password" required autocomplete="off"></label>
     <p class="hint">Le jeton reste uniquement dans cet onglet et disparaît à la fermeture.</p>
     <p id="loginErr" class="err" role="alert"></p>
@@ -75,6 +94,49 @@
     <label>Visible à partir du (facultatif, ex. pour un corrigé)<input id="dAvail" type="date"></label>
     <p id="docErr" class="err" role="alert"></p>
     <div class="row"><button type="button" data-close>Annuler</button><button class="primary">Publier</button></div>
+  </form>
+</dialog>
+
+<!-- Teacher dialog to add/update student grades & upload scanned copy -->
+<dialog id="gradeDlg" class="wide">
+  <form id="gradeForm">
+    <h2>Gérer les notes et copies des étudiants</h2>
+    <div class="grid2">
+      <label>Matricule (Student ID)<input id="gId" required placeholder="ex: 20240001"></label>
+      <label>Nom et Prénom<input id="gName" required placeholder="Nom Prénom"></label>
+      <label>Groupe<input id="gGroup" placeholder="ex: G1"></label>
+      <label>Module<input id="gMod" required placeholder="Algorithmique et structures de données"></label>
+      <label>Note TD / TP<input id="gTd" placeholder="ex: 14.5"></label>
+      <label>Note Test / Interro<input id="gTest" placeholder="ex: 13.0"></label>
+      <label>Note Examen<input id="gExam" placeholder="ex: 15.0"></label>
+      <label>Moyenne Module<input id="gAvg" placeholder="ex: 14.4"></label>
+    </div>
+    <label>Copie scannée de l'étudiant (PDF / Image, facultatif)<input id="gCopyFile" type="file" accept=".pdf,image/*"></label>
+    <label>Observation / Remarque (facultatif)<input id="gNote" placeholder="ex: Bonne copie, voir Q3"></label>
+    <p id="gradeErr" class="err" role="alert"></p>
+    <div class="row">
+      <button type="button" data-close>Fermer</button>
+      <button type="submit" class="primary">Enregistrer la note / copie</button>
+    </div>
+  </form>
+  <hr class="sep">
+  <h3>Demandes de copies et liste des étudiants enregistrés</h3>
+  <div id="teacherStudentsList" class="stu-admin-list"></div>
+</dialog>
+
+<!-- Student request copy dialog -->
+<dialog id="reqCopyDlg">
+  <form id="reqCopyForm">
+    <h2 data-i18n="reqTitle"></h2>
+    <p id="reqCopyInfo" class="hint"></p>
+    <label><span data-i18n="reqMsgLabel"></span>
+      <input id="reqMsgInput" type="text" placeholder="ex: Je souhaite consulter ma copie d'examen / test">
+    </label>
+    <p id="reqErr" class="err" role="alert"></p>
+    <div class="row">
+      <button type="button" data-close data-i18n="cancel"></button>
+      <button type="submit" class="primary" data-i18n="reqSend"></button>
+    </div>
   </form>
 </dialog>
 
