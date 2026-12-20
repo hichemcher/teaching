@@ -101,6 +101,14 @@
               }
             }
           ]
+        },
+        {
+          "title": {
+            "fr": "Chapitre 6 Les algorithmes de recherche",
+            "ar": "Chapitre 6 Les algorithmes de recherche",
+            "en": "Chapitre 6 Les algorithmes de recherche"
+          },
+          "items": []
         }
       ]
     },
