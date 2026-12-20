@@ -82,13 +82,24 @@
   </form>
 </dialog>
 
+<dialog id="chapDlg">
+  <form id="chapForm">
+    <h2>Nouveau chapitre</h2>
+    <p id="chapModTarget" class="hint"></p>
+    <label>Nom du chapitre<input id="cName" required placeholder="ex: Chapitre 1 — Les Pointeurs"></label>
+    <p id="chapErr" class="err" role="alert"></p>
+    <div class="row"><button type="button" data-close>Annuler</button><button class="primary">Créer le chapitre</button></div>
+  </form>
+</dialog>
+
 <dialog id="docDlg">
   <form id="docForm">
     <h2>Ajouter un document</h2>
+    <p id="docChapTarget" class="target-badge"></p>
     <label>Catégorie<select id="dType"></select></label>
-    <label>Titre en français<input id="dFr" required></label>
-    <label>Titre en arabe<input id="dAr" dir="rtl"></label>
-    <label>Titre en anglais<input id="dEn"></label>
+    <label>Titre du document (français)<input id="dFr" required placeholder="ex: Cours 1 / Série TD 1 / Examen 2026"></label>
+    <label>Titre en arabe (facultatif)<input id="dAr" dir="rtl"></label>
+    <label>Titre en anglais (facultatif)<input id="dEn"></label>
     <label>Fichier (PDF recommandé)<input id="dFile" type="file"></label>
     <label>… ou lien externe (vidéo, site)<input id="dUrl" type="url" placeholder="https://"></label>
     <label>Visible à partir du (facultatif, ex. pour un corrigé)<input id="dAvail" type="date"></label>
@@ -97,7 +108,6 @@
   </form>
 </dialog>
 
-<!-- Teacher dialog to add/update student grades & upload scanned copy -->
 <dialog id="gradeDlg" class="wide">
   <form id="gradeForm">
     <h2>Gérer les notes et copies des étudiants</h2>
@@ -124,7 +134,6 @@
   <div id="teacherStudentsList" class="stu-admin-list"></div>
 </dialog>
 
-<!-- Student request copy dialog -->
 <dialog id="reqCopyDlg">
   <form id="reqCopyForm">
     <h2 data-i18n="reqTitle"></h2>
