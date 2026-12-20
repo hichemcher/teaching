@@ -171,7 +171,9 @@
           "test": "12",
           "exam": "13",
           "avg": "12.3",
-          "note": ""
+          "note": "",
+          "copyFile": "copies/copy_55_mxw6w10c_Chap2_TS.pdf",
+          "status": "uploaded"
         }
       ]
     }
