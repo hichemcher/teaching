@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header class="top">
@@ -50,18 +51,78 @@
   <div class="tools"><button id="expAll" class="mini"></button><button id="colAll" class="mini"></button></div>
   <div id="modules"></div>
 
-  <!-- ===== STUDENT MARKS & COPY SPACE ===== -->
+  <!-- ===== PROTECTED STUDENT AUTH & MARKS SPACE ===== -->
   <section id="student-space" class="student-box">
     <div class="student-head">
       <div>
         <h2 data-i18n="marksTitle"></h2>
         <p class="hint" data-i18n="marksSub"></p>
       </div>
+      <div id="stuAuthBar" hidden class="acts">
+        <span id="stuLoggedBadge" class="badge-ok"></span>
+        <button id="stuLogoutBtn" type="button" class="mini danger" data-i18n="stuLogout"></button>
+      </div>
     </div>
-    <form id="idLookupForm" class="id-form">
-      <input id="studentIdInput" type="text" required autocomplete="off">
-      <button type="submit" class="btn-teal" data-i18n="marksBtn"></button>
-    </form>
+
+    <!-- Auth Tabs (Login / Register) when student is NOT logged in -->
+    <div id="stuAuthBox">
+      <div class="filters" style="margin-bottom:1rem">
+        <button type="button" id="tabLoginBtn" aria-pressed="true" data-i18n="tabLogin"></button>
+        <button type="button" id="tabRegBtn" aria-pressed="false" data-i18n="tabRegister"></button>
+      </div>
+
+      <!-- 1. Login Form -->
+      <form id="stuLoginForm" class="stu-card" style="margin-top:0">
+        <div class="grid2">
+          <label><span data-i18n="emailLabel"></span>
+            <input id="loginEmail" type="email" required placeholder="etudiant@ens-relizane.dz">
+          </label>
+          <label><span data-i18n="passLabel"></span>
+            <input id="loginPass" type="password" required minlength="6" placeholder="••••••••">
+          </label>
+        </div>
+        <p id="stuLoginMsg" class="err" role="alert"></p>
+        <div class="row" style="justify-content:flex-start;margin-top:.8rem">
+          <button type="submit" class="btn-teal" data-i18n="loginBtn"></button>
+        </div>
+      </form>
+
+      <!-- 2. Registration Form (Nom, Prénom, Matricule, Année, Email, Password) -->
+      <form id="stuRegisterForm" class="stu-card" style="margin-top:0" hidden>
+        <div class="grid2">
+          <label><span data-i18n="nomLabel"></span>
+            <input id="regNom" type="text" required placeholder="ex: ABDELHADI">
+          </label>
+          <label><span data-i18n="prenomLabel"></span>
+            <input id="regPrenom" type="text" required placeholder="ex: Sara">
+          </label>
+          <label><span data-i18n="matriculeLabel"></span>
+            <input id="regMatricule" type="text" required placeholder="ex: 252538000000">
+          </label>
+          <label><span data-i18n="anneeLabel"></span>
+            <select id="regAnnee" required>
+              <option value="1ère Année (L1)">1ère Année (L1)</option>
+              <option value="2ème Année (L2)">2ème Année (L2)</option>
+              <option value="3ème Année (L3)">3ème Année (L3)</option>
+              <option value="Master 1 (M1)">Master 1 (M1)</option>
+              <option value="Master 2 (M2)">Master 2 (M2)</option>
+            </select>
+          </label>
+          <label><span data-i18n="emailLabel"></span>
+            <input id="regEmail" type="email" required placeholder="etudiant@ens-relizane.dz">
+          </label>
+          <label><span data-i18n="passLabel"></span>
+            <input id="regPass" type="password" required minlength="6" placeholder="Min. 6 caractères">
+          </label>
+        </div>
+        <p id="stuRegMsg" class="err" role="alert"></p>
+        <div class="row" style="justify-content:flex-start;margin-top:.8rem">
+          <button type="submit" class="btn-teal" data-i18n="registerBtn"></button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Student Marks & Copy Table (shown ONLY after confirmed login) -->
     <div id="studentResult"></div>
   </section>
 </main>
@@ -112,19 +173,16 @@
 <dialog id="gradeDlg" class="wide">
   <h2>Gérer les notes, copies et réclamations</h2>
 
-  <!-- INCOMING ERROR REPORTS AFTER VIEWING COPY -->
   <div id="errorsBox" class="stu-card" style="margin-top:0;margin-bottom:1rem;border-color:#b3261e">
     <strong>⚠️ Signalements d'erreurs sur les copies (<span id="errCount">0</span>)</strong>
     <div id="teacherErrorsList" class="stu-admin-list" style="margin-top:.6rem"></div>
   </div>
 
-  <!-- INCOMING COPY REQUESTS IN PLATFORM -->
   <div id="requestsBox" class="stu-card" style="margin-top:0;margin-bottom:1.2rem;border-color:var(--amber)">
     <strong>📩 Demandes de copies reçues (<span id="reqCount">0</span>)</strong>
     <div id="teacherRequestsList" class="stu-admin-list" style="margin-top:.6rem"></div>
   </div>
 
-  <!-- BULK EXCEL IMPORT -->
   <form id="xlsImportForm" class="stu-card" style="margin-top:0;margin-bottom:1.2rem;border-color:var(--teal)">
     <strong>Importer directement depuis Excel (.xlsx, .xls, .csv)</strong>
     <p class="hint" style="margin-top:.25rem">Colonnes reconnues : <code>Matricule</code>, <code>Nom</code>, <code>Prénom</code>, <code>Groupe</code>, <code>TD</code>, <code>Test</code>, <code>Examen</code>, <code>Moyenne</code>.</p>
@@ -138,7 +196,6 @@
     </div>
   </form>
 
-  <!-- SINGLE STUDENT EDIT / COPY UPLOAD / REPLY -->
   <form id="gradeForm">
     <strong>Modifier une note, joindre une copie ou répondre à l'étudiant</strong>
     <div class="grid2" style="margin-top:.6rem">
@@ -152,7 +209,7 @@
       <label>Moyenne Module<input id="gAvg" placeholder="ex: 14.4"></label>
     </div>
     <label>Copie scannée de l'étudiant (PDF / Image, facultatif)<input id="gCopyFile" type="file" accept=".pdf,image/*"></label>
-    <label>Réponse / Observation de l'enseignant (ex: Tem la correction / Note mise à jour)<input id="gNote" placeholder="ex: Tem la correction — Note rectifiée à 15.5"></label>
+    <label>Réponse / Observation de l'enseignant (ex: تم التصحيح)<input id="gNote" placeholder="ex: تم التصحيح — Note mise à jour"></label>
     <p id="gradeErr" class="err" role="alert"></p>
     <div class="row">
       <button type="button" data-close>Fermer</button>
