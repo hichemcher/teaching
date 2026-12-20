@@ -3,9 +3,9 @@ const CONFIG = {
   email: "hi.cheriet@gmail.com",
   branch: "main",
   repo: "hichemcher/teaching",
-  requestApi: "https://snowy-feather-30f5.hicheriet.workers.dev/", // <-- ضع رابط Cloudflare Worker هنا
-  supabaseUrl: "https://afjcosutkvjpoyhiskgc.supabase.co", // <-- ضع Project URL من Supabase هنا
-  supabaseKey: "sb_publishable_CAIFz_IeN1kZH5BIA8eRQw__jYNXYbO"          // <-- ضع anon public key من Supabase 
+  requestApi: "https://snowy-feather-30f5.hicheriet.workers.dev/",
+  supabaseUrl: "https://afjcosutkvjpoyhiskgc.supabase.co",
+  supabaseKey: "sb_publishable_CAIFz_IeN1kZH5BIA8eRQw__jYNXYbO"
 };
 
 const sb = (typeof supabase !== "undefined" && CONFIG.supabaseUrl.startsWith("https://") && !CONFIG.supabaseUrl.includes("YOUR-PROJECT"))
@@ -113,7 +113,7 @@ let theme = "light";
 try { theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch(e){}
 applyTheme(theme);
 
-/* ===== 3. GitHub API (Teacher edit mode) ===== */
+/* ===== 3. GitHub API & Automatic Translation ===== */
 const repo = () => store.get("repo") || CONFIG.repo;
 async function gh(path, opts = {}) {
   const r = await fetch("https://api.github.com" + path, { ...opts, headers: {
@@ -138,12 +138,30 @@ async function saveData(msg) {
     setStatus("Enregistré. GitHub Pages met le site à jour dans ~1 minute.");
   } catch(e) { setStatus("Échec : " + e.message); }
 }
-const ask3 = (label, d = {}) => {
-  const fr = prompt(label + " en français :", d.fr || ""); if (fr == null) return null;
-  const ar = prompt(label + " en arabe (facultatif) :", d.ar || "") || fr;
-  const en = prompt(label + " en anglais (facultatif) :", d.en || "") || fr;
-  return { fr, ar, en };
-};
+
+async function translateOne(text, targetLang) {
+  const clean = (text || "").trim();
+  if (!clean) return "";
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(clean)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    return (data && data[0]) ? data[0].map(part => part[0]).join("") : clean;
+  } catch (e) {
+    return clean;
+  }
+}
+
+async function autoTranslate3(text) {
+  const clean = (text || "").trim();
+  if (!clean) return { fr: "", ar: "", en: "" };
+  const [fr, ar, en] = await Promise.all([
+    translateOne(clean, "fr"),
+    translateOne(clean, "ar"),
+    translateOne(clean, "en")
+  ]);
+  return { fr: fr || clean, ar: ar || clean, en: en || clean };
+}
 
 /* ===== 4. Student Authentication (Registration + Email Confirmation + Login) ===== */
 $("#tabLoginBtn").onclick = () => {
@@ -344,10 +362,10 @@ function render() {
       foot.append(btn("🔗 " + t.copy, "mini", e => { try { navigator.clipboard.writeText(location.href.split("#")[0] + "#" + id); e.target.textContent = "✓"; } catch(x){} }));
       if (editing) foot.append(
         btn("Renommer le chapitre", "mini", async () => {
-          const newName = prompt("Nouveau nom du chapitre :", ch.title.fr || "");
+          const newName = prompt("Nouveau nom du chapitre (FR / AR / EN) :", ch.title[lang] || ch.title.fr || "");
           if (!newName || !newName.trim()) return;
-          const clean = newName.trim();
-          ch.title = { fr: clean, ar: clean, en: clean };
+          setStatus("Traduction automatique en cours…");
+          ch.title = await autoTranslate3(newName);
           render();
           await saveData("Rename chapter");
         }),
@@ -770,22 +788,45 @@ $("#loginForm").onsubmit = async e => {
   } catch(err) { store.del("token"); $("#loginErr").textContent = "Connexion refusée : " + err.message; }
 };
 $("#logout").onclick = () => { store.del("token"); editing = false; render(); };
-$("#addModule").onclick = async () => { const ti = ask3("Nom du module"); if (!ti) return; MODULES.push({ title: ti, chapters: [] }); render(); await saveData("Add module"); };
-$("#editAnn").onclick = async () => { const a = ask3("Annonce (vide = aucune)", ANN); if (!a) return; ANN = a.fr ? a : {}; render(); await saveData("Update announcement"); };
+
+$("#addModule").onclick = async () => {
+  const raw = prompt("Nom du module (en français, arabe ou anglais) :");
+  if (!raw || !raw.trim()) return;
+  setStatus("Traduction automatique du module…");
+  const ti = await autoTranslate3(raw);
+  MODULES.push({ title: ti, chapters: [] });
+  render();
+  await saveData("Add module");
+};
+
+$("#editAnn").onclick = async () => {
+  const raw = prompt("Annonce (FR / AR / EN — laisser vide pour supprimer) :", ANN[lang] || ANN.fr || "");
+  if (raw == null) return;
+  if (!raw.trim()) {
+    ANN = {};
+  } else {
+    setStatus("Traduction automatique de l'annonce…");
+    ANN = await autoTranslate3(raw);
+  }
+  render();
+  await saveData("Update announcement");
+};
 
 function openChap(mi) {
   curM = mi;
   $("#chapForm").reset();
   $("#chapErr").textContent = "";
-  $("#chapModTarget").textContent = "Module : " + (MODULES[mi].title.fr || "");
+  $("#chapModTarget").textContent = "Module : " + (MODULES[mi].title[lang] || MODULES[mi].title.fr || "");
   $("#chapDlg").showModal();
 }
 $("#chapForm").onsubmit = async e => {
   e.preventDefault();
   const name = $("#cName").value.trim();
   if (!name) return;
+  $("#chapErr").textContent = "Traduction automatique en cours…";
+  const title3 = await autoTranslate3(name);
   const newIdx = MODULES[curM].chapters.length;
-  MODULES[curM].chapters.push({ title: { fr: name, ar: name, en: name }, items: [] });
+  MODULES[curM].chapters.push({ title: title3, items: [] });
   OPEN.add(`m${curM}c${newIdx}`);
   $("#chapDlg").close();
   render();
@@ -799,21 +840,30 @@ function openDoc(mi, ci, preselectedType = "cours") {
   $("#docForm").reset();
   $("#docErr").textContent = "";
   $("#dType").value = preselectedType;
-  const modName = MODULES[mi].title.fr || "";
-  const chapName = MODULES[mi].chapters[ci].title.fr || "";
+  const modName = MODULES[mi].title[lang] || MODULES[mi].title.fr || "";
+  const chapName = MODULES[mi].chapters[ci].title[lang] || MODULES[mi].chapters[ci].title.fr || "";
   $("#docChapTarget").textContent = `Destination : ${modName} → ${chapName}`;
   $("#docDlg").showModal();
 }
 $("#docForm").onsubmit = async e => {
   e.preventDefault();
-  const f = $("#dFile").files[0], url = $("#dUrl").value.trim(), fr = $("#dFr").value.trim();
+  const f = $("#dFile").files[0], url = $("#dUrl").value.trim(), rawTitle = $("#dFr").value.trim();
   if (!f && !/^https?:\/\//.test(url)) { $("#docErr").textContent = "Choisissez un fichier ou entrez un lien (https://…)."; return; }
-  $("#docErr").textContent = "Envoi en cours…";
+  $("#docErr").textContent = "Traduction et envoi en cours…";
   try {
     let path = url;
     if (f) { const name = Date.now().toString(36) + "-" + safeName(f.name); await putFile("files/" + name, await fileB64(f), "Add " + name); path = "files/" + name; }
-    const it = { type: $("#dType").value, file: path, date: new Date().toISOString().slice(0, 10),
-      title: { fr, ar: $("#dAr").value.trim() || fr, en: $("#dEn").value.trim() || fr } };
+    const autoTitle = await autoTranslate3(rawTitle);
+    const it = {
+      type: $("#dType").value,
+      file: path,
+      date: new Date().toISOString().slice(0, 10),
+      title: {
+        fr: autoTitle.fr,
+        ar: $("#dAr").value.trim() || autoTitle.ar,
+        en: $("#dEn").value.trim() || autoTitle.en
+      }
+    };
     if ($("#dAvail").value) it.available = $("#dAvail").value;
     MODULES[curM].chapters[curC].items.push(it);
     OPEN.add(`m${curM}c${curC}`);
