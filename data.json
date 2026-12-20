@@ -156,15 +156,6 @@
               }
             },
             {
-              "type": "td",
-              "file": "files/mxfurdmx-TD4_TS.pdf",
-              "title": {
-                "fr": "Série TD 4 : Traitement du Signal",
-                "ar": "سلسلة أعمال موجهة 4 : معالجة الإشارة",
-                "en": "Tutorial Sheet 4: Signal Processing"
-              }
-            },
-            {
               "type": "cours",
               "file": "files/mxwb9cbu-Chap2_TS.pdf",
               "date": "2026-12-20",
