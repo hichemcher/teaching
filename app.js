@@ -4,8 +4,8 @@ const CONFIG = {
   branch: "main",
   repo: "hichemcher/teaching",
   requestApi: "https://snowy-feather-30f5.hicheriet.workers.dev/", // <-- ضع رابط Cloudflare Worker هنا
-  supabaseUrl: "https://YOUR-PROJECT.supabase.co", // <-- ضع Project URL من Supabase هنا
-  supabaseKey: "YOUR-SUPABASE-ANON-KEY"          // <-- ضع anon public key من Supabase 
+  supabaseUrl: "https://afjcosutkvjpoyhiskgc.supabase.co", // <-- ضع Project URL من Supabase هنا
+  supabaseKey: "sb_publishable_CAIFz_IeN1kZH5BIA8eRQw__jYNXYbO"          // <-- ضع anon public key من Supabase 
 };
 
 const sb = (typeof supabase !== "undefined" && CONFIG.supabaseUrl.startsWith("https://") && !CONFIG.supabaseUrl.includes("YOUR-PROJECT"))
