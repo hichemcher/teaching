@@ -81,15 +81,6 @@
                 "ar": "محاضرة : المكدسات والطوابير",
                 "en": "Lecture: Stacks and Queues"
               }
-            },
-            {
-              "type": "tp",
-              "file": "files/mx82y99n-fiche4_lespiles.pdf",
-              "title": {
-                "fr": "Fiche TP 4 : Les Piles et les Files",
-                "ar": "بطاقة أعمال تطبيقية 4 : المكدسات والطوابير",
-                "en": "Lab Sheet 4: Stacks and Queues"
-              }
             }
           ]
         },
@@ -164,25 +155,6 @@
               }
             }
           ]
-        }
-      ]
-    }
-  ],
-  "students": [
-    {
-      "id": "20240001",
-      "name": "Exemple Étudiant (Test)",
-      "group": "G1",
-      "records": [
-        {
-          "module": "Algorithmique et structures de données",
-          "td": "14.5",
-          "test": "13.0",
-          "exam": "15.0",
-          "avg": "14.4",
-          "copyFile": "",
-          "status": "none",
-          "note": ""
         }
       ]
     }
