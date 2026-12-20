@@ -153,6 +153,16 @@
                 "ar": "سلسلة أعمال موجهة 4 : معالجة الإشارة",
                 "en": "Tutorial Sheet 4: Signal Processing"
               }
+            },
+            {
+              "type": "cours",
+              "file": "files/mxwb9cbu-Chap2_TS.pdf",
+              "date": "2026-12-20",
+              "title": {
+                "fr": "Chapitre 2 - Numérisation des signaux",
+                "ar": "الفصل 2  رقمنة الاشارات",
+                "en": "Chapitre 2 - Numérisation des signaux"
+              }
             }
           ]
         }
