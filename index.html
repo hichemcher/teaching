@@ -30,7 +30,7 @@
   <span class="acts">
     <button id="editAnn">Annonce</button>
     <button id="addModule">Ajouter un module</button>
-    <button id="manageGrades">Notes &amp; Copies</button>
+    <button id="manageGrades">Notes &amp; Copies <span id="reqBadge" class="new" hidden>0</span></button>
     <button id="logout">Quitter l'édition</button>
   </span>
 </div>
@@ -110,12 +110,24 @@
 </dialog>
 
 <dialog id="gradeDlg" class="wide">
-  <h2>Gérer les notes et copies des étudiants</h2>
+  <h2>Gérer les notes, copies et réclamations</h2>
+
+  <!-- INCOMING ERROR REPORTS AFTER VIEWING COPY -->
+  <div id="errorsBox" class="stu-card" style="margin-top:0;margin-bottom:1rem;border-color:#b3261e">
+    <strong>⚠️ Signalements d'erreurs sur les copies (<span id="errCount">0</span>)</strong>
+    <div id="teacherErrorsList" class="stu-admin-list" style="margin-top:.6rem"></div>
+  </div>
+
+  <!-- INCOMING COPY REQUESTS IN PLATFORM -->
+  <div id="requestsBox" class="stu-card" style="margin-top:0;margin-bottom:1.2rem;border-color:var(--amber)">
+    <strong>📩 Demandes de copies reçues (<span id="reqCount">0</span>)</strong>
+    <div id="teacherRequestsList" class="stu-admin-list" style="margin-top:.6rem"></div>
+  </div>
 
   <!-- BULK EXCEL IMPORT -->
   <form id="xlsImportForm" class="stu-card" style="margin-top:0;margin-bottom:1.2rem;border-color:var(--teal)">
     <strong>Importer directement depuis Excel (.xlsx, .xls, .csv)</strong>
-    <p class="hint" style="margin-top:.25rem">Colonnes reconnues automatiquement : <code>Matricule</code>, <code>Nom</code>, <code>Prénom</code>, <code>Groupe</code>, <code>TD</code>, <code>Test</code>, <code>Examen</code>, <code>Moyenne</code> (ou simple liste Matricule / Nom / Prénom).</p>
+    <p class="hint" style="margin-top:.25rem">Colonnes reconnues : <code>Matricule</code>, <code>Nom</code>, <code>Prénom</code>, <code>Groupe</code>, <code>TD</code>, <code>Test</code>, <code>Examen</code>, <code>Moyenne</code>.</p>
     <div class="grid2" style="margin-top:.6rem">
       <label>Module concerné<input id="xlsMod" required placeholder="Algorithmique et structures de données"></label>
       <label>Fichier Excel (.xlsx / .xls / .csv)<input id="xlsFile" type="file" accept=".xlsx,.xls,.csv" required></label>
@@ -126,9 +138,9 @@
     </div>
   </form>
 
-  <!-- SINGLE STUDENT EDIT / COPY UPLOAD -->
+  <!-- SINGLE STUDENT EDIT / COPY UPLOAD / REPLY -->
   <form id="gradeForm">
-    <strong>Ajouter / Modifier un étudiant ou joindre sa copie scannée</strong>
+    <strong>Modifier une note, joindre une copie ou répondre à l'étudiant</strong>
     <div class="grid2" style="margin-top:.6rem">
       <label>Matricule (Student ID)<input id="gId" required placeholder="ex: 252538000000"></label>
       <label>Nom et Prénom<input id="gName" required placeholder="NOM Prénom"></label>
@@ -140,18 +152,19 @@
       <label>Moyenne Module<input id="gAvg" placeholder="ex: 14.4"></label>
     </div>
     <label>Copie scannée de l'étudiant (PDF / Image, facultatif)<input id="gCopyFile" type="file" accept=".pdf,image/*"></label>
-    <label>Observation / Remarque (facultatif)<input id="gNote" placeholder="ex: Bonne copie, voir Q3"></label>
+    <label>Réponse / Observation de l'enseignant (ex: Tem la correction / Note mise à jour)<input id="gNote" placeholder="ex: Tem la correction — Note rectifiée à 15.5"></label>
     <p id="gradeErr" class="err" role="alert"></p>
     <div class="row">
       <button type="button" data-close>Fermer</button>
-      <button type="submit" class="primary">Enregistrer l'étudiant</button>
+      <button type="submit" class="primary">Enregistrer &amp; Répondre</button>
     </div>
   </form>
   <hr class="sep">
-  <h3>Demandes de copies et liste des étudiants enregistrés (<span id="stuCount">0</span>)</h3>
+  <h3>Liste complète des étudiants (<span id="stuCount">0</span>)</h3>
   <div id="teacherStudentsList" class="stu-admin-list"></div>
 </dialog>
 
+<!-- Student request copy dialog -->
 <dialog id="reqCopyDlg">
   <form id="reqCopyForm">
     <h2 data-i18n="reqTitle"></h2>
@@ -163,6 +176,25 @@
     <div class="row">
       <button type="button" data-close data-i18n="cancel"></button>
       <button type="submit" class="primary" data-i18n="reqSend"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Student report grading error after viewing copy dialog -->
+<dialog id="errReportDlg">
+  <form id="errReportForm">
+    <h2 data-i18n="errTitle"></h2>
+    <p id="errReportInfo" class="hint"></p>
+    <label><span data-i18n="errLocLabel"></span>
+      <input id="errLocInput" type="text" required placeholder="ex: Exercice 2, Question 3 / Total des points">
+    </label>
+    <label><span data-i18n="errMsgLabel"></span>
+      <input id="errMsgInput" type="text" required placeholder="ex: La note de l'exercice 2 est 4/5 mais comptée 2/5">
+    </label>
+    <p id="errReportStatus" class="err" role="alert"></p>
+    <div class="row">
+      <button type="button" data-close data-i18n="cancel"></button>
+      <button type="submit" class="primary" data-i18n="errSend"></button>
     </div>
   </form>
 </dialog>
