@@ -126,6 +126,16 @@
                 "ar": "سلسلة أعمال موجهة 2 : الإشارات، المعطيات والمعلومة",
                 "en": "Tutorial Sheet 2: Signals, Data and Information"
               }
+            },
+            {
+              "type": "cours",
+              "file": "files/mxwbd1k5-Chapt1_TS.pdf",
+              "date": "2026-12-20",
+              "title": {
+                "fr": "Chapitre 1 - Signaux, Données, et information",
+                "ar": "الفصل 1  الاشارات ، المعطيات و المعلومة",
+                "en": "Chapitre 1 - Signaux, Données, et information"
+              }
             }
           ]
         },
