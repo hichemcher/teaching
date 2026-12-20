@@ -12,7 +12,7 @@ const T = {
       expand:"Tout ouvrir",collapse:"Tout fermer",copy:"Copier le lien du chapitre",prev:"Aperçu",avail:"Disponible le",
       marksTitle:"Espace Étudiants — Consultation des notes et copies",
       marksSub:"Entrez votre matricule (Student ID) pour consulter vos notes, visualiser votre copie scannée ou demander votre copie.",
-      marksPlaceholder:"Entrez votre matricule (ex: 20240001)…",
+      marksPlaceholder:"Entrez votre matricule…",
       marksBtn:"Consulter mes notes",
       stuNotFound:"Aucun étudiant trouvé avec ce matricule.",
       stuName:"Étudiant",stuGroup:"Groupe",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Examen",colAvg:"Moyenne",colCopy:"Copie",
@@ -29,7 +29,7 @@ const T = {
       expand:"فتح الكل",collapse:"إغلاق الكل",copy:"نسخ رابط الفصل",prev:"معاينة",avail:"متاح بتاريخ",
       marksTitle:"فضاء الطلبة — الاطلاع على النقاط وأوراق الإجابة",
       marksSub:"أدخل رقم التسجيل (Matricule) للاطلاع على نقاطك، معاينة ورقة إجابتك أو طلب الاطلاع عليها.",
-      marksPlaceholder:"أدخل رقم التسجيل (مثال: 20240001)…",
+      marksPlaceholder:"أدخل رقم التسجيل…",
       marksBtn:"عرض النقاط",
       stuNotFound:"لم يتم العثور على أي طالب بهذا الرقم.",
       stuName:"الطالب(ة)",stuGroup:"الفوج",colMod:"المقياس",colTd:"أ.م / أ.ت",colTest:"الفرض",colExam:"الامتحان",colAvg:"المعدل",colCopy:"ورقة الإجابة",
@@ -46,7 +46,7 @@ const T = {
       expand:"Expand all",collapse:"Collapse all",copy:"Copy chapter link",prev:"Preview",avail:"Available on",
       marksTitle:"Student Space — Marks & Exam Copies",
       marksSub:"Enter your Student ID (Matricule) to view your marks, inspect your scanned copy, or request a copy review.",
-      marksPlaceholder:"Enter your Student ID (e.g. 20240001)…",
+      marksPlaceholder:"Enter your Student ID…",
       marksBtn:"Check my marks",
       stuNotFound:"No student record found for this ID.",
       stuName:"Student",stuGroup:"Group",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Exam",colAvg:"Average",colCopy:"Exam Copy",
@@ -162,7 +162,6 @@ function render() {
       const body = el("div", "cbody"); body.hidden = !open;
       hb.onclick = () => { const o = hb.getAttribute("aria-expanded") === "true"; hb.setAttribute("aria-expanded", !o); body.hidden = o; o ? OPEN.delete(id) : OPEN.add(id); };
 
-      /* Quick-add buttons directly inside the selected chapter when in edit mode */
       if (editing) {
         const qbar = el("div", "quick-add");
         qbar.append(el("span", null, "Ajouter dans ce chapitre :"));
@@ -318,10 +317,121 @@ $("#reqCopyForm").onsubmit = async e => {
   renderStudentCard(activeStudentId);
 };
 
-/* ===== 6. Teacher Grade & Copy Manager ===== */
+/* ===== 6. Teacher Grade & Copy Manager + Excel Upload ===== */
+function normalizeId(val) {
+  if (val == null) return "";
+  if (typeof val === "number") return Math.round(val).toString();
+  const s = String(val).trim().replace(/\s+/g, "");
+  if (/^\d+(\.\d+)?[eE]\+?\d+$/.test(s)) return Number(s).toFixed(0);
+  return s;
+}
+
+function parseSheetRows(rows) {
+  if (!rows || !rows.length) return [];
+  const norm = h => String(h || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const firstRow = rows[0].map(norm);
+  const hasHeader = firstRow.some(h => /matricule|id|code|nom|name|prenom|note|exam|test|td|moy/.test(h));
+
+  let startIdx = hasHeader ? 1 : 0;
+  let colMap = { id: 0, nom: 1, prenom: 2, group: -1, td: -1, test: -1, exam: -1, avg: -1 };
+
+  if (hasHeader) {
+    colMap = { id: -1, nom: -1, prenom: -1, group: -1, td: -1, test: -1, exam: -1, avg: -1 };
+    firstRow.forEach((h, idx) => {
+      if (colMap.id === -1 && /matricule|student.?id|code|numero|num|رقم/.test(h)) colMap.id = idx;
+      else if (colMap.nom === -1 && /^(nom|last.?name|family|اللقب)$/.test(h)) colMap.nom = idx;
+      else if (colMap.prenom === -1 && /(prenom|first.?name|given|الاسم)/.test(h)) colMap.prenom = idx;
+      else if (colMap.nom === -1 && /nom.?et.?prenom|full.?name|etudiant|student/.test(h)) colMap.nom = idx;
+      else if (colMap.group === -1 && /groupe|group|grp|section|فوج/.test(h)) colMap.group = idx;
+      else if (colMap.td === -1 && /^(td|tp|td.?tp|cc|note.?td)$/.test(h)) colMap.td = idx;
+      else if (colMap.test === -1 && /test|interro|quiz|devoir|فرض/.test(h)) colMap.test = idx;
+      else if (colMap.exam === -1 && /exam|emd|final|امتحان/.test(h)) colMap.exam = idx;
+      else if (colMap.avg === -1 && /moy|average|total|note|معدل/.test(h)) colMap.avg = idx;
+    });
+    if (colMap.id === -1) colMap.id = 0;
+    if (colMap.nom === -1) colMap.nom = 1;
+  }
+
+  const parsed = [];
+  for (let i = startIdx; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r || !r.length) continue;
+    const id = normalizeId(r[colMap.id]);
+    if (!id) continue;
+    const nom = colMap.nom >= 0 ? String(r[colMap.nom] || "").trim() : "";
+    const prenom = colMap.prenom >= 0 ? String(r[colMap.prenom] || "").trim() : "";
+    const fullName = [nom, prenom].filter(Boolean).join(" ").trim() || id;
+    parsed.push({
+      id,
+      name: fullName,
+      group: colMap.group >= 0 ? String(r[colMap.group] || "").trim() : "",
+      td: colMap.td >= 0 && r[colMap.td] != null ? String(r[colMap.td]).trim() : "",
+      test: colMap.test >= 0 && r[colMap.test] != null ? String(r[colMap.test]).trim() : "",
+      exam: colMap.exam >= 0 && r[colMap.exam] != null ? String(r[colMap.exam]).trim() : "",
+      avg: colMap.avg >= 0 && r[colMap.avg] != null ? String(r[colMap.avg]).trim() : ""
+    });
+  }
+  return parsed;
+}
+
+$("#xlsImportForm").onsubmit = async e => {
+  e.preventDefault();
+  const file = $("#xlsFile").files[0];
+  const mod = $("#xlsMod").value.trim();
+  if (!file || !mod) return;
+  if (typeof XLSX === "undefined") {
+    $("#xlsErr").textContent = "Bibliothèque Excel non chargée. Vérifiez votre connexion Internet.";
+    return;
+  }
+
+  $("#xlsErr").textContent = "Lecture du fichier Excel…";
+  try {
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: "array" });
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true });
+    const imported = parseSheetRows(rows);
+
+    if (!imported.length) {
+      $("#xlsErr").textContent = "Aucun étudiant détecté dans ce fichier.";
+      return;
+    }
+
+    imported.forEach(item => {
+      let stu = STUDENTS.find(s => String(s.id).trim().toLowerCase() === item.id.toLowerCase());
+      if (!stu) {
+        stu = { id: item.id, name: item.name, group: item.group, records: [] };
+        STUDENTS.push(stu);
+      } else {
+        if (item.name && item.name !== item.id) stu.name = item.name;
+        if (item.group) stu.group = item.group;
+      }
+
+      let rec = stu.records.find(r => r.module.toLowerCase() === mod.toLowerCase());
+      if (!rec) {
+        rec = { module: mod, td: "", test: "", exam: "", avg: "", copyFile: "", status: "none", note: "" };
+        stu.records.push(rec);
+      }
+      if (item.td !== "") rec.td = item.td;
+      if (item.test !== "") rec.test = item.test;
+      if (item.exam !== "") rec.exam = item.exam;
+      if (item.avg !== "") rec.avg = item.avg;
+    });
+
+    $("#xlsFile").value = "";
+    $("#xlsErr").textContent = `✓ ${imported.length} étudiants importés pour "${mod}". Enregistrement sur GitHub…`;
+    renderTeacherStudents();
+    await saveData(`Import ${imported.length} student grades from Excel (${mod})`);
+    $("#xlsErr").textContent = `✓ ${imported.length} étudiants importés et publiés !`;
+  } catch (err) {
+    $("#xlsErr").textContent = "Erreur d'importation : " + err.message;
+  }
+};
+
 function renderTeacherStudents() {
   const list = $("#teacherStudentsList");
   list.innerHTML = "";
+  if ($("#stuCount")) $("#stuCount").textContent = STUDENTS.length;
   if (!STUDENTS.length) { list.append(el("p", "empty", "Aucun étudiant enregistré.")); return; }
   STUDENTS.forEach((s, si) => {
     (s.records || []).forEach((r, ri) => {
@@ -332,10 +442,11 @@ function renderTeacherStudents() {
         (r.status === "requested" ? ` <span class="badge-req">Demande de copie !</span>` : "");
       const acts = el("div", "acts");
       acts.append(
-        btn("Modifier", "mini", () => {
+        btn("Modifier / Joindre copie", "mini", () => {
           $("#gId").value = s.id; $("#gName").value = s.name; $("#gGroup").value = s.group || "";
           $("#gMod").value = r.module; $("#gTd").value = r.td || ""; $("#gTest").value = r.test || "";
           $("#gExam").value = r.exam || ""; $("#gAvg").value = r.avg || ""; $("#gNote").value = r.note || "";
+          $("#gId").scrollIntoView({ behavior: "smooth" });
         }),
         btn("Supprimer", "mini danger", async () => {
           if (!confirm("Supprimer cette ligne ?")) return;
@@ -354,13 +465,16 @@ function renderTeacherStudents() {
 $("#manageGrades").onclick = () => {
   $("#gradeForm").reset();
   $("#gradeErr").textContent = "";
+  $("#xlsErr").textContent = "";
+  if (MODULES.length && !$("#xlsMod").value) $("#xlsMod").value = MODULES[0].title.fr || "";
+  if (MODULES.length && !$("#gMod").value) $("#gMod").value = MODULES[0].title.fr || "";
   renderTeacherStudents();
   $("#gradeDlg").showModal();
 };
 
 $("#gradeForm").onsubmit = async e => {
   e.preventDefault();
-  const id = $("#gId").value.trim();
+  const id = normalizeId($("#gId").value);
   const name = $("#gName").value.trim();
   const group = $("#gGroup").value.trim();
   const mod = $("#gMod").value.trim();
@@ -435,7 +549,6 @@ $("#logout").onclick = () => { store.del("token"); editing = false; render(); };
 $("#addModule").onclick = async () => { const ti = ask3("Nom du module"); if (!ti) return; MODULES.push({ title: ti, chapters: [] }); render(); await saveData("Add module"); };
 $("#editAnn").onclick = async () => { const a = ask3("Annonce (vide = aucune)", ANN); if (!a) return; ANN = a.fr ? a : {}; render(); await saveData("Update announcement"); };
 
-/* Add Chapter: Name Only */
 function openChap(mi) {
   curM = mi;
   $("#chapForm").reset();
@@ -455,7 +568,6 @@ $("#chapForm").onsubmit = async e => {
   await saveData("Add chapter");
 };
 
-/* Add Document directly on the selected chapter */
 $("#dType").innerHTML = TYPES.map(ty => `<option value="${ty}">${T.fr[ty]}</option>`).join("");
 function openDoc(mi, ci, preselectedType = "cours") {
   curM = mi;
