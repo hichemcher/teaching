@@ -182,7 +182,28 @@
             "ar": "الفصل الثالث - التحليل الترددي الرقمي",
             "en": "الفصل الثالث - التحليل الترددي الرقمي"
           },
-          "items": []
+          "items": [
+            {
+              "type": "cours",
+              "file": "files/mxwbj2na-Chap3_TS.pdf",
+              "date": "2026-12-20",
+              "title": {
+                "fr": "Chapitre 3 - ANALYSE FRÉQUENTIELLE NUMÉRIQUE",
+                "ar": "الفصل 3  التحليل الترددي الرقمي",
+                "en": "Chapitre 3 - ANALYSE FRÉQUENTIELLE NUMÉRIQUE"
+              }
+            },
+            {
+              "type": "td",
+              "file": "files/mxwbkh6e-mxfurdmx-TD4_TS.pdf",
+              "date": "2026-12-20",
+              "title": {
+                "fr": "Chapitre 3 - ANALYSE FRÉQUENTIELLE NUMÉRIQUE",
+                "ar": "الفصل 3  التحليل الترددي الرقمي",
+                "en": "Chapitre 3 - ANALYSE FRÉQUENTIELLE NUMÉRIQUE"
+              }
+            }
+          ]
         }
       ]
     }
