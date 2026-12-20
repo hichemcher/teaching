@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 <header class="top">
@@ -109,11 +110,28 @@
 </dialog>
 
 <dialog id="gradeDlg" class="wide">
+  <h2>Gérer les notes et copies des étudiants</h2>
+
+  <!-- BULK EXCEL IMPORT -->
+  <form id="xlsImportForm" class="stu-card" style="margin-top:0;margin-bottom:1.2rem;border-color:var(--teal)">
+    <strong>Importer directement depuis Excel (.xlsx, .xls, .csv)</strong>
+    <p class="hint" style="margin-top:.25rem">Colonnes reconnues automatiquement : <code>Matricule</code>, <code>Nom</code>, <code>Prénom</code>, <code>Groupe</code>, <code>TD</code>, <code>Test</code>, <code>Examen</code>, <code>Moyenne</code> (ou simple liste Matricule / Nom / Prénom).</p>
+    <div class="grid2" style="margin-top:.6rem">
+      <label>Module concerné<input id="xlsMod" required placeholder="Algorithmique et structures de données"></label>
+      <label>Fichier Excel (.xlsx / .xls / .csv)<input id="xlsFile" type="file" accept=".xlsx,.xls,.csv" required></label>
+    </div>
+    <p id="xlsErr" class="err" role="alert"></p>
+    <div class="row" style="margin-top:.4rem">
+      <button type="submit" class="primary">Importer tout le fichier Excel</button>
+    </div>
+  </form>
+
+  <!-- SINGLE STUDENT EDIT / COPY UPLOAD -->
   <form id="gradeForm">
-    <h2>Gérer les notes et copies des étudiants</h2>
-    <div class="grid2">
-      <label>Matricule (Student ID)<input id="gId" required placeholder="ex: 20240001"></label>
-      <label>Nom et Prénom<input id="gName" required placeholder="Nom Prénom"></label>
+    <strong>Ajouter / Modifier un étudiant ou joindre sa copie scannée</strong>
+    <div class="grid2" style="margin-top:.6rem">
+      <label>Matricule (Student ID)<input id="gId" required placeholder="ex: 252538000000"></label>
+      <label>Nom et Prénom<input id="gName" required placeholder="NOM Prénom"></label>
       <label>Groupe<input id="gGroup" placeholder="ex: G1"></label>
       <label>Module<input id="gMod" required placeholder="Algorithmique et structures de données"></label>
       <label>Note TD / TP<input id="gTd" placeholder="ex: 14.5"></label>
@@ -126,11 +144,11 @@
     <p id="gradeErr" class="err" role="alert"></p>
     <div class="row">
       <button type="button" data-close>Fermer</button>
-      <button type="submit" class="primary">Enregistrer la note / copie</button>
+      <button type="submit" class="primary">Enregistrer l'étudiant</button>
     </div>
   </form>
   <hr class="sep">
-  <h3>Demandes de copies et liste des étudiants enregistrés</h3>
+  <h3>Demandes de copies et liste des étudiants enregistrés (<span id="stuCount">0</span>)</h3>
   <div id="teacherStudentsList" class="stu-admin-list"></div>
 </dialog>
 
