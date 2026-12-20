@@ -1,6 +1,11 @@
-/* ===== 1. Texts (edit here) ===== */
-const CONFIG = { email: "h.cheriet@ens-relizane.dz", branch: "main", repo: "hichemcher/teaching" };
-/* Categories shown inside each chapter */
+/* ===== 1. Texts & Config ===== */
+const CONFIG = {
+  email: "h.cheriet@ens-relizane.dz",
+  branch: "main",
+  repo: "hichemcher/teaching",
+  requestApi: "https://teaching-requests.YOUR-SUBDOMAIN.workers.dev" // <-- ضع رابط Cloudflare Worker هنا
+};
+
 const TYPES = ["cours","td","tp","test","exam","corr","resume","video"];
 const T = {
   fr:{brand:"Dr. Hichem Cheriet",title:"Cours, TD, TP et Examens",
@@ -11,15 +16,20 @@ const T = {
       k:{cours:"Cours",td:"TD",tp:"TP",test:"Test",exam:"Examen",corr:"Corrigé",resume:"Fiche",video:"Lien"},
       expand:"Tout ouvrir",collapse:"Tout fermer",copy:"Copier le lien du chapitre",prev:"Aperçu",avail:"Disponible le",
       marksTitle:"Espace Étudiants — Consultation des notes et copies",
-      marksSub:"Entrez votre matricule (Student ID) pour consulter vos notes, visualiser votre copie scannée ou demander votre copie.",
+      marksSub:"Entrez votre matricule pour consulter vos notes, visualiser votre copie scannée, demander votre copie ou signaler une erreur de correction.",
       marksPlaceholder:"Entrez votre matricule…",
       marksBtn:"Consulter mes notes",
       stuNotFound:"Aucun étudiant trouvé avec ce matricule.",
-      stuName:"Étudiant",stuGroup:"Groupe",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Examen",colAvg:"Moyenne",colCopy:"Copie",
+      stuName:"Étudiant",stuGroup:"Groupe",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Examen",colAvg:"Moyenne",colCopy:"Copie & Révision",
       viewCopy:"Voir ma copie",reqCopy:"Demander ma copie",copyRequested:"Demande envoyée",
+      reportErrBtn:"Signaler une erreur",errReported:"Erreur signalée",
       reqTitle:"Demander ma copie d'examen / test",
       reqMsgLabel:"Précisez votre demande (optionnel)",
-      reqSend:"Envoyer la demande",cancel:"Annuler"},
+      errTitle:"Signaler une erreur sur la copie",
+      errLocLabel:"Où se situe l'erreur ? (Exercice / Question / Total)",
+      errMsgLabel:"Explication de l'erreur",
+      teacherReplyPrefix:"Réponse de l'enseignant : ",
+      reqSending:"Envoi en cours…",reqSend:"Envoyer la demande",errSend:"Envoyer le signalement",cancel:"Annuler"},
   ar:{brand:"Dr. Hichem Cheriet",title:"المحاضرات والأعمال الموجهة والامتحانات",
       subtitle:"المدرسة العليا للأساتذة بغليزان — الخوارزميات وهياكل المعطيات، ومعالجة الإشارة. تجدون كل فصل مقسمًا إلى محاضرات، أعمال موجهة، تطبيقية، فروض، امتحانات وتصحيحات.",
       cta:"عرض الفصول",marksCta:"النقاط وأوراق الإجابة",school:"المدرسة العليا للأساتذة بغليزان",contact:"للتواصل",open:"تحميل",link:"فتح",
@@ -28,15 +38,20 @@ const T = {
       k:{cours:"محاضرة",td:"أعمال موجهة",tp:"أعمال تطبيقية",test:"فرض",exam:"امتحان",corr:"تصحيح",resume:"ملخص",video:"رابط"},
       expand:"فتح الكل",collapse:"إغلاق الكل",copy:"نسخ رابط الفصل",prev:"معاينة",avail:"متاح بتاريخ",
       marksTitle:"فضاء الطلبة — الاطلاع على النقاط وأوراق الإجابة",
-      marksSub:"أدخل رقم التسجيل (Matricule) للاطلاع على نقاطك، معاينة ورقة إجابتك أو طلب الاطلاع عليها.",
+      marksSub:"أدخل رقم التسجيل للاطلاع على نقاطك، معاينة ورقة إجابتك، طلب الورقة أو التبليغ عن خطأ في التصحيح.",
       marksPlaceholder:"أدخل رقم التسجيل…",
       marksBtn:"عرض النقاط",
       stuNotFound:"لم يتم العثور على أي طالب بهذا الرقم.",
-      stuName:"الطالب(ة)",stuGroup:"الفوج",colMod:"المقياس",colTd:"أ.م / أ.ت",colTest:"الفرض",colExam:"الامتحان",colAvg:"المعدل",colCopy:"ورقة الإجابة",
-      viewCopy:"معاينة ورقتي",reqCopy:"طلب ورقتي",copyRequested:"تم إرسال الطلب",
+      stuName:"الطالب(ة)",stuGroup:"الفوج",colMod:"المقياس",colTd:"أ.م / أ.ت",colTest:"الفرض",colExam:"الامتحان",colAvg:"المعدل",colCopy:"ورقة الإجابة والمراجعة",
+      viewCopy:"معاينة ورقتي",reqCopy:"طلب ورقتي",copyRequested:"تم إرسال طلب الورقة",
+      reportErrBtn:"التبليغ عن خطأ",errReported:"تم التبليغ عن الخطأ",
       reqTitle:"طلب الاطلاع على ورقة الامتحان / الفرض",
       reqMsgLabel:"تفاصيل الطلب (اختياري)",
-      reqSend:"إرسال الطلب",cancel:"إلغاء"},
+      errTitle:"التبليغ عن خطأ في تصحيح الورقة",
+      errLocLabel:"أين يوجد الخطأ؟ (التمرين / السؤال / جمع النقاط)",
+      errMsgLabel:"توضيح الخطأ",
+      teacherReplyPrefix:"رد الأستاذ : ",
+      reqSending:"جاري الإرسال…",reqSend:"إرسال الطلب",errSend:"إرسال البلاغ",cancel:"إلغاء"},
   en:{brand:"Dr. Hichem Cheriet",title:"Lectures, Tutorials, Labs & Exams",
       subtitle:"ENS Relizane — Algorithms and Data Structures, Signal Processing. Browse each chapter organized by lectures, tutorials (TD), labs (TP), tests, exams and solutions.",
       cta:"Browse chapters",marksCta:"Marks & Exam Copies",school:"École Normale Supérieure of Relizane (ENS Relizane)",contact:"Contact",open:"Download",link:"Open",
@@ -45,15 +60,20 @@ const T = {
       k:{cours:"Lecture",td:"TD",tp:"Lab",test:"Test",exam:"Exam",corr:"Solution",resume:"Summary",video:"Link"},
       expand:"Expand all",collapse:"Collapse all",copy:"Copy chapter link",prev:"Preview",avail:"Available on",
       marksTitle:"Student Space — Marks & Exam Copies",
-      marksSub:"Enter your Student ID (Matricule) to view your marks, inspect your scanned copy, or request a copy review.",
+      marksSub:"Enter your Student ID to view your marks, inspect your scanned copy, request your copy, or report a grading mistake.",
       marksPlaceholder:"Enter your Student ID…",
       marksBtn:"Check my marks",
       stuNotFound:"No student record found for this ID.",
-      stuName:"Student",stuGroup:"Group",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Exam",colAvg:"Average",colCopy:"Exam Copy",
-      viewCopy:"View my copy",reqCopy:"Request my copy",copyRequested:"Request sent",
+      stuName:"Student",stuGroup:"Group",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Exam",colAvg:"Average",colCopy:"Exam Copy & Review",
+      viewCopy:"View my copy",reqCopy:"Request my copy",copyRequested:"Copy requested",
+      reportErrBtn:"Report grading error",errReported:"Error reported",
       reqTitle:"Request Exam / Test Copy",
       reqMsgLabel:"Add a note or question (optional)",
-      reqSend:"Send request",cancel:"Cancel"}
+      errTitle:"Report a Grading Error on Your Copy",
+      errLocLabel:"Where is the error? (Exercise / Question / Total)",
+      errMsgLabel:"Explain the mistake",
+      teacherReplyPrefix:"Teacher's reply: ",
+      reqSending:"Submitting…",reqSend:"Send request",errSend:"Submit error report",cancel:"Cancel"}
 };
 
 /* ===== 2. State ===== */
@@ -66,7 +86,7 @@ const store = {
   del:k => { try { sessionStorage.removeItem(k); } catch(e){} }
 };
 let lang = "fr", filter = "all", query = "", MODULES = [], STUDENTS = [], ANN = {}, editing = false, curM = 0, curC = 0;
-let activeStudentId = "", reqTarget = null;
+let activeStudentId = "", reqTarget = null, errTarget = null;
 const OPEN = new Set();
 try { lang = localStorage.getItem("lang") || "fr"; } catch(e){}
 if (!T[lang]) lang = "fr";
@@ -123,6 +143,11 @@ function render() {
   if (CONFIG.email) { c.append(t.contact + " : "); const a = el("a", null, CONFIG.email); a.href = "mailto:" + CONFIG.email; c.append(a); }
   $("#bar").hidden = !editing; $("#editLink").hidden = editing;
   const ann = $("#ann"), at = ANN[lang] || ANN.fr || ""; ann.textContent = at; ann.hidden = !at;
+
+  /* Count incoming copy requests + error reports for teacher badge */
+  const pendingAlerts = STUDENTS.reduce((acc, s) => acc + (s.records || []).filter(r => r.status === "requested" || r.errorStatus === "reported").length, 0);
+  const badge = $("#reqBadge");
+  if (badge) { badge.textContent = pendingAlerts; badge.hidden = pendingAlerts === 0; }
 
   const all = MODULES.flatMap(m => m.chapters.flatMap(ch => ch.items));
   const nav = $("#filters"); nav.innerHTML = "";
@@ -213,7 +238,7 @@ function render() {
   if (activeStudentId) renderStudentCard(activeStudentId);
 }
 
-/* ===== 5. Student Marks & Copy Lookup ===== */
+/* ===== 5. Student Marks, Copy Request & Error Report ===== */
 function renderStudentCard(idInput) {
   const t = T[lang];
   const res = $("#studentResult");
@@ -256,20 +281,33 @@ function renderStudentCard(idInput) {
     const tdCopy = el("td");
     const localReqKey = `copy_req_${stu.id}_${ri}`;
     const isRequested = rec.status === "requested" || localStorage.getItem(localReqKey);
+    const wrap = el("div", "acts");
 
     if (rec.copyFile) {
-      const wrap = el("div", "acts");
       if (/\.pdf$/i.test(rec.copyFile)) {
-        wrap.append(btn(t.viewCopy, "mini", () => { $("#pvFrame").src = rec.copyFile; $("#pvDlg").showModal(); }));
+        wrap.append(btn(t.viewCopy, "mini add-cat", () => { $("#pvFrame").src = rec.copyFile; $("#pvDlg").showModal(); }));
       }
       const a = el("a", "mini", t.open);
       a.href = rec.copyFile; a.target = "_blank"; a.rel = "noopener";
       wrap.append(a);
-      tdCopy.append(wrap);
+
+      /* After viewing the copy, student can report where a grading mistake is */
+      if (rec.errorStatus === "reported") {
+        wrap.append(el("span", "badge-req", "⏳ " + t.errReported));
+      } else {
+        wrap.append(btn(t.reportErrBtn, "mini danger", () => {
+          errTarget = { stu, rec, ri };
+          $("#errReportInfo").textContent = `${stu.name} (${stu.id}) — ${rec.module}`;
+          $("#errLocInput").value = "";
+          $("#errMsgInput").value = "";
+          $("#errReportStatus").textContent = "";
+          $("#errReportDlg").showModal();
+        }));
+      }
     } else if (isRequested) {
-      tdCopy.append(el("span", "badge-req", "✓ " + t.copyRequested));
+      wrap.append(el("span", "badge-req", "✓ " + t.copyRequested));
     } else {
-      tdCopy.append(btn(t.reqCopy, "mini", () => {
+      wrap.append(btn(t.reqCopy, "mini", () => {
         reqTarget = { stu, rec, ri, localReqKey };
         $("#reqCopyInfo").textContent = `${stu.name} (${stu.id}) — ${rec.module}`;
         $("#reqMsgInput").value = "";
@@ -277,10 +315,16 @@ function renderStudentCard(idInput) {
         $("#reqCopyDlg").showModal();
       }));
     }
-    if (rec.note) {
-      const noteEl = el("div", "hint", rec.note);
-      tdCopy.append(noteEl);
+    tdCopy.append(wrap);
+
+    /* Display teacher's reply ("Tem la correction" or other notes) */
+    const replyText = rec.teacherReply || rec.note;
+    if (replyText) {
+      const replyBadge = el("div", "badge-ok", t.teacherReplyPrefix + replyText);
+      replyBadge.style.marginTop = ".4rem";
+      tdCopy.append(replyBadge);
     }
+
     tr.append(tdCopy);
     tbody.append(tr);
   });
@@ -295,29 +339,69 @@ $("#idLookupForm").onsubmit = e => {
   renderStudentCard(activeStudentId);
 };
 
+async function submitPlatformTicket(payload) {
+  if (editing && store.get("token")) {
+    return true;
+  }
+  if (!CONFIG.requestApi || CONFIG.requestApi.includes("YOUR-SUBDOMAIN")) {
+    throw new Error("Configurez CONFIG.requestApi pour envoyer directement dans la plateforme.");
+  }
+  const resp = await fetch(CONFIG.requestApi, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!resp.ok) throw new Error("Erreur serveur (" + resp.status + ")");
+  return true;
+}
+
 $("#reqCopyForm").onsubmit = async e => {
   e.preventDefault();
   if (!reqTarget) return;
+  const t = T[lang];
   const { stu, rec, localReqKey } = reqTarget;
   const msg = $("#reqMsgInput").value.trim();
 
-  try { localStorage.setItem(localReqKey, new Date().toISOString()); } catch(err){}
-  rec.status = "requested";
-  if (msg) rec.studentRequestNote = msg;
-
-  if (editing && store.get("token")) {
-    await saveData(`Copy request from ${stu.id}`);
-  } else if (CONFIG.email) {
-    const subject = encodeURIComponent(`[Demande de copie] ${stu.name} (${stu.id}) - ${rec.module}`);
-    const body = encodeURIComponent(`Bonjour Dr. Cheriet,\n\nJe souhaite demander la consultation de ma copie :\n- Étudiant : ${stu.name}\n- Matricule : ${stu.id}\n- Groupe : ${stu.group || "-"}\n- Module : ${rec.module}\n- Message : ${msg || "Consultation de copie"}\n`);
-    window.open(`mailto:${CONFIG.email}?subject=${subject}&body=${body}`, "_blank");
+  $("#reqErr").textContent = t.reqSending;
+  try {
+    await submitPlatformTicket({ type: "request", studentId: stu.id, module: rec.module, message: msg });
+    rec.status = "requested";
+    rec.studentRequestNote = msg;
+    rec.requestedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
+    if (editing && store.get("token")) await saveData(`Copy request from ${stu.id}`);
+    try { localStorage.setItem(localReqKey, new Date().toISOString()); } catch(err){}
+    $("#reqCopyDlg").close();
+    render();
+  } catch (err) {
+    $("#reqErr").textContent = err.message;
   }
-
-  $("#reqCopyDlg").close();
-  renderStudentCard(activeStudentId);
 };
 
-/* ===== 6. Teacher Grade & Copy Manager + Excel Upload ===== */
+$("#errReportForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!errTarget) return;
+  const t = T[lang];
+  const { stu, rec } = errTarget;
+  const loc = $("#errLocInput").value.trim();
+  const msg = $("#errMsgInput").value.trim();
+
+  $("#errReportStatus").textContent = t.reqSending;
+  try {
+    await submitPlatformTicket({ type: "error", studentId: stu.id, module: rec.module, location: loc, message: msg });
+    rec.errorStatus = "reported";
+    rec.errorLocation = loc;
+    rec.errorMessage = msg;
+    rec.errorReportedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
+    rec.teacherReply = "";
+    if (editing && store.get("token")) await saveData(`Grading error report from ${stu.id}`);
+    $("#errReportDlg").close();
+    render();
+  } catch (err) {
+    $("#errReportStatus").textContent = err.message;
+  }
+};
+
+/* ===== 6. Teacher Grade, Requests & Errors Inbox + Excel Upload ===== */
 function normalizeId(val) {
   if (val == null) return "";
   if (typeof val === "number") return Math.round(val).toString();
@@ -429,8 +513,91 @@ $("#xlsImportForm").onsubmit = async e => {
 };
 
 function renderTeacherStudents() {
+  const errList = $("#teacherErrorsList");
+  const reqList = $("#teacherRequestsList");
   const list = $("#teacherStudentsList");
+  errList.innerHTML = "";
+  reqList.innerHTML = "";
   list.innerHTML = "";
+
+  let errCount = 0;
+  let reqCount = 0;
+
+  STUDENTS.forEach(s => {
+    (s.records || []).forEach(r => {
+      /* 1. Grading error reports after copy inspection */
+      if (r.errorStatus === "reported") {
+        errCount++;
+        const row = el("div", "stu-admin-row");
+        const info = el("div");
+        info.innerHTML = `<strong>${s.id}</strong> — ${s.name} (${s.group || "-"}) | <em>${r.module}</em>` +
+          (r.errorReportedAt ? ` <span class="hint">[${r.errorReportedAt}]</span>` : "") +
+          `<div><strong>Endroit :</strong> ${r.errorLocation || "-"} — <strong>Détail :</strong> ${r.errorMessage || "-"}</div>`;
+        const acts = el("div", "acts");
+        acts.append(
+          btn("✓ تم التصحيح (Corrigé)", "mini add-cat", async () => {
+            r.errorStatus = "resolved";
+            r.teacherReply = "تم التصحيح (Correction effectuée)";
+            renderTeacherStudents();
+            render();
+            await saveData(`Resolve grading error for ${s.id}`);
+          }),
+          btn("Modifier note & Répondre", "mini", () => {
+            $("#gId").value = s.id; $("#gName").value = s.name; $("#gGroup").value = s.group || "";
+            $("#gMod").value = r.module; $("#gTd").value = r.td || ""; $("#gTest").value = r.test || "";
+            $("#gExam").value = r.exam || ""; $("#gAvg").value = r.avg || "";
+            $("#gNote").value = "تم التصحيح : ";
+            $("#gId").scrollIntoView({ behavior: "smooth" });
+          }),
+          btn("Autre ملاحظة", "mini", async () => {
+            const rep = prompt("Réponse / ملاحظة الأستاذ للطالب :", r.teacherReply || "");
+            if (rep == null) return;
+            r.errorStatus = "resolved";
+            r.teacherReply = rep.trim();
+            renderTeacherStudents();
+            render();
+            await saveData(`Reply to grading error for ${s.id}`);
+          })
+        );
+        row.append(info, acts);
+        errList.append(row);
+      }
+
+      /* 2. Copy scan requests */
+      if (r.status === "requested") {
+        reqCount++;
+        const row = el("div", "stu-admin-row");
+        const info = el("div");
+        info.innerHTML = `<strong>${s.id}</strong> — ${s.name} (${s.group || "-"}) | <em>${r.module}</em>` +
+          (r.requestedAt ? ` <span class="hint">[${r.requestedAt}]</span>` : "") +
+          (r.studentRequestNote ? `<div class="hint">Message : « ${r.studentRequestNote} »</div>` : "");
+        const acts = el("div", "acts");
+        acts.append(
+          btn("Joindre la copie / Répondre", "mini add-cat", () => {
+            $("#gId").value = s.id; $("#gName").value = s.name; $("#gGroup").value = s.group || "";
+            $("#gMod").value = r.module; $("#gTd").value = r.td || ""; $("#gTest").value = r.test || "";
+            $("#gExam").value = r.exam || ""; $("#gAvg").value = r.avg || ""; $("#gNote").value = r.teacherReply || r.note || "";
+            $("#gId").scrollIntoView({ behavior: "smooth" });
+          }),
+          btn("Marquer comme traité", "mini", async () => {
+            r.status = "reviewed";
+            renderTeacherStudents();
+            render();
+            await saveData(`Mark copy request reviewed for ${s.id}`);
+          })
+        );
+        row.append(info, acts);
+        reqList.append(row);
+      }
+    });
+  });
+
+  if ($("#errCount")) $("#errCount").textContent = errCount;
+  if (!errCount) errList.append(el("p", "empty", "Aucun signalement d'erreur en attente."));
+
+  if ($("#reqCount")) $("#reqCount").textContent = reqCount;
+  if (!reqCount) reqList.append(el("p", "empty", "Aucune demande de copie en attente."));
+
   if ($("#stuCount")) $("#stuCount").textContent = STUDENTS.length;
   if (!STUDENTS.length) { list.append(el("p", "empty", "Aucun étudiant enregistré.")); return; }
   STUDENTS.forEach((s, si) => {
@@ -439,13 +606,14 @@ function renderTeacherStudents() {
       const info = el("div");
       info.innerHTML = `<strong>${s.id}</strong> — ${s.name} (${s.group || "-"}) | <em>${r.module}</em> : TD=${r.td||"-"}, Test=${r.test||"-"}, Exam=${r.exam||"-"}, Moy=${r.avg||"-"} ` +
         (r.copyFile ? `<span class="badge-ok">Copie jointe</span>` : "") +
-        (r.status === "requested" ? ` <span class="badge-req">Demande de copie !</span>` : "");
+        (r.status === "requested" ? ` <span class="badge-req">Demande copie</span>` : "") +
+        (r.errorStatus === "reported" ? ` <span class="badge-req">Erreur signalée</span>` : "");
       const acts = el("div", "acts");
       acts.append(
         btn("Modifier / Joindre copie", "mini", () => {
           $("#gId").value = s.id; $("#gName").value = s.name; $("#gGroup").value = s.group || "";
           $("#gMod").value = r.module; $("#gTd").value = r.td || ""; $("#gTest").value = r.test || "";
-          $("#gExam").value = r.exam || ""; $("#gAvg").value = r.avg || ""; $("#gNote").value = r.note || "";
+          $("#gExam").value = r.exam || ""; $("#gAvg").value = r.avg || ""; $("#gNote").value = r.teacherReply || r.note || "";
           $("#gId").scrollIntoView({ behavior: "smooth" });
         }),
         btn("Supprimer", "mini danger", async () => {
@@ -453,6 +621,7 @@ function renderTeacherStudents() {
           s.records.splice(ri, 1);
           if (!s.records.length) STUDENTS.splice(si, 1);
           renderTeacherStudents();
+          render();
           await saveData("Remove student grade");
         })
       );
@@ -507,16 +676,24 @@ $("#gradeForm").onsubmit = async e => {
     rec.test = $("#gTest").value.trim();
     rec.exam = $("#gExam").value.trim();
     rec.avg = $("#gAvg").value.trim();
-    rec.note = $("#gNote").value.trim();
+    const replyVal = $("#gNote").value.trim();
+    rec.note = replyVal;
+    if (replyVal) rec.teacherReply = replyVal;
     if (copyPath) {
       rec.copyFile = copyPath;
       rec.status = "uploaded";
+    } else if (rec.status === "requested") {
+      rec.status = "reviewed";
+    }
+    if (rec.errorStatus === "reported") {
+      rec.errorStatus = "resolved";
     }
 
     $("#gradeForm").reset();
     $("#gradeErr").textContent = "";
     renderTeacherStudents();
-    await saveData(`Update grades for ${id}`);
+    render();
+    await saveData(`Update grades & reply for ${id}`);
   } catch (err) {
     $("#gradeErr").textContent = "Échec : " + err.message;
   }
