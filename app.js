@@ -3,7 +3,7 @@ const CONFIG = {
   email: "h.cheriet@ens-relizane.dz",
   branch: "main",
   repo: "hichemcher/teaching",
-  requestApi: "https://teaching-requests.YOUR-SUBDOMAIN.workers.dev" // <-- ضع رابط Cloudflare Worker هنا
+  requestApi: "https://snowy-feather-30f5.hicheriet.workers.dev/" // <-- ضع رابط Cloudflare Worker هنا
 };
 
 const TYPES = ["cours","td","tp","test","exam","corr","resume","video"];
