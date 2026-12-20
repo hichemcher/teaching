@@ -140,8 +140,7 @@ function render() {
     if (editing) {
       const acts = el("div", "acts");
       acts.append(
-        btn("Ajouter un chapitre", "mini", async () => { const ti = ask3("Titre du chapitre"); if (!ti) return;
-          m.chapters.push({ title: ti, items: [] }); render(); await saveData("Add chapter"); }),
+        btn("+ Ajouter un chapitre", "mini add-cat", () => openChap(mi)),
         btn("Supprimer le module", "mini danger", async () => { if (confirm("Supprimer ce module ?")) { MODULES.splice(mi, 1); render(); await saveData("Remove module"); } }));
       head.append(acts);
     }
@@ -153,7 +152,7 @@ function render() {
         (!q || [x.it.title, ch.title].map(o => [o.fr, o.ar, o.en].join(" ")).join(" ").toLowerCase().includes(q)));
       if (!its.length && (filter !== "all" || q)) return;
       shown++;
-      const id = `m${mi}c${ci}`, open = OPEN.has(id) || !!q;
+      const id = `m${mi}c${ci}`, open = OPEN.has(id) || !!q || editing;
       const box = el("div", "chap"); box.id = id;
       const hb = el("button", "chead"); hb.type = "button"; hb.setAttribute("aria-expanded", open);
       const chips = el("span", "chips");
@@ -162,6 +161,16 @@ function render() {
       hb.append(el("span", "plus"), el("span", "ctitle", tx(ch.title)), chips);
       const body = el("div", "cbody"); body.hidden = !open;
       hb.onclick = () => { const o = hb.getAttribute("aria-expanded") === "true"; hb.setAttribute("aria-expanded", !o); body.hidden = o; o ? OPEN.delete(id) : OPEN.add(id); };
+
+      /* Quick-add buttons directly inside the selected chapter when in edit mode */
+      if (editing) {
+        const qbar = el("div", "quick-add");
+        qbar.append(el("span", null, "Ajouter dans ce chapitre :"));
+        TYPES.forEach(ty => {
+          qbar.append(btn("+ " + T.fr.k[ty], "mini add-cat", () => openDoc(mi, ci, ty)));
+        });
+        body.append(qbar);
+      }
 
       TYPES.forEach(ty => {
         const g = its.filter(x => x.it.type === ty); if (!g.length) return;
@@ -185,7 +194,14 @@ function render() {
       const foot = el("div", "acts foot");
       foot.append(btn("🔗 " + t.copy, "mini", e => { try { navigator.clipboard.writeText(location.href.split("#")[0] + "#" + id); e.target.textContent = "✓"; } catch(x){} }));
       if (editing) foot.append(
-        btn("Ajouter un document", "mini", () => openDoc(mi, ci)),
+        btn("Renommer le chapitre", "mini", async () => {
+          const newName = prompt("Nouveau nom du chapitre :", ch.title.fr || "");
+          if (!newName || !newName.trim()) return;
+          const clean = newName.trim();
+          ch.title = { fr: clean, ar: clean, en: clean };
+          render();
+          await saveData("Rename chapter");
+        }),
         btn("Supprimer le chapitre", "mini danger", async () => { if (confirm("Supprimer ce chapitre et ses documents ?")) { m.chapters.splice(ci, 1); render(); await saveData("Remove chapter"); } }));
       body.append(foot);
       box.append(hb, body); sec.append(box);
@@ -286,16 +302,13 @@ $("#reqCopyForm").onsubmit = async e => {
   const { stu, rec, localReqKey } = reqTarget;
   const msg = $("#reqMsgInput").value.trim();
 
-  // Save locally so student sees immediate confirmation
   try { localStorage.setItem(localReqKey, new Date().toISOString()); } catch(err){}
   rec.status = "requested";
   if (msg) rec.studentRequestNote = msg;
 
-  // If teacher happens to be logged in, persist directly to GitHub
   if (editing && store.get("token")) {
     await saveData(`Copy request from ${stu.id}`);
   } else if (CONFIG.email) {
-    // Open pre-filled email to teacher so request arrives immediately without needing GitHub token
     const subject = encodeURIComponent(`[Demande de copie] ${stu.name} (${stu.id}) - ${rec.module}`);
     const body = encodeURIComponent(`Bonjour Dr. Cheriet,\n\nJe souhaite demander la consultation de ma copie :\n- Étudiant : ${stu.name}\n- Matricule : ${stu.id}\n- Groupe : ${stu.group || "-"}\n- Module : ${rec.module}\n- Message : ${msg || "Consultation de copie"}\n`);
     window.open(`mailto:${CONFIG.email}?subject=${subject}&body=${body}`, "_blank");
@@ -422,8 +435,39 @@ $("#logout").onclick = () => { store.del("token"); editing = false; render(); };
 $("#addModule").onclick = async () => { const ti = ask3("Nom du module"); if (!ti) return; MODULES.push({ title: ti, chapters: [] }); render(); await saveData("Add module"); };
 $("#editAnn").onclick = async () => { const a = ask3("Annonce (vide = aucune)", ANN); if (!a) return; ANN = a.fr ? a : {}; render(); await saveData("Update announcement"); };
 
+/* Add Chapter: Name Only */
+function openChap(mi) {
+  curM = mi;
+  $("#chapForm").reset();
+  $("#chapErr").textContent = "";
+  $("#chapModTarget").textContent = "Module : " + (MODULES[mi].title.fr || "");
+  $("#chapDlg").showModal();
+}
+$("#chapForm").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("#cName").value.trim();
+  if (!name) return;
+  const newIdx = MODULES[curM].chapters.length;
+  MODULES[curM].chapters.push({ title: { fr: name, ar: name, en: name }, items: [] });
+  OPEN.add(`m${curM}c${newIdx}`);
+  $("#chapDlg").close();
+  render();
+  await saveData("Add chapter");
+};
+
+/* Add Document directly on the selected chapter */
 $("#dType").innerHTML = TYPES.map(ty => `<option value="${ty}">${T.fr[ty]}</option>`).join("");
-function openDoc(mi, ci) { curM = mi; curC = ci; $("#docForm").reset(); $("#docErr").textContent = ""; $("#docDlg").showModal(); }
+function openDoc(mi, ci, preselectedType = "cours") {
+  curM = mi;
+  curC = ci;
+  $("#docForm").reset();
+  $("#docErr").textContent = "";
+  $("#dType").value = preselectedType;
+  const modName = MODULES[mi].title.fr || "";
+  const chapName = MODULES[mi].chapters[ci].title.fr || "";
+  $("#docChapTarget").textContent = `Destination : ${modName} → ${chapName}`;
+  $("#docDlg").showModal();
+}
 $("#docForm").onsubmit = async e => {
   e.preventDefault();
   const f = $("#dFile").files[0], url = $("#dUrl").value.trim(), fr = $("#dFr").value.trim();
@@ -436,7 +480,10 @@ $("#docForm").onsubmit = async e => {
       title: { fr, ar: $("#dAr").value.trim() || fr, en: $("#dEn").value.trim() || fr } };
     if ($("#dAvail").value) it.available = $("#dAvail").value;
     MODULES[curM].chapters[curC].items.push(it);
-    $("#docDlg").close(); render(); await saveData("Add document");
+    OPEN.add(`m${curM}c${curC}`);
+    $("#docDlg").close();
+    render();
+    await saveData("Add document");
   } catch(err) { $("#docErr").textContent = "Échec : " + err.message; }
 };
 
