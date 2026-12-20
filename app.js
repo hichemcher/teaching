@@ -1,6 +1,6 @@
 /* ===== 1. Texts & Config ===== */
 const CONFIG = {
-  email: "hه.cheriet@gmail.com",
+  email: "hi.cheriet@gmail.com",
   branch: "main",
   repo: "hichemcher/teaching",
   requestApi: "https://snowy-feather-30f5.hicheriet.workers.dev/", // <-- ضع رابط Cloudflare Worker هنا
