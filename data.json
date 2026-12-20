@@ -158,5 +158,22 @@
         }
       ]
     }
+  ],
+  "students": [
+    {
+      "id": "55",
+      "name": "Cheriet Hichem",
+      "group": "G1",
+      "records": [
+        {
+          "module": "ASD",
+          "td": "13",
+          "test": "12",
+          "exam": "13",
+          "avg": "12.3",
+          "note": ""
+        }
+      ]
+    }
   ]
 }
