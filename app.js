@@ -3,23 +3,33 @@ const CONFIG = {
   email: "h.cheriet@ens-relizane.dz",
   branch: "main",
   repo: "hichemcher/teaching",
-  requestApi: "https://snowy-feather-30f5.hicheriet.workers.dev/" // <-- ضع رابط Cloudflare Worker هنا
+  requestApi: "https://snowy-feather-30f5.hicheriet.workers.dev/", // <-- ضع رابط Cloudflare Worker هنا
+  supabaseUrl: "https://YOUR-PROJECT.supabase.co", // <-- ضع Project URL من Supabase هنا
+  supabaseKey: "YOUR-SUPABASE-ANON-KEY"          // <-- ضع anon public key من Supabase 
 };
+
+const sb = (typeof supabase !== "undefined" && CONFIG.supabaseUrl.startsWith("https://") && !CONFIG.supabaseUrl.includes("YOUR-PROJECT"))
+  ? supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey)
+  : null;
 
 const TYPES = ["cours","td","tp","test","exam","corr","resume","video"];
 const T = {
   fr:{brand:"Dr. Hichem Cheriet",title:"Cours, TD, TP et Examens",
       subtitle:"ENS Relizane — Algorithmique et structures de données, Traitement du signal. Retrouvez chaque chapitre avec ses cours, TD, TP, tests, examens et corrigés.",
-      cta:"Voir les chapitres",marksCta:"Notes & Copies",school:"École Normale Supérieure de Relizane (ENS Relizane)",contact:"Contact",open:"Télécharger",link:"Ouvrir",
+      cta:"Voir les chapitres",marksCta:"Espace Étudiants",school:"École Normale Supérieure de Relizane (ENS Relizane)",contact:"Contact",open:"Télécharger",link:"Ouvrir",
       none:"Aucun document dans ce chapitre.",nores:"Aucun résultat.",all:"Tout",nw:"Nouveau",search:"Rechercher un chapitre ou un document…",
       cours:"Cours",td:"TD",tp:"TP",test:"Tests / Interros",exam:"Examens",corr:"Corrigés",resume:"Fiches et résumés",video:"Vidéos et liens",
       k:{cours:"Cours",td:"TD",tp:"TP",test:"Test",exam:"Examen",corr:"Corrigé",resume:"Fiche",video:"Lien"},
       expand:"Tout ouvrir",collapse:"Tout fermer",copy:"Copier le lien du chapitre",prev:"Aperçu",avail:"Disponible le",
-      marksTitle:"Espace Étudiants — Consultation des notes et copies",
-      marksSub:"Entrez votre matricule pour consulter vos notes, visualiser votre copie scannée, demander votre copie ou signaler une erreur de correction.",
-      marksPlaceholder:"Entrez votre matricule…",
-      marksBtn:"Consulter mes notes",
-      stuNotFound:"Aucun étudiant trouvé avec ce matricule.",
+      marksTitle:"Espace Étudiants Sécurisé — Notes & Copies",
+      marksSub:"Créez un compte avec votre matricule et confirmez votre adresse e-mail pour consulter vos notes, visualiser votre copie ou signaler une erreur.",
+      tabLogin:"Se connecter",tabRegister:"Créer un compte étudiant",
+      nomLabel:"Nom",prenomLabel:"Prénom",matriculeLabel:"Numéro d'inscription (Matricule)",anneeLabel:"Année d'étude",
+      emailLabel:"Adresse e-mail",passLabel:"Mot de passe",
+      loginBtn:"Connexion",registerBtn:"S'inscrire et recevoir l'e-mail de confirmation",stuLogout:"Déconnexion",
+      regSuccess:"✓ Compte créé ! Un e-mail de confirmation vient d'être envoyé à votre boîte mail. Cliquez sur le lien reçu pour activer votre compte, puis connectez-vous.",
+      emailNotConfirmed:"Veuillez d'abord confirmer votre adresse e-mail via le lien envoyé dans votre boîte de réception.",
+      stuNotFound:"Aucune note enregistrée pour votre matricule pour le moment.",
       stuName:"Étudiant",stuGroup:"Groupe",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Examen",colAvg:"Moyenne",colCopy:"Copie & Révision",
       viewCopy:"Voir ma copie",reqCopy:"Demander ma copie",copyRequested:"Demande envoyée",
       reportErrBtn:"Signaler une erreur",errReported:"Erreur signalée",
@@ -32,16 +42,20 @@ const T = {
       reqSending:"Envoi en cours…",reqSend:"Envoyer la demande",errSend:"Envoyer le signalement",cancel:"Annuler"},
   ar:{brand:"Dr. Hichem Cheriet",title:"المحاضرات والأعمال الموجهة والامتحانات",
       subtitle:"المدرسة العليا للأساتذة بغليزان — الخوارزميات وهياكل المعطيات، ومعالجة الإشارة. تجدون كل فصل مقسمًا إلى محاضرات، أعمال موجهة، تطبيقية، فروض، امتحانات وتصحيحات.",
-      cta:"عرض الفصول",marksCta:"النقاط وأوراق الإجابة",school:"المدرسة العليا للأساتذة بغليزان",contact:"للتواصل",open:"تحميل",link:"فتح",
+      cta:"عرض الفصول",marksCta:"فضاء الطلبة",school:"المدرسة العليا للأساتذة بغليزان",contact:"للتواصل",open:"تحميل",link:"فتح",
       none:"لا توجد وثائق في هذا الفصل.",nores:"لا توجد نتائج.",all:"الكل",nw:"جديد",search:"ابحث عن فصل أو وثيقة…",
       cours:"محاضرات",td:"أعمال موجهة",tp:"أعمال تطبيقية",test:"فروض / استجوابات",exam:"امتحانات",corr:"تصحيحات",resume:"ملخصات",video:"فيديوهات وروابط",
       k:{cours:"محاضرة",td:"أعمال موجهة",tp:"أعمال تطبيقية",test:"فرض",exam:"امتحان",corr:"تصحيح",resume:"ملخص",video:"رابط"},
       expand:"فتح الكل",collapse:"إغلاق الكل",copy:"نسخ رابط الفصل",prev:"معاينة",avail:"متاح بتاريخ",
-      marksTitle:"فضاء الطلبة — الاطلاع على النقاط وأوراق الإجابة",
-      marksSub:"أدخل رقم التسجيل للاطلاع على نقاطك، معاينة ورقة إجابتك، طلب الورقة أو التبليغ عن خطأ في التصحيح.",
-      marksPlaceholder:"أدخل رقم التسجيل…",
-      marksBtn:"عرض النقاط",
-      stuNotFound:"لم يتم العثور على أي طالب بهذا الرقم.",
+      marksTitle:"فضاء الطلبة المحمي — النقاط وأوراق الإجابة",
+      marksSub:"أنشئ حسابًا برقم تسجيلك وأكّد بريدك الإلكتروني للاطلاع على نقاطك، معاينة ورقة إجابتك، طلب الورقة أو التبليغ عن خطأ في التصحيح.",
+      tabLogin:"تسجيل الدخول",tabRegister:"إنشاء حساب طالب جديد",
+      nomLabel:"اللقب",prenomLabel:"الاسم",matriculeLabel:"رقم التسجيل",anneeLabel:"السنة الدراسية",
+      emailLabel:"البريد الإلكتروني",passLabel:"كلمة السر",
+      loginBtn:"دخول",registerBtn:"تسجيل وإرسال رابط التأكيد للإيميل",stuLogout:"تسجيل الخروج",
+      regSuccess:"✓ تم إنشاء الحساب بنجاح! تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. يرجى فتح بريدك والضغط على رابط التأكيد لتفعيل حسابك ثم تسجيل الدخول.",
+      emailNotConfirmed:"يرجى تأكيد بريدك الإلكتروني أولاً عبر الرابط المرسل إليك.",
+      stuNotFound:"لا توجد نقاط مسجلة برقم تسجيلك حالياً.",
       stuName:"الطالب(ة)",stuGroup:"الفوج",colMod:"المقياس",colTd:"أ.م / أ.ت",colTest:"الفرض",colExam:"الامتحان",colAvg:"المعدل",colCopy:"ورقة الإجابة والمراجعة",
       viewCopy:"معاينة ورقتي",reqCopy:"طلب ورقتي",copyRequested:"تم إرسال طلب الورقة",
       reportErrBtn:"التبليغ عن خطأ",errReported:"تم التبليغ عن الخطأ",
@@ -54,16 +68,20 @@ const T = {
       reqSending:"جاري الإرسال…",reqSend:"إرسال الطلب",errSend:"إرسال البلاغ",cancel:"إلغاء"},
   en:{brand:"Dr. Hichem Cheriet",title:"Lectures, Tutorials, Labs & Exams",
       subtitle:"ENS Relizane — Algorithms and Data Structures, Signal Processing. Browse each chapter organized by lectures, tutorials (TD), labs (TP), tests, exams and solutions.",
-      cta:"Browse chapters",marksCta:"Marks & Exam Copies",school:"École Normale Supérieure of Relizane (ENS Relizane)",contact:"Contact",open:"Download",link:"Open",
+      cta:"Browse chapters",marksCta:"Student Space",school:"École Normale Supérieure of Relizane (ENS Relizane)",contact:"Contact",open:"Download",link:"Open",
       none:"No documents in this chapter.",nores:"No results.",all:"All",nw:"New",search:"Search a chapter or document…",
       cours:"Lectures",td:"Tutorials (TD)",tp:"Labs (TP)",test:"Tests / Quizzes",exam:"Exams",corr:"Solutions",resume:"Summaries",video:"Videos and links",
       k:{cours:"Lecture",td:"TD",tp:"Lab",test:"Test",exam:"Exam",corr:"Solution",resume:"Summary",video:"Link"},
       expand:"Expand all",collapse:"Collapse all",copy:"Copy chapter link",prev:"Preview",avail:"Available on",
-      marksTitle:"Student Space — Marks & Exam Copies",
-      marksSub:"Enter your Student ID to view your marks, inspect your scanned copy, request your copy, or report a grading mistake.",
-      marksPlaceholder:"Enter your Student ID…",
-      marksBtn:"Check my marks",
-      stuNotFound:"No student record found for this ID.",
+      marksTitle:"Protected Student Space — Marks & Exam Copies",
+      marksSub:"Register with your Student ID and confirm your email address to view your marks, inspect your scanned copy, or report a grading error.",
+      tabLogin:"Sign in",tabRegister:"Create student account",
+      nomLabel:"Last Name",prenomLabel:"First Name",matriculeLabel:"Student ID (Matricule)",anneeLabel:"Academic Year",
+      emailLabel:"Email address",passLabel:"Password",
+      loginBtn:"Sign in",registerBtn:"Register & Send Confirmation Email",stuLogout:"Sign out",
+      regSuccess:"✓ Account created! A confirmation email has been sent to your inbox. Please click the verification link in your email, then sign in.",
+      emailNotConfirmed:"Please confirm your email address first using the link sent to your inbox.",
+      stuNotFound:"No marks recorded for your Student ID yet.",
       stuName:"Student",stuGroup:"Group",colMod:"Module",colTd:"TD / TP",colTest:"Test",colExam:"Exam",colAvg:"Average",colCopy:"Exam Copy & Review",
       viewCopy:"View my copy",reqCopy:"Request my copy",copyRequested:"Copy requested",
       reportErrBtn:"Report grading error",errReported:"Error reported",
@@ -86,7 +104,7 @@ const store = {
   del:k => { try { sessionStorage.removeItem(k); } catch(e){} }
 };
 let lang = "fr", filter = "all", query = "", MODULES = [], STUDENTS = [], ANN = {}, editing = false, curM = 0, curC = 0;
-let activeStudentId = "", reqTarget = null, errTarget = null;
+let currentStudent = null, studentTickets = [], reqTarget = null, errTarget = null;
 const OPEN = new Set();
 try { lang = localStorage.getItem("lang") || "fr"; } catch(e){}
 if (!T[lang]) lang = "fr";
@@ -95,8 +113,8 @@ let theme = "light";
 try { theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch(e){}
 applyTheme(theme);
 
-/* ===== 3. GitHub API (edit mode) ===== */
-const repo = () => store.get("repo");
+/* ===== 3. GitHub API (Teacher edit mode) ===== */
+const repo = () => store.get("repo") || CONFIG.repo;
 async function gh(path, opts = {}) {
   const r = await fetch("https://api.github.com" + path, { ...opts, headers: {
     Authorization: "Bearer " + store.get("token"), Accept: "application/vnd.github+json", "Content-Type": "application/json" }});
@@ -127,7 +145,120 @@ const ask3 = (label, d = {}) => {
   return { fr, ar, en };
 };
 
-/* ===== 4. Render ===== */
+/* ===== 4. Student Authentication (Registration + Email Confirmation + Login) ===== */
+$("#tabLoginBtn").onclick = () => {
+  $("#tabLoginBtn").setAttribute("aria-pressed", "true");
+  $("#tabRegBtn").setAttribute("aria-pressed", "false");
+  $("#stuLoginForm").hidden = false;
+  $("#stuRegisterForm").hidden = true;
+};
+$("#tabRegBtn").onclick = () => {
+  $("#tabLoginBtn").setAttribute("aria-pressed", "false");
+  $("#tabRegBtn").setAttribute("aria-pressed", "true");
+  $("#stuLoginForm").hidden = true;
+  $("#stuRegisterForm").hidden = false;
+};
+
+$("#stuRegisterForm").onsubmit = async e => {
+  e.preventDefault();
+  const t = T[lang];
+  if (!sb) { $("#stuRegMsg").textContent = "Configurez CONFIG.supabaseUrl et CONFIG.supabaseKey."; return; }
+  const nom = $("#regNom").value.trim().toUpperCase();
+  const prenom = $("#regPrenom").value.trim();
+  const matricule = normalizeId($("#regMatricule").value);
+  const annee = $("#regAnnee").value;
+  const email = $("#regEmail").value.trim();
+  const password = $("#regPass").value;
+
+  $("#stuRegMsg").style.color = "var(--teal)";
+  $("#stuRegMsg").textContent = t.reqSending;
+
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: window.location.origin + window.location.pathname,
+      data: { nom, prenom, matricule, annee }
+    }
+  });
+
+  if (error) {
+    $("#stuRegMsg").style.color = "#b3261e";
+    $("#stuRegMsg").textContent = error.message;
+    return;
+  }
+
+  if (data.user) {
+    await sb.from("student_profiles").upsert({
+      user_id: data.user.id,
+      matricule,
+      nom,
+      prenom,
+      annee,
+      email
+    });
+  }
+
+  $("#stuRegisterForm").reset();
+  $("#stuRegMsg").style.color = "var(--teal)";
+  $("#stuRegMsg").textContent = t.regSuccess;
+};
+
+$("#stuLoginForm").onsubmit = async e => {
+  e.preventDefault();
+  const t = T[lang];
+  if (!sb) { $("#stuLoginMsg").textContent = "Configurez CONFIG.supabaseUrl et CONFIG.supabaseKey."; return; }
+  const email = $("#loginEmail").value.trim();
+  const password = $("#loginPass").value;
+
+  $("#stuLoginMsg").textContent = t.reqSending;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    $("#stuLoginMsg").textContent = error.message.includes("Email not confirmed") ? t.emailNotConfirmed : error.message;
+    return;
+  }
+  $("#stuLoginForm").reset();
+  $("#stuLoginMsg").textContent = "";
+  await loadStudentSession(data.user);
+};
+
+$("#stuLogoutBtn").onclick = async () => {
+  if (sb) await sb.auth.signOut();
+  currentStudent = null;
+  studentTickets = [];
+  render();
+};
+
+async function loadStudentSession(user) {
+  if (!user || !sb) { currentStudent = null; return; }
+  const meta = user.user_metadata || {};
+  let { data: prof } = await sb.from("student_profiles").select("*").eq("user_id", user.id).maybeSingle();
+  if (!prof && meta.matricule) {
+    const newProf = {
+      user_id: user.id,
+      matricule: meta.matricule,
+      nom: meta.nom || "",
+      prenom: meta.prenom || "",
+      annee: meta.annee || "",
+      email: user.email
+    };
+    await sb.from("student_profiles").upsert(newProf);
+    prof = newProf;
+  }
+  currentStudent = {
+    userId: user.id,
+    email: user.email,
+    matricule: (prof && prof.matricule) || meta.matricule || "",
+    nom: (prof && prof.nom) || meta.nom || "",
+    prenom: (prof && prof.prenom) || meta.prenom || "",
+    annee: (prof && prof.annee) || meta.annee || ""
+  };
+  const { data: tickets } = await sb.from("student_tickets").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+  studentTickets = tickets || [];
+  render();
+}
+
+/* ===== 5. Render ===== */
 function render() {
   const t = T[lang], tx = o => (o && (o[lang] || o.fr)) || "";
   const today = new Date().toISOString().slice(0, 10), q = query.trim().toLowerCase();
@@ -138,16 +269,10 @@ function render() {
   document.querySelectorAll("[data-i18n]").forEach(e => { if (t[e.dataset.i18n]) e.textContent = t[e.dataset.i18n]; });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("#q").placeholder = t.search; $("#expAll").textContent = t.expand; $("#colAll").textContent = t.collapse;
-  $("#studentIdInput").placeholder = t.marksPlaceholder;
   const c = $("#contact"); c.textContent = "";
   if (CONFIG.email) { c.append(t.contact + " : "); const a = el("a", null, CONFIG.email); a.href = "mailto:" + CONFIG.email; c.append(a); }
   $("#bar").hidden = !editing; $("#editLink").hidden = editing;
   const ann = $("#ann"), at = ANN[lang] || ANN.fr || ""; ann.textContent = at; ann.hidden = !at;
-
-  /* Count incoming copy requests + error reports for teacher badge */
-  const pendingAlerts = STUDENTS.reduce((acc, s) => acc + (s.records || []).filter(r => r.status === "requested" || r.errorStatus === "reported").length, 0);
-  const badge = $("#reqBadge");
-  if (badge) { badge.textContent = pendingAlerts; badge.hidden = pendingAlerts === 0; }
 
   const all = MODULES.flatMap(m => m.chapters.flatMap(ch => ch.items));
   const nav = $("#filters"); nav.innerHTML = "";
@@ -235,28 +360,40 @@ function render() {
   });
   if (!root.children.length) root.append(el("p", "empty", t.nores));
 
-  if (activeStudentId) renderStudentCard(activeStudentId);
+  renderAuthenticatedStudentArea();
 }
 
-/* ===== 5. Student Marks, Copy Request & Error Report ===== */
-function renderStudentCard(idInput) {
+/* ===== 6. Authenticated Student Card, Copy Request & Error Report ===== */
+function renderAuthenticatedStudentArea() {
   const t = T[lang];
+  const authBox = $("#stuAuthBox");
+  const authBar = $("#stuAuthBar");
   const res = $("#studentResult");
   res.innerHTML = "";
-  const cleanId = idInput.trim().toLowerCase();
-  if (!cleanId) return;
 
+  if (!currentStudent) {
+    authBox.hidden = false;
+    authBar.hidden = true;
+    return;
+  }
+
+  authBox.hidden = true;
+  authBar.hidden = false;
+  $("#stuLoggedBadge").textContent = `✓ ${currentStudent.nom} ${currentStudent.prenom} (${currentStudent.matricule} • ${currentStudent.annee})`;
+
+  const cleanId = currentStudent.matricule.trim().toLowerCase();
   const stu = STUDENTS.find(s => String(s.id).trim().toLowerCase() === cleanId);
+
   if (!stu) {
-    res.append(el("p", "err", t.stuNotFound));
+    res.append(el("p", "empty", t.stuNotFound));
     return;
   }
 
   const card = el("div", "stu-card");
   const head = el("div", "stu-header");
   head.append(
-    el("strong", null, `${t.stuName} : ${stu.name} (${stu.id})`),
-    stu.group ? el("span", "chip", `${t.stuGroup} : ${stu.group}`) : el("span")
+    el("strong", null, `${t.stuName} : ${currentStudent.nom} ${currentStudent.prenom} (${stu.id})`),
+    el("span", "chip", `${currentStudent.annee}${stu.group ? " • " + t.stuGroup + " " + stu.group : ""}`)
   );
   card.append(head);
 
@@ -279,8 +416,9 @@ function renderStudentCard(idInput) {
     );
 
     const tdCopy = el("td");
-    const localReqKey = `copy_req_${stu.id}_${ri}`;
-    const isRequested = rec.status === "requested" || localStorage.getItem(localReqKey);
+    const modTickets = studentTickets.filter(tk => tk.module.toLowerCase() === rec.module.toLowerCase());
+    const reqTicket = modTickets.find(tk => tk.ticket_type === "copy_request");
+    const errTicket = modTickets.find(tk => tk.ticket_type === "error_report");
     const wrap = el("div", "acts");
 
     if (rec.copyFile) {
@@ -291,25 +429,24 @@ function renderStudentCard(idInput) {
       a.href = rec.copyFile; a.target = "_blank"; a.rel = "noopener";
       wrap.append(a);
 
-      /* After viewing the copy, student can report where a grading mistake is */
-      if (rec.errorStatus === "reported") {
+      if (errTicket && errTicket.status === "pending") {
         wrap.append(el("span", "badge-req", "⏳ " + t.errReported));
       } else {
         wrap.append(btn(t.reportErrBtn, "mini danger", () => {
           errTarget = { stu, rec, ri };
-          $("#errReportInfo").textContent = `${stu.name} (${stu.id}) — ${rec.module}`;
+          $("#errReportInfo").textContent = `${currentStudent.nom} ${currentStudent.prenom} (${stu.id}) — ${rec.module}`;
           $("#errLocInput").value = "";
           $("#errMsgInput").value = "";
           $("#errReportStatus").textContent = "";
           $("#errReportDlg").showModal();
         }));
       }
-    } else if (isRequested) {
+    } else if (reqTicket && reqTicket.status === "pending") {
       wrap.append(el("span", "badge-req", "✓ " + t.copyRequested));
     } else {
       wrap.append(btn(t.reqCopy, "mini", () => {
-        reqTarget = { stu, rec, ri, localReqKey };
-        $("#reqCopyInfo").textContent = `${stu.name} (${stu.id}) — ${rec.module}`;
+        reqTarget = { stu, rec, ri };
+        $("#reqCopyInfo").textContent = `${currentStudent.nom} ${currentStudent.prenom} (${stu.id}) — ${rec.module}`;
         $("#reqMsgInput").value = "";
         $("#reqErr").textContent = "";
         $("#reqCopyDlg").showModal();
@@ -317,8 +454,7 @@ function renderStudentCard(idInput) {
     }
     tdCopy.append(wrap);
 
-    /* Display teacher's reply ("Tem la correction" or other notes) */
-    const replyText = rec.teacherReply || rec.note;
+    const replyText = (errTicket && errTicket.teacher_reply) || (reqTicket && reqTicket.teacher_reply) || rec.teacherReply || rec.note;
     if (replyText) {
       const replyBadge = el("div", "badge-ok", t.teacherReplyPrefix + replyText);
       replyBadge.style.marginTop = ".4rem";
@@ -333,75 +469,65 @@ function renderStudentCard(idInput) {
   res.append(card);
 }
 
-$("#idLookupForm").onsubmit = e => {
-  e.preventDefault();
-  activeStudentId = $("#studentIdInput").value.trim();
-  renderStudentCard(activeStudentId);
-};
-
-async function submitPlatformTicket(payload) {
-  if (editing && store.get("token")) {
-    return true;
-  }
-  if (!CONFIG.requestApi || CONFIG.requestApi.includes("YOUR-SUBDOMAIN")) {
-    throw new Error("Configurez CONFIG.requestApi pour envoyer directement dans la plateforme.");
-  }
-  const resp = await fetch(CONFIG.requestApi, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  if (!resp.ok) throw new Error("Erreur serveur (" + resp.status + ")");
-  return true;
-}
-
 $("#reqCopyForm").onsubmit = async e => {
   e.preventDefault();
-  if (!reqTarget) return;
+  if (!reqTarget || !currentStudent || !sb) return;
   const t = T[lang];
-  const { stu, rec, localReqKey } = reqTarget;
+  const { stu, rec } = reqTarget;
   const msg = $("#reqMsgInput").value.trim();
 
   $("#reqErr").textContent = t.reqSending;
-  try {
-    await submitPlatformTicket({ type: "request", studentId: stu.id, module: rec.module, message: msg });
-    rec.status = "requested";
-    rec.studentRequestNote = msg;
-    rec.requestedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
-    if (editing && store.get("token")) await saveData(`Copy request from ${stu.id}`);
-    try { localStorage.setItem(localReqKey, new Date().toISOString()); } catch(err){}
-    $("#reqCopyDlg").close();
-    render();
-  } catch (err) {
-    $("#reqErr").textContent = err.message;
+  const { data, error } = await sb.from("student_tickets").insert({
+    user_id: currentStudent.userId,
+    matricule: stu.id,
+    full_name: `${currentStudent.nom} ${currentStudent.prenom}`,
+    annee: currentStudent.annee,
+    email: currentStudent.email,
+    module: rec.module,
+    ticket_type: "copy_request",
+    message: msg
+  }).select().single();
+
+  if (error) {
+    $("#reqErr").textContent = error.message;
+    return;
   }
+  if (data) studentTickets.unshift(data);
+  $("#reqCopyDlg").close();
+  renderAuthenticatedStudentArea();
 };
 
 $("#errReportForm").onsubmit = async e => {
   e.preventDefault();
-  if (!errTarget) return;
+  if (!errTarget || !currentStudent || !sb) return;
   const t = T[lang];
   const { stu, rec } = errTarget;
   const loc = $("#errLocInput").value.trim();
   const msg = $("#errMsgInput").value.trim();
 
   $("#errReportStatus").textContent = t.reqSending;
-  try {
-    await submitPlatformTicket({ type: "error", studentId: stu.id, module: rec.module, location: loc, message: msg });
-    rec.errorStatus = "reported";
-    rec.errorLocation = loc;
-    rec.errorMessage = msg;
-    rec.errorReportedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
-    rec.teacherReply = "";
-    if (editing && store.get("token")) await saveData(`Grading error report from ${stu.id}`);
-    $("#errReportDlg").close();
-    render();
-  } catch (err) {
-    $("#errReportStatus").textContent = err.message;
+  const { data, error } = await sb.from("student_tickets").insert({
+    user_id: currentStudent.userId,
+    matricule: stu.id,
+    full_name: `${currentStudent.nom} ${currentStudent.prenom}`,
+    annee: currentStudent.annee,
+    email: currentStudent.email,
+    module: rec.module,
+    ticket_type: "error_report",
+    error_location: loc,
+    message: msg
+  }).select().single();
+
+  if (error) {
+    $("#errReportStatus").textContent = error.message;
+    return;
   }
+  if (data) studentTickets.unshift(data);
+  $("#errReportDlg").close();
+  renderAuthenticatedStudentArea();
 };
 
-/* ===== 6. Teacher Grade, Requests & Errors Inbox + Excel Upload ===== */
+/* ===== 7. Teacher Excel Upload & Student Grades Management ===== */
 function normalizeId(val) {
   if (val == null) return "";
   if (typeof val === "number") return Math.round(val).toString();
@@ -464,7 +590,7 @@ $("#xlsImportForm").onsubmit = async e => {
   const mod = $("#xlsMod").value.trim();
   if (!file || !mod) return;
   if (typeof XLSX === "undefined") {
-    $("#xlsErr").textContent = "Bibliothèque Excel non chargée. Vérifiez votre connexion Internet.";
+    $("#xlsErr").textContent = "Bibliothèque Excel non chargée.";
     return;
   }
 
@@ -520,83 +646,10 @@ function renderTeacherStudents() {
   reqList.innerHTML = "";
   list.innerHTML = "";
 
-  let errCount = 0;
-  let reqCount = 0;
-
-  STUDENTS.forEach(s => {
-    (s.records || []).forEach(r => {
-      /* 1. Grading error reports after copy inspection */
-      if (r.errorStatus === "reported") {
-        errCount++;
-        const row = el("div", "stu-admin-row");
-        const info = el("div");
-        info.innerHTML = `<strong>${s.id}</strong> — ${s.name} (${s.group || "-"}) | <em>${r.module}</em>` +
-          (r.errorReportedAt ? ` <span class="hint">[${r.errorReportedAt}]</span>` : "") +
-          `<div><strong>Endroit :</strong> ${r.errorLocation || "-"} — <strong>Détail :</strong> ${r.errorMessage || "-"}</div>`;
-        const acts = el("div", "acts");
-        acts.append(
-          btn("✓ تم التصحيح (Corrigé)", "mini add-cat", async () => {
-            r.errorStatus = "resolved";
-            r.teacherReply = "تم التصحيح (Correction effectuée)";
-            renderTeacherStudents();
-            render();
-            await saveData(`Resolve grading error for ${s.id}`);
-          }),
-          btn("Modifier note & Répondre", "mini", () => {
-            $("#gId").value = s.id; $("#gName").value = s.name; $("#gGroup").value = s.group || "";
-            $("#gMod").value = r.module; $("#gTd").value = r.td || ""; $("#gTest").value = r.test || "";
-            $("#gExam").value = r.exam || ""; $("#gAvg").value = r.avg || "";
-            $("#gNote").value = "تم التصحيح : ";
-            $("#gId").scrollIntoView({ behavior: "smooth" });
-          }),
-          btn("Autre ملاحظة", "mini", async () => {
-            const rep = prompt("Réponse / ملاحظة الأستاذ للطالب :", r.teacherReply || "");
-            if (rep == null) return;
-            r.errorStatus = "resolved";
-            r.teacherReply = rep.trim();
-            renderTeacherStudents();
-            render();
-            await saveData(`Reply to grading error for ${s.id}`);
-          })
-        );
-        row.append(info, acts);
-        errList.append(row);
-      }
-
-      /* 2. Copy scan requests */
-      if (r.status === "requested") {
-        reqCount++;
-        const row = el("div", "stu-admin-row");
-        const info = el("div");
-        info.innerHTML = `<strong>${s.id}</strong> — ${s.name} (${s.group || "-"}) | <em>${r.module}</em>` +
-          (r.requestedAt ? ` <span class="hint">[${r.requestedAt}]</span>` : "") +
-          (r.studentRequestNote ? `<div class="hint">Message : « ${r.studentRequestNote} »</div>` : "");
-        const acts = el("div", "acts");
-        acts.append(
-          btn("Joindre la copie / Répondre", "mini add-cat", () => {
-            $("#gId").value = s.id; $("#gName").value = s.name; $("#gGroup").value = s.group || "";
-            $("#gMod").value = r.module; $("#gTd").value = r.td || ""; $("#gTest").value = r.test || "";
-            $("#gExam").value = r.exam || ""; $("#gAvg").value = r.avg || ""; $("#gNote").value = r.teacherReply || r.note || "";
-            $("#gId").scrollIntoView({ behavior: "smooth" });
-          }),
-          btn("Marquer comme traité", "mini", async () => {
-            r.status = "reviewed";
-            renderTeacherStudents();
-            render();
-            await saveData(`Mark copy request reviewed for ${s.id}`);
-          })
-        );
-        row.append(info, acts);
-        reqList.append(row);
-      }
-    });
-  });
-
-  if ($("#errCount")) $("#errCount").textContent = errCount;
-  if (!errCount) errList.append(el("p", "empty", "Aucun signalement d'erreur en attente."));
-
-  if ($("#reqCount")) $("#reqCount").textContent = reqCount;
-  if (!reqCount) reqList.append(el("p", "empty", "Aucune demande de copie en attente."));
+  if ($("#errCount")) $("#errCount").textContent = 0;
+  errList.append(el("p", "empty", "Consultez et répondez aux signalements directement dans votre tableau Supabase (student_tickets) ou ci-dessous via le matricule."));
+  if ($("#reqCount")) $("#reqCount").textContent = 0;
+  reqList.append(el("p", "empty", "Consultez les demandes dans votre tableau Supabase (student_tickets) et joignez la copie scannée ci-dessous."));
 
   if ($("#stuCount")) $("#stuCount").textContent = STUDENTS.length;
   if (!STUDENTS.length) { list.append(el("p", "empty", "Aucun étudiant enregistré.")); return; }
@@ -605,9 +658,7 @@ function renderTeacherStudents() {
       const row = el("div", "stu-admin-row");
       const info = el("div");
       info.innerHTML = `<strong>${s.id}</strong> — ${s.name} (${s.group || "-"}) | <em>${r.module}</em> : TD=${r.td||"-"}, Test=${r.test||"-"}, Exam=${r.exam||"-"}, Moy=${r.avg||"-"} ` +
-        (r.copyFile ? `<span class="badge-ok">Copie jointe</span>` : "") +
-        (r.status === "requested" ? ` <span class="badge-req">Demande copie</span>` : "") +
-        (r.errorStatus === "reported" ? ` <span class="badge-req">Erreur signalée</span>` : "");
+        (r.copyFile ? `<span class="badge-ok">Copie jointe</span>` : "");
       const acts = el("div", "acts");
       acts.append(
         btn("Modifier / Joindre copie", "mini", () => {
@@ -682,11 +733,6 @@ $("#gradeForm").onsubmit = async e => {
     if (copyPath) {
       rec.copyFile = copyPath;
       rec.status = "uploaded";
-    } else if (rec.status === "requested") {
-      rec.status = "reviewed";
-    }
-    if (rec.errorStatus === "reported") {
-      rec.errorStatus = "resolved";
     }
 
     $("#gradeForm").reset();
@@ -699,7 +745,7 @@ $("#gradeForm").onsubmit = async e => {
   }
 };
 
-/* ===== 7. Events ===== */
+/* ===== 8. Events ===== */
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch(e){} render(); });
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 $("#pvDlg").onclose = () => $("#pvFrame").removeAttribute("src");
@@ -719,7 +765,8 @@ $("#loginForm").onsubmit = async e => {
   try {
     const r = await gh(`/repos/${repo()}`);
     if (!r.permissions || !r.permissions.push) throw new Error("Ce jeton n'a pas le droit d'écriture sur ce dépôt.");
-    editing = true; $("#loginDlg").close(); setStatus("Mode édition activé"); render();
+    editing = true; $("#loginDlg").close(); setStatus("Mode édition activé");
+    render();
   } catch(err) { store.del("token"); $("#loginErr").textContent = "Connexion refusée : " + err.message; }
 };
 $("#logout").onclick = () => { store.del("token"); editing = false; render(); };
@@ -776,14 +823,25 @@ $("#docForm").onsubmit = async e => {
   } catch(err) { $("#docErr").textContent = "Échec : " + err.message; }
 };
 
-/* ===== 8. Start ===== */
+/* ===== 9. Start ===== */
 fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   MODULES = (d.modules || []).map(m => ({ ...m, chapters: m.chapters || [] }));
   ANN = d.announcement || {};
   STUDENTS = d.students || [];
 }).catch(() => { MODULES = []; STUDENTS = []; })
   .finally(async () => {
-    if (store.get("token") && repo()) { try { const r = await gh(`/repos/${repo()}`); editing = !!(r.permissions && r.permissions.push); } catch(e){} }
+    if (store.get("token") && repo()) {
+      try {
+        const r = await gh(`/repos/${repo()}`);
+        editing = !!(r.permissions && r.permissions.push);
+      } catch(e){}
+    }
+    if (sb) {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session && data.session.user) {
+        await loadStudentSession(data.session.user);
+      }
+    }
     const hs = location.hash.slice(1); if (/^m\d+c\d+$/.test(hs)) OPEN.add(hs);
     render();
     const target = hs && document.getElementById(hs); if (target) target.scrollIntoView();
