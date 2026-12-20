@@ -108,7 +108,18 @@
             "ar": "الفصل السادس ـــ خوارزميات البحث",
             "en": "الفصل السادس ـــ خوارزميات البحث"
           },
-          "items": []
+          "items": [
+            {
+              "type": "cours",
+              "file": "files/mxwd4jcp-Chap6_Alg_Rech.pdf",
+              "date": "2026-12-20",
+              "title": {
+                "fr": "Chapitre 6 - Les Algorithmes de Recherche",
+                "ar": "Chapitre 6 - Les Algorithmes de Recherche",
+                "en": "Chapitre 6 - Les Algorithmes de Recherche"
+              }
+            }
+          ]
         }
       ]
     },
