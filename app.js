@@ -1088,6 +1088,3 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
     render();
     const target = hs && document.getElementById(hs); if (target) target.scrollIntoView();
   });
-```[cite: 3]
-
-Remember to also ensure your Supabase RLS policies on `student_tickets` allow `SELECT` and `UPDATE` for `anon, authenticated` so the teacher panel can read and resolve requests when logged in with your GitHub token.
