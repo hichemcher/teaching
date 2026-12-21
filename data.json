@@ -243,6 +243,14 @@
               }
             }
           ]
+        },
+        {
+          "title": {
+            "fr": "Sujet d'interrogatoire avec correction typique",
+            "ar": "موضوع الاستجواب مع التصحيح النموذجي",
+            "en": "Subject of questioning with typical correction"
+          },
+          "items": []
         }
       ]
     }
