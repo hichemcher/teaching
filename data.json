@@ -120,6 +120,14 @@
               }
             }
           ]
+        },
+        {
+          "title": {
+            "fr": "Test Avec Correction",
+            "ar": "اختبار مع التصحيح",
+            "en": "Test With Correction"
+          },
+          "items": []
         }
       ]
     },
