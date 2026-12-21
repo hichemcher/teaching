@@ -137,6 +137,16 @@
                 "ar": "اختبار 1",
                 "en": "Test 1"
               }
+            },
+            {
+              "type": "corr",
+              "file": "files/mxxpja31-Corr_type_ASD.pdf",
+              "date": "2026-12-21",
+              "title": {
+                "fr": "Courrigé Type Du Test 1",
+                "ar": "التصحيح النموذجب للاستجواب 1",
+                "en": "Corrected Test Type 1"
+              }
             }
           ]
         }
