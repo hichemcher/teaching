@@ -252,6 +252,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "6",
+          "test": "2",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -264,6 +274,16 @@
           "module": "Traitement Du Signal",
           "td": "6",
           "test": "1.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "10",
+          "test": "5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -286,6 +306,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "17",
+          "test": "8.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -298,6 +328,16 @@
           "module": "Traitement Du Signal",
           "td": "12.5",
           "test": "8",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "3",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -320,6 +360,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "10",
+          "test": "4.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -332,6 +382,16 @@
           "module": "Traitement Du Signal",
           "td": "15",
           "test": "8",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11",
+          "test": "5.5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -354,6 +414,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "12",
+          "test": "6.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -366,6 +436,16 @@
           "module": "Traitement Du Signal",
           "td": "9.5",
           "test": "3.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "12",
+          "test": "6",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -388,6 +468,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11.5",
+          "test": "6",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -400,6 +490,16 @@
           "module": "Traitement Du Signal",
           "td": "16",
           "test": "12",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11",
+          "test": "6",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -422,6 +522,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "3",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -434,6 +544,16 @@
           "module": "Traitement Du Signal",
           "td": "8",
           "test": "4",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "6.5",
+          "test": "1",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -456,6 +576,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "3",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -468,6 +598,16 @@
           "module": "Traitement Du Signal",
           "td": "15.25",
           "test": "9",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "3.5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -490,6 +630,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "13",
+          "test": "8",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -502,6 +652,16 @@
           "module": "Traitement Du Signal",
           "td": "16.5",
           "test": "10.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11.5",
+          "test": "6",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -524,6 +684,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11",
+          "test": "5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -536,6 +706,16 @@
           "module": "Traitement Du Signal",
           "td": "11.5",
           "test": "6.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11",
+          "test": "5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -558,6 +738,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11.5",
+          "test": "5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -570,6 +760,16 @@
           "module": "Traitement Du Signal",
           "td": "9.5",
           "test": "6",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "10",
+          "test": "4",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -592,6 +792,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "6",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -604,6 +814,16 @@
           "module": "Traitement Du Signal",
           "td": "9",
           "test": "4",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "2.5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -626,6 +846,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "10",
+          "test": "4",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -638,6 +868,16 @@
           "module": "Traitement Du Signal",
           "td": "11",
           "test": "4",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "3",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -660,6 +900,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "10",
+          "test": "4.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -672,6 +922,16 @@
           "module": "Traitement Du Signal",
           "td": "11",
           "test": "7",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "7.5",
+          "test": "2",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -694,6 +954,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "5",
+          "test": "0",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -706,6 +976,16 @@
           "module": "Traitement Du Signal",
           "td": "12",
           "test": "8",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "7.5",
+          "test": "2.5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -728,6 +1008,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "11",
+          "test": "5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -740,6 +1030,16 @@
           "module": "Traitement Du Signal",
           "td": "10.5",
           "test": "6.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "6",
+          "test": "1",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -762,6 +1062,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "12",
+          "test": "2.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -774,6 +1084,16 @@
           "module": "Traitement Du Signal",
           "td": "11.75",
           "test": "6.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "9",
+          "test": "3.5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -796,6 +1116,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "13",
+          "test": "7",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -808,6 +1138,16 @@
           "module": "Traitement Du Signal",
           "td": "12.25",
           "test": "7",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "14",
+          "test": "8",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -830,6 +1170,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "7.5",
+          "test": "2",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -842,6 +1192,16 @@
           "module": "Traitement Du Signal",
           "td": "8",
           "test": "4",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "7",
+          "test": "1.5",
           "exam": "",
           "avg": "",
           "copyFile": "",
@@ -864,6 +1224,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "8",
+          "test": "2.5",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -881,6 +1251,16 @@
           "copyFile": "",
           "status": "none",
           "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "13",
+          "test": "7",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
         }
       ]
     },
@@ -893,6 +1273,16 @@
           "module": "Traitement Du Signal",
           "td": "12.5",
           "test": "10",
+          "exam": "",
+          "avg": "",
+          "copyFile": "",
+          "status": "none",
+          "note": ""
+        },
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "5.5",
+          "test": "8",
           "exam": "",
           "avg": "",
           "copyFile": "",
