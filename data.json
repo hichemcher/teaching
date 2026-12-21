@@ -218,28 +218,5 @@
       ]
     }
   ],
-  "students": [
-    {
-      "id": "55",
-      "name": "Cheriet Hichem",
-      "group": "G1",
-      "records": [
-        {
-          "module": "ASD",
-          "td": "13",
-          "test": "12",
-          "exam": "13",
-          "avg": "12.3",
-          "note": "",
-          "copyFile": "copies/copy_55_mxw6w10c_Chap2_TS.pdf",
-          "status": "uploaded",
-          "errorStatus": "reported",
-          "errorLocation": "التمرين ال3",
-          "errorMessage": "لم تحتسب 3",
-          "errorReportedAt": "2026-12-20 18:41",
-          "teacherReply": ""
-        }
-      ]
-    }
-  ]
+  "students": []
 }
