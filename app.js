@@ -31,7 +31,7 @@ const T = {
       emailNotConfirmed:"Veuillez d'abord confirmer votre adresse e-mail via le lien envoyé dans votre boîte de réception.",
       stuNotFound:"Aucune note enregistrée pour votre matricule pour le moment.",
       stuName:"Étudiant",stuGroup:"Groupe",colMod:"Module",colTd:"TD/20",colTest:"Test/12",colExam:"Examen/20",colAvg:"Moyenne/20",colCopy:"Copie & Révision",
-      viewCopy:"Voir ma copie",reqCopy:"Demander ma copie",copyRequested:"Demande envoyée",
+      viewCopy:"Voir ma copie",reqCopy:"Demander ma copie",copyRequested:"Demande envoyée",copyClosed:"Demandes de copies fermées",
       reportErrBtn:"Signaler une erreur",errReported:"Erreur signalée",
       reqTitle:"Demander ma copie d'examen / test",
       reqMsgLabel:"Précisez votre demande (optionnel)",
@@ -57,7 +57,7 @@ const T = {
       emailNotConfirmed:"يرجى تأكيد بريدك الإلكتروني أولاً عبر الرابط المرسل إليك.",
       stuNotFound:"لا توجد نقاط مسجلة برقم تسجيلك حالياً.",
       stuName:"الطالب(ة)",stuGroup:"الفوج",colMod:"المقياس",colTd:"أ.موجهة/20",colTest:"الاستجواب/12",colExam:"الامتحان/20",colAvg:"المعدل/20",colCopy:"ورقة الإجابة والمراجعة",
-      viewCopy:"معاينة ورقتي",reqCopy:"طلب ورقتي",copyRequested:"تم إرسال طلب الورقة",
+      viewCopy:"معاينة ورقتي",reqCopy:"طلب ورقتي",copyRequested:"تم إرسال طلب الورقة",copyClosed:"تم غلق طلبات معاينة الأوراق",
       reportErrBtn:"التبليغ عن خطأ",errReported:"تم التبليغ عن الخطأ",
       reqTitle:"طلب الاطلاع على ورقة الامتحان / الفرض",
       reqMsgLabel:"تفاصيل الطلب (اختياري)",
@@ -83,7 +83,7 @@ const T = {
       emailNotConfirmed:"Please confirm your email address first using the link sent to your inbox.",
       stuNotFound:"No marks recorded for your Student ID yet.",
       stuName:"Student",stuGroup:"Group",colMod:"Module",colTd:"TD/20",colTest:"Test/12",colExam:"Exam/20",colAvg:"Average/20",colCopy:"Exam Copy & Review",
-      viewCopy:"View my copy",reqCopy:"Request my copy",copyRequested:"Copy requested",
+      viewCopy:"View my copy",reqCopy:"Request my copy",copyRequested:"Copy requested",copyClosed:"Copy requests closed",
       reportErrBtn:"Report grading error",errReported:"Error reported",
       reqTitle:"Request Exam / Test Copy",
       reqMsgLabel:"Add a note or question (optional)",
@@ -103,7 +103,7 @@ const store = {
   set:(k,v) => { try { sessionStorage.setItem(k,v); } catch(e){} },
   del:k => { try { sessionStorage.removeItem(k); } catch(e){} }
 };
-let lang = "fr", filter = "all", query = "", MODULES = [], STUDENTS = [], ANN = {}, editing = false, curM = 0, curC = 0;
+let lang = "fr", filter = "all", query = "", MODULES = [], STUDENTS = [], ANN = {}, ALLOW_COPY_REQ = true, editing = false, curM = 0, curC = 0;
 let currentStudent = null, studentTickets = [], reqTarget = null, errTarget = null;
 const OPEN = new Set();
 try { lang = localStorage.getItem("lang") || "fr"; } catch(e){}
@@ -134,7 +134,7 @@ const setStatus = m => { $("#status").textContent = m; };
 async function saveData(msg) {
   setStatus("Enregistrement…");
   try {
-    await putFile("data.json", utf8b64(JSON.stringify({ announcement: ANN, modules: MODULES, students: STUDENTS }, null, 2)), msg);
+    await putFile("data.json", utf8b64(JSON.stringify({ announcement: ANN, allowCopyRequests: ALLOW_COPY_REQ, modules: MODULES, students: STUDENTS }, null, 2)), msg);
     setStatus("Enregistré. GitHub Pages met le site à jour dans ~1 minute.");
   } catch(e) { setStatus("Échec : " + e.message); }
 }
@@ -563,6 +563,12 @@ function renderAuthenticatedStudentArea() {
 
     } else if (reqTicket && reqTicket.status === "pending") {
       wrap.append(el("span", "badge-req", "✓ " + t.copyRequested));
+    } else if (!ALLOW_COPY_REQ) {
+      const closedBtn = btn("🔒 " + t.copyClosed, "mini", () => {});
+      closedBtn.disabled = true;
+      closedBtn.style.opacity = "0.55";
+      closedBtn.style.cursor = "not-allowed";
+      wrap.append(closedBtn);
     } else {
       wrap.append(btn(t.reqCopy, "mini", () => {
         reqTarget = { stu, rec, ri };
@@ -591,6 +597,10 @@ function renderAuthenticatedStudentArea() {
 
 $("#reqCopyForm").onsubmit = async e => {
   e.preventDefault();
+  if (!ALLOW_COPY_REQ) {
+    $("#reqErr").textContent = T[lang].copyClosed;
+    return;
+  }
   if (!reqTarget || !currentStudent || !sb) return;
   const t = T[lang];
   const { stu, rec } = reqTarget;
@@ -765,6 +775,30 @@ async function renderTeacherStudents() {
   errList.innerHTML = "";
   reqList.innerHTML = "";
   list.innerHTML = "";
+
+  // Bouton de contrôle global pour activer / désactiver l'envoi des demandes de copies
+  const existingToggle = document.getElementById("copyReqToggleBar");
+  if (existingToggle) existingToggle.remove();
+  const toggleBar = el("div");
+  toggleBar.id = "copyReqToggleBar";
+  toggleBar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.65rem .9rem;margin-bottom:1rem;border-radius:8px;border:1px solid var(--border, #cbd5e1);background:var(--card, #f8fafc);";
+  const toggleTxt = el("span");
+  toggleTxt.innerHTML = ALLOW_COPY_REQ
+    ? "🟢 <strong>Demandes de copies activées</strong> <small>(les étudiants peuvent demander leurs copies)</small>"
+    : "🔴 <strong>Demandes de copies désactivées</strong> <small>(bouton fermé côté étudiant)</small>";
+  const toggleBtn = btn(
+    ALLOW_COPY_REQ ? "Désactiver les demandes" : "Activer les demandes",
+    ALLOW_COPY_REQ ? "mini danger" : "mini add-cat",
+    async () => {
+      toggleBtn.disabled = true;
+      ALLOW_COPY_REQ = !ALLOW_COPY_REQ;
+      render();
+      await renderTeacherStudents();
+      await saveData(ALLOW_COPY_REQ ? "Enable copy requests" : "Disable copy requests");
+    }
+  );
+  toggleBar.append(toggleTxt, toggleBtn);
+  errList.parentNode.insertBefore(toggleBar, errList);
 
   let tickets = [];
   if (sb) {
@@ -1097,6 +1131,7 @@ $("#docForm").onsubmit = async e => {
 fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
   MODULES = (d.modules || []).map(m => ({ ...m, chapters: m.chapters || [] }));
   ANN = d.announcement || {};
+  ALLOW_COPY_REQ = d.allowCopyRequests !== false;
   STUDENTS = d.students || [];
 }).catch(() => { MODULES = []; STUDENTS = []; })
   .finally(async () => {
