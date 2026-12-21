@@ -250,7 +250,18 @@
             "ar": "موضوع الاستجواب مع التصحيح النموذجي",
             "en": "Subject of questioning with typical correction"
           },
-          "items": []
+          "items": [
+            {
+              "type": "test",
+              "file": "files/mxxpn1st-test_TS1.pdf",
+              "date": "2026-12-21",
+              "title": {
+                "fr": "Essai 1",
+                "ar": "الاستجواب 1",
+                "en": "Test 1"
+              }
+            }
+          ]
         }
       ]
     }
