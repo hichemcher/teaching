@@ -540,8 +540,16 @@ function renderAuthenticatedStudentArea() {
       a.href = rec.copyFile; a.target = "_blank"; a.rel = "noopener";
       wrap.append(a);
 
-      if (errTicket && errTicket.status === "pending") {
-        wrap.append(el("span", "badge-req", "⏳ " + t.errReported));
+      if (errTicket) {
+        if (errTicket.status === "resolved" || errTicket.teacher_reply) {
+          const doneBtn = btn("✓ " + t.errReported, "mini", () => {});
+          doneBtn.disabled = true;
+          doneBtn.style.opacity = "0.6";
+          doneBtn.style.cursor = "not-allowed";
+          wrap.append(doneBtn);
+        } else {
+          wrap.append(el("span", "badge-req", "⏳ " + t.errReported));
+        }
       } else {
         wrap.append(btn(t.reportErrBtn, "mini danger", () => {
           errTarget = { stu, rec, ri };
@@ -552,6 +560,7 @@ function renderAuthenticatedStudentArea() {
           $("#errReportDlg").showModal();
         }));
       }
+
     } else if (reqTicket && reqTicket.status === "pending") {
       wrap.append(el("span", "badge-req", "✓ " + t.copyRequested));
     } else {
