@@ -113,7 +113,7 @@ let theme = "light";
 try { theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch(e){}
 applyTheme(theme);
 
-/* ===== 3. GitHub API & Automatic Translation ===== */
+/* ===== 3. GitHub API & Academic Auto-Translation ===== */
 const repo = () => store.get("repo") || CONFIG.repo;
 async function gh(path, opts = {}) {
   const r = await fetch("https://api.github.com" + path, { ...opts, headers: {
@@ -139,26 +139,103 @@ async function saveData(msg) {
   } catch(e) { setStatus("Échec : " + e.message); }
 }
 
-async function translateOne(text, targetLang) {
+const ACAD_DICT = [
+  { fr: "Algorithmique et structures de données", ar: "الخوارزميات وهياكل البيانات", en: "Algorithms and Data Structures" },
+  { fr: "Traitement du signal", ar: "معالجة الإشارة", en: "Signal Processing" },
+  { fr: "Architecture des ordinateurs", ar: "بنية الحاسوب", en: "Computer Architecture" },
+  { fr: "Systèmes d'exploitation", ar: "أنظمة التشغيل", en: "Operating Systems" },
+  { fr: "Bases de données", ar: "قواعد البيانات", en: "Databases" },
+  { fr: "Réseaux informatiques", ar: "شبكات الحاسوب", en: "Computer Networks" },
+  { fr: "Programmation orientée objet", ar: "البرمجة كائنية التوجه", en: "Object-Oriented Programming" },
+  { fr: "Génie logiciel", ar: "هندسة البرمجيات", en: "Software Engineering" },
+  { fr: "Intelligence artificielle", ar: "الذكاء الاصطناعي", en: "Artificial Intelligence" },
+  { fr: "Analyse mathématique", ar: "التحليل الرياضي", en: "Mathematical Analysis" },
+  { fr: "Algèbre linéaire", ar: "الجبر الخطي", en: "Linear Algebra" },
+  { fr: "Probabilités et statistiques", ar: "الاحتمالات والإحصاء", en: "Probability and Statistics" },
+  { fr: "Les pointeurs", ar: "المؤشرات", en: "Pointers" },
+  { fr: "Les listes chaînées", ar: "القوائم المترابطة", en: "Linked Lists" },
+  { fr: "Les piles et les files", ar: "المكدسات والأرتال", en: "Stacks and Queues" },
+  { fr: "Les arbres binaires", ar: "الأشجار الثنائية", en: "Binary Trees" },
+  { fr: "La récursivité", ar: "الاستدعاء الذاتي (التكرارية)", en: "Recursion" },
+  { fr: "Les tableaux et matrices", ar: "المصفوفات والجداول", en: "Arrays and Matrices" },
+  { fr: "Les enregistrements et fichiers", ar: "التسجيلات والملفات", en: "Records and Files" },
+  { fr: "Complexité algorithmique", ar: "تعقيد الخوارزميات", en: "Algorithmic Complexity" },
+  { fr: "Transformée de Fourier", ar: "تحويل فورييه", en: "Fourier Transform" },
+  { fr: "Échantillonnage et quantification", ar: "أخذ العينات والتكميم", en: "Sampling and Quantization" },
+  { fr: "Filtrage numérique", ar: "الترشيح الرقمي", en: "Digital Filtering" },
+  { fr: "Corrigé type", ar: "التصحيح النموذجي", en: "Model Solution" },
+  { fr: "Examen de rattrapage", ar: "امتحان استدراكي", en: "Make-up Exam" },
+  { fr: "Examen final", ar: "الامتحان النهائي", en: "Final Exam" },
+  { fr: "Interrogation écrite", ar: "استجواب كتابي", en: "Written Quiz" },
+  { fr: "Série d'exercices", ar: "سلسلة تمارين", en: "Exercise Sheet" }
+];
+
+function detectLang(text) {
+  if (/[\u0600-\u06FF]/.test(text)) return "ar";
+  if (/\b(the|and|of|for|with|chapter|lecture|exam|lab|tutorial|pointers|trees|arrays|signal)\b/i.test(text)) return "en";
+  return "fr";
+}
+
+function applyAcademicGlossary(text, srcLang, targetLang) {
+  let out = text;
+  for (const entry of ACAD_DICT) {
+    const srcVal = entry[srcLang];
+    const tgtVal = entry[targetLang];
+    if (!srcVal || !tgtVal) continue;
+    const escaped = srcVal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const rx = new RegExp(escaped, "gi");
+    if (rx.test(out)) out = out.replace(rx, tgtVal);
+  }
+  out = out
+    .replace(/\bChapitre\s*(\d+)/gi, targetLang === "ar" ? "الفصل $1" : "Chapter $1")
+    .replace(/الفصل\s*(\d+)/g, targetLang === "fr" ? "Chapitre $1" : "Chapter $1")
+    .replace(/\bChapter\s*(\d+)/gi, targetLang === "ar" ? "الفصل $1" : "Chapitre $1")
+    .replace(/\bSérie\s*TD\s*(\d+)/gi, targetLang === "ar" ? "سلسلة الأعمال الموجهة $1" : "TD Sheet $1")
+    .replace(/\bFiche\s*TP\s*(\d+)/gi, targetLang === "ar" ? "بطاقة الأعمال التطبيقية $1" : "Lab Sheet $1");
+  return out;
+}
+
+async function translateOne(text, srcLang, targetLang) {
   const clean = (text || "").trim();
   if (!clean) return "";
+  if (srcLang === targetLang) return clean;
+
+  const exact = ACAD_DICT.find(e => e[srcLang] && e[srcLang].toLowerCase() === clean.toLowerCase());
+  if (exact && exact[targetLang]) return exact[targetLang];
+
+  const pre = applyAcademicGlossary(clean, srcLang, targetLang);
+
+  // 1) Try MyMemory API (reliable CORS support on GitHub Pages)
   try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(clean)}`;
-    const res = await fetch(url);
+    const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${srcLang}|${targetLang}`;
+    const res = await fetch(mmUrl);
     const data = await res.json();
-    return (data && data[0]) ? data[0].map(part => part[0]).join("") : clean;
-  } catch (e) {
-    return clean;
-  }
+    const tr = data && data.responseData && data.responseData.translatedText;
+    if (tr && !/MYMEMORY WARNING/i.test(tr) && tr.toLowerCase() !== clean.toLowerCase()) {
+      return applyAcademicGlossary(tr, srcLang, targetLang);
+    }
+  } catch (e) {}
+
+  // 2) Fallback: Google GTX endpoint
+  try {
+    const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${srcLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(clean)}`;
+    const res = await fetch(gUrl);
+    const data = await res.json();
+    const tr = (data && data[0]) ? data[0].map(p => p[0]).join("") : "";
+    if (tr) return applyAcademicGlossary(tr, srcLang, targetLang);
+  } catch (e) {}
+
+  return pre;
 }
 
 async function autoTranslate3(text) {
   const clean = (text || "").trim();
   if (!clean) return { fr: "", ar: "", en: "" };
+  const src = detectLang(clean);
   const [fr, ar, en] = await Promise.all([
-    translateOne(clean, "fr"),
-    translateOne(clean, "ar"),
-    translateOne(clean, "en")
+    translateOne(clean, src, "fr"),
+    translateOne(clean, src, "ar"),
+    translateOne(clean, src, "en")
   ]);
   return { fr: fr || clean, ar: ar || clean, en: en || clean };
 }
@@ -309,6 +386,14 @@ function render() {
       const acts = el("div", "acts");
       acts.append(
         btn("+ Ajouter un chapitre", "mini add-cat", () => openChap(mi)),
+        btn("🌐 FR/AR/EN", "mini", async () => {
+          const fr = prompt("Titre du module (Français) :", m.title.fr || ""); if (fr == null) return;
+          const ar = prompt("عنوان المقياس (العربية) :", m.title.ar || fr); if (ar == null) return;
+          const en = prompt("Module title (English) :", m.title.en || fr); if (en == null) return;
+          m.title = { fr: fr.trim(), ar: ar.trim(), en: en.trim() };
+          render();
+          await saveData("Edit module translations");
+        }),
         btn("Supprimer le module", "mini danger", async () => { if (confirm("Supprimer ce module ?")) { MODULES.splice(mi, 1); render(); await saveData("Remove module"); } }));
       head.append(acts);
     }
@@ -368,6 +453,14 @@ function render() {
           ch.title = await autoTranslate3(newName);
           render();
           await saveData("Rename chapter");
+        }),
+        btn("🌐 FR/AR/EN", "mini", async () => {
+          const fr = prompt("Chapitre (Français) :", ch.title.fr || ""); if (fr == null) return;
+          const ar = prompt("الفصل (العربية) :", ch.title.ar || fr); if (ar == null) return;
+          const en = prompt("Chapter (English) :", ch.title.en || fr); if (en == null) return;
+          ch.title = { fr: fr.trim(), ar: ar.trim(), en: en.trim() };
+          render();
+          await saveData("Edit chapter translations");
         }),
         btn("Supprimer le chapitre", "mini danger", async () => { if (confirm("Supprimer ce chapitre et ses documents ?")) { m.chapters.splice(ci, 1); render(); await saveData("Remove chapter"); } }));
       body.append(foot);
@@ -545,7 +638,7 @@ $("#errReportForm").onsubmit = async e => {
   renderAuthenticatedStudentArea();
 };
 
-/* ===== 7. Teacher Excel Upload & Student Grades Management ===== */
+/* ===== 7. Teacher Excel Upload, Ticket Inbox & Student Grades Management ===== */
 function normalizeId(val) {
   if (val == null) return "";
   if (typeof val === "number") return Math.round(val).toString();
@@ -648,7 +741,7 @@ $("#xlsImportForm").onsubmit = async e => {
 
     $("#xlsFile").value = "";
     $("#xlsErr").textContent = `✓ ${imported.length} étudiants importés pour "${mod}". Enregistrement sur GitHub…`;
-    renderTeacherStudents();
+    await renderTeacherStudents();
     await saveData(`Import ${imported.length} student grades from Excel (${mod})`);
     $("#xlsErr").textContent = `✓ ${imported.length} étudiants importés et publiés !`;
   } catch (err) {
@@ -656,7 +749,7 @@ $("#xlsImportForm").onsubmit = async e => {
   }
 };
 
-function renderTeacherStudents() {
+async function renderTeacherStudents() {
   const errList = $("#teacherErrorsList");
   const reqList = $("#teacherRequestsList");
   const list = $("#teacherStudentsList");
@@ -664,10 +757,89 @@ function renderTeacherStudents() {
   reqList.innerHTML = "";
   list.innerHTML = "";
 
-  if ($("#errCount")) $("#errCount").textContent = 0;
-  errList.append(el("p", "empty", "Consultez et répondez aux signalements directement dans votre tableau Supabase (student_tickets) ou ci-dessous via le matricule."));
-  if ($("#reqCount")) $("#reqCount").textContent = 0;
-  reqList.append(el("p", "empty", "Consultez les demandes dans votre tableau Supabase (student_tickets) et joignez la copie scannée ci-dessous."));
+  let tickets = [];
+  if (sb) {
+    const { data, error } = await sb
+      .from("student_tickets")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) {
+      reqList.append(el("p", "empty", "Erreur Supabase : " + error.message));
+    } else if (data) {
+      tickets = data;
+    }
+  }
+
+  const errors = tickets.filter(t => t.ticket_type === "error_report" && t.status !== "resolved");
+  const requests = tickets.filter(t => t.ticket_type === "copy_request" && t.status !== "resolved");
+
+  if ($("#errCount")) $("#errCount").textContent = errors.length;
+  if (!errors.length) {
+    errList.append(el("p", "empty", "Aucun signalement d'erreur en attente."));
+  } else {
+    errors.forEach(tk => {
+      const row = el("div", "stu-admin-row");
+      const info = el("div");
+      info.innerHTML = `<strong>${tk.matricule}</strong> — ${tk.full_name || ""} (${tk.annee || ""}) | <em>${tk.module}</em>` +
+        `<br><small>Lieu : ${tk.error_location || "-"} | Message : ${tk.message || "-"}</small>`;
+      const acts = el("div", "acts");
+      acts.append(
+        btn("Répondre / Traiter", "mini", async () => {
+          const reply = prompt("Réponse de l'enseignant à l'étudiant :", tk.teacher_reply || "");
+          if (reply == null) return;
+          if (sb) {
+            await sb.from("student_tickets").update({
+              teacher_reply: reply.trim(),
+              status: "resolved"
+            }).eq("id", tk.id);
+          }
+          await renderTeacherStudents();
+        })
+      );
+      row.append(info, acts);
+      errList.append(row);
+    });
+  }
+
+  if ($("#reqCount")) $("#reqCount").textContent = requests.length;
+  if (!requests.length) {
+    reqList.append(el("p", "empty", "Aucune demande de copie en attente."));
+  } else {
+    requests.forEach(tk => {
+      const row = el("div", "stu-admin-row");
+      const info = el("div");
+      info.innerHTML = `<strong>${tk.matricule}</strong> — ${tk.full_name || ""} (${tk.annee || ""}) | <em>${tk.module}</em>` +
+        (tk.message ? `<br><small>Note : ${tk.message}</small>` : "");
+      const acts = el("div", "acts");
+      acts.append(
+        btn("Joindre la copie", "mini add-cat", () => {
+          const stu = STUDENTS.find(s => String(s.id).trim().toLowerCase() === String(tk.matricule).trim().toLowerCase());
+          $("#gId").value = tk.matricule;
+          $("#gName").value = (stu && stu.name) || tk.full_name || "";
+          $("#gGroup").value = (stu && stu.group) || "";
+          $("#gMod").value = tk.module;
+          if (stu) {
+            const rec = (stu.records || []).find(r => r.module.toLowerCase() === tk.module.toLowerCase());
+            if (rec) {
+              $("#gTd").value = rec.td || "";
+              $("#gTest").value = rec.test || "";
+              $("#gExam").value = rec.exam || "";
+              $("#gAvg").value = rec.avg || "";
+            }
+          }
+          $("#gId").scrollIntoView({ behavior: "smooth" });
+        }),
+        btn("Marquer traité", "mini", async () => {
+          if (sb) {
+            await sb.from("student_tickets").update({ status: "resolved" }).eq("id", tk.id);
+          }
+          await renderTeacherStudents();
+        })
+      );
+      row.append(info, acts);
+      reqList.append(row);
+    });
+  }
 
   if ($("#stuCount")) $("#stuCount").textContent = STUDENTS.length;
   if (!STUDENTS.length) { list.append(el("p", "empty", "Aucun étudiant enregistré.")); return; }
@@ -689,7 +861,7 @@ function renderTeacherStudents() {
           if (!confirm("Supprimer cette ligne ?")) return;
           s.records.splice(ri, 1);
           if (!s.records.length) STUDENTS.splice(si, 1);
-          renderTeacherStudents();
+          await renderTeacherStudents();
           render();
           await saveData("Remove student grade");
         })
@@ -700,14 +872,14 @@ function renderTeacherStudents() {
   });
 }
 
-$("#manageGrades").onclick = () => {
+$("#manageGrades").onclick = async () => {
   $("#gradeForm").reset();
   $("#gradeErr").textContent = "";
   $("#xlsErr").textContent = "";
   if (MODULES.length && !$("#xlsMod").value) $("#xlsMod").value = MODULES[0].title.fr || "";
   if (MODULES.length && !$("#gMod").value) $("#gMod").value = MODULES[0].title.fr || "";
-  renderTeacherStudents();
   $("#gradeDlg").showModal();
+  await renderTeacherStudents();
 };
 
 $("#gradeForm").onsubmit = async e => {
@@ -751,11 +923,18 @@ $("#gradeForm").onsubmit = async e => {
     if (copyPath) {
       rec.copyFile = copyPath;
       rec.status = "uploaded";
+      if (sb) {
+        await sb.from("student_tickets")
+          .update({ status: "resolved", teacher_reply: replyVal || "Copie scannée disponible." })
+          .eq("matricule", id)
+          .eq("module", mod)
+          .eq("ticket_type", "copy_request");
+      }
     }
 
     $("#gradeForm").reset();
     $("#gradeErr").textContent = "";
-    renderTeacherStudents();
+    await renderTeacherStudents();
     render();
     await saveData(`Update grades & reply for ${id}`);
   } catch (err) {
@@ -845,6 +1024,19 @@ function openDoc(mi, ci, preselectedType = "cours") {
   $("#docChapTarget").textContent = `Destination : ${modName} → ${chapName}`;
   $("#docDlg").showModal();
 }
+
+$("#dFr").addEventListener("blur", async () => {
+  const raw = $("#dFr").value.trim();
+  if (!raw) return;
+  if ($("#dAr").value.trim() && $("#dEn").value.trim()) return;
+  $("#docErr").textContent = "Traduction automatique…";
+  const tr = await autoTranslate3(raw);
+  $("#dFr").value = tr.fr;
+  if (!$("#dAr").value.trim()) $("#dAr").value = tr.ar;
+  if (!$("#dEn").value.trim()) $("#dEn").value = tr.en;
+  $("#docErr").textContent = "";
+});
+
 $("#docForm").onsubmit = async e => {
   e.preventDefault();
   const f = $("#dFile").files[0], url = $("#dUrl").value.trim(), rawTitle = $("#dFr").value.trim();
@@ -896,3 +1088,6 @@ fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
     render();
     const target = hs && document.getElementById(hs); if (target) target.scrollIntoView();
   });
+```[cite: 3]
+
+Remember to also ensure your Supabase RLS policies on `student_tickets` allow `SELECT` and `UPDATE` for `anon, authenticated` so the teacher panel can read and resolve requests when logged in with your GitHub token.
