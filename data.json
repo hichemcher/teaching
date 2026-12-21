@@ -4,6 +4,7 @@
     "ar": "تم نشر علامات المقاييس على المنصة يرجى التسجيل و الدخول بحساباتكم",
     "en": "The grades for the assessments have been posted on the platform. Please register and log in to your accounts."
   },
+  "allowCopyRequests": false,
   "modules": [
     {
       "title": {
