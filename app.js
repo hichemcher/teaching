@@ -784,18 +784,37 @@ async function renderTeacherStudents() {
         `<br><small>Lieu : ${tk.error_location || "-"} | Message : ${tk.message || "-"}</small>`;
       const acts = el("div", "acts");
       acts.append(
-        btn("Répondre / Traiter", "mini", async () => {
-          const reply = prompt("Réponse de l'enseignant à l'étudiant :", tk.teacher_reply || "");
-          if (reply == null) return;
-          if (sb) {
-            await sb.from("student_tickets").update({
-              teacher_reply: reply.trim(),
+        btn("Répondre / Traiter", "mini", () => {
+          if (row.querySelector(".inline-reply-box")) return;
+          const box = el("div", "inline-reply-box");
+          box.style.cssText = "display:flex;gap:.4rem;margin-top:.5rem;width:100%;flex-wrap:wrap;";
+          const inp = el("input");
+          inp.type = "text";
+          inp.placeholder = "Écrivez votre réponse à l'étudiant…";
+          inp.value = tk.teacher_reply || "";
+          inp.style.cssText = "flex:1;min-width:200px;padding:.35rem .5rem;border:1px solid #ccc;border-radius:6px;";
+          const sendBtn = btn("Envoyer", "mini add-cat", async () => {
+            if (!sb) return;
+            sendBtn.disabled = true;
+            sendBtn.textContent = "…";
+            const { error } = await sb.from("student_tickets").update({
+              teacher_reply: inp.value.trim(),
               status: "resolved"
             }).eq("id", tk.id);
-          }
-          await renderTeacherStudents();
+            if (error) {
+              alert("Erreur Supabase : " + error.message);
+              sendBtn.disabled = false;
+              sendBtn.textContent = "Envoyer";
+              return;
+            }
+            await renderTeacherStudents();
+          });
+          box.append(inp, sendBtn);
+          row.append(box);
+          inp.focus();
         })
       );
+
       row.append(info, acts);
       errList.append(row);
     });
