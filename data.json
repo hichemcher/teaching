@@ -123,9 +123,9 @@
         },
         {
           "title": {
-            "fr": "Test Avec Correction",
-            "ar": "اختبار مع التصحيح",
-            "en": "Test With Correction"
+            "fr": "Sujet de test avec échantillon de patch",
+            "ar": "موضوع الاختبار مع التصحيح النموذجي",
+            "en": "Test subject with sample patch"
           },
           "items": []
         }
