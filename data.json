@@ -1330,6 +1330,21 @@
           "note": ""
         }
       ]
+    },
+    {
+      "id": "350001",
+      "name": "Cheriet Hi",
+      "group": "",
+      "records": [
+        {
+          "module": "Algorithmique et structures de données",
+          "td": "10",
+          "test": "9",
+          "exam": "0",
+          "avg": "0",
+          "note": ""
+        }
+      ]
     }
   ]
 }
