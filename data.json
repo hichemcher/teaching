@@ -1342,7 +1342,9 @@
           "test": "9",
           "exam": "0",
           "avg": "0",
-          "note": ""
+          "note": "",
+          "copyFile": "copies/copy_350001_mxylfyqu_Corr_type_ASD.pdf",
+          "status": "uploaded"
         }
       ]
     }
