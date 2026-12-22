@@ -261,6 +261,16 @@
                 "ar": "الاستجواب 1",
                 "en": "Test 1"
               }
+            },
+            {
+              "type": "corr",
+              "file": "files/mxyj8m24-Courrige_type_test_TS.pdf",
+              "date": "2026-12-22",
+              "title": {
+                "fr": "Courrigé Type Du Test 1",
+                "ar": "التصحيح النموذجي للاستجواب 1",
+                "en": "Answers  for Test 1"
+              }
             }
           ]
         }
