@@ -1257,13 +1257,14 @@
       "records": [
         {
           "module": "Traitement Du Signal",
-          "td": "11",
-          "test": "6.5",
+          "td": "11.5",
+          "test": "7",
           "exam": "",
           "avg": "",
           "copyFile": "copies/copy_38309113_mxyx6019__.pdf",
           "status": "uploaded",
-          "note": ""
+          "note": "تم اضافة 0.5",
+          "teacherReply": "تم اضافة 0.5"
         },
         {
           "module": "Algorithmique et structures de données",
