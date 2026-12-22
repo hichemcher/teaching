@@ -4,7 +4,7 @@
     "ar": "سيتم فتح طلبات معاينة الأوراق على الساعة 12:00",
     "en": "Requests for paper review will open at 12:00 PM."
   },
-  "allowCopyRequests": false,
+  "allowCopyRequests": true,
   "modules": [
     {
       "title": {
