@@ -1,8 +1,8 @@
 {
   "announcement": {
-    "fr": "Les demandes de consultation des copies seront ouvertes à 12 h 00.",
-    "ar": "سيتم فتح طلبات معاينة الأوراق على الساعة 12:00",
-    "en": "Requests for paper review will open at 12:00 PM."
+    "fr": "Les demandes de consultation des documents sont ouvertes",
+    "ar": "طلبات معاينة الأوراق مفتوحة",
+    "en": "Requests for document review are open."
   },
   "allowCopyRequests": true,
   "modules": [
