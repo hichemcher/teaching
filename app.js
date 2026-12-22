@@ -116,17 +116,45 @@ applyTheme(theme);
 /* ===== 3. GitHub API & Academic Auto-Translation ===== */
 const repo = () => store.get("repo") || CONFIG.repo;
 async function gh(path, opts = {}) {
-  const r = await fetch("https://api.github.com" + path, { ...opts, headers: {
-    Authorization: "Bearer " + store.get("token"), Accept: "application/vnd.github+json", "Content-Type": "application/json" }});
+  const r = await fetch("https://api.github.com" + path, {
+    cache: "no-store",
+    ...opts,
+    headers: {
+      Authorization: "Bearer " + store.get("token"),
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    }
+  });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.message || ("Erreur " + r.status));
+  if (!r.ok) {
+    const err = new Error(j.message || ("Erreur " + r.status));
+    err.status = r.status;
+    throw err;
+  }
   return j;
 }
-async function putFile(path, b64, message) {
-  let sha; try { sha = (await gh(`/repos/${repo()}/contents/${path}?ref=${CONFIG.branch}`)).sha; } catch(e){}
-  return gh(`/repos/${repo()}/contents/${path}`, { method:"PUT",
-    body: JSON.stringify({ message, content: b64, branch: CONFIG.branch, ...(sha ? { sha } : {}) }) });
+
+async function putFile(path, b64, message, retries = 2) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    let sha;
+    try {
+      sha = (await gh(`/repos/${repo()}/contents/${path}?ref=${CONFIG.branch}&_=${Date.now()}`)).sha;
+    } catch (e) {}
+    try {
+      return await gh(`/repos/${repo()}/contents/${path}`, {
+        method: "PUT",
+        body: JSON.stringify({ message, content: b64, branch: CONFIG.branch, ...(sha ? { sha } : {}) })
+      });
+    } catch (err) {
+      if ((err.status === 409 || /does not match/i.test(err.message)) && attempt < retries) {
+        await new Promise(res => setTimeout(res, 600));
+        continue;
+      }
+      throw err;
+    }
+  }
 }
+
 const utf8b64 = s => btoa(unescape(encodeURIComponent(s)));
 const fileB64 = f => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = ko; r.readAsDataURL(f); });
 const safeName = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w.\-]+/g,"_");
