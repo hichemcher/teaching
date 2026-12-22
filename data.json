@@ -4,7 +4,7 @@
     "ar": "طلبات معاينة الأوراق مفتوحة",
     "en": "Requests for document review are open."
   },
-  "allowCopyRequests": true,
+  "allowCopyRequests": false,
   "modules": [
     {
       "title": {
