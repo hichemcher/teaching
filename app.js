@@ -850,10 +850,46 @@ async function renderTeacherStudents() {
   } else {
     errors.forEach(tk => {
       const row = el("div", "stu-admin-row");
+      const stu = STUDENTS.find(s => String(s.id).trim().toLowerCase() === String(tk.matricule).trim().toLowerCase());
+      const rec = stu && (stu.records || []).find(r => r.module.toLowerCase() === tk.module.toLowerCase());
+
       const info = el("div");
       info.innerHTML = `<strong>${tk.matricule}</strong> — ${tk.full_name || ""} (${tk.annee || ""}) | <em>${tk.module}</em>` +
+        (rec ? ` <small>(TD=${rec.td||"-"}, Test=${rec.test||"-"}, Exam=${rec.exam||"-"}, Moy=${rec.avg||"-"})</small>` : "") +
         `<br><small>Lieu : ${tk.error_location || "-"} | Message : ${tk.message || "-"}</small>`;
+
       const acts = el("div", "acts");
+
+      if (rec && rec.copyFile) {
+        acts.append(
+          btn("📄 Voir la copie", "mini add-cat", () => {
+            if (/\.pdf$/i.test(rec.copyFile)) {
+              $("#pvFrame").src = rec.copyFile;
+              $("#pvDlg").showModal();
+            } else {
+              window.open(rec.copyFile, "_blank", "noopener");
+            }
+          })
+        );
+      }
+
+      if (stu && rec) {
+        acts.append(
+          btn("✏️ Modifier note", "mini", () => {
+            $("#gId").value = stu.id;
+            $("#gName").value = stu.name;
+            $("#gGroup").value = stu.group || "";
+            $("#gMod").value = rec.module;
+            $("#gTd").value = rec.td || "";
+            $("#gTest").value = rec.test || "";
+            $("#gExam").value = rec.exam || "";
+            $("#gAvg").value = rec.avg || "";
+            $("#gNote").value = rec.teacherReply || rec.note || "";
+            $("#gId").scrollIntoView({ behavior: "smooth" });
+          })
+        );
+      }
+
       acts.append(
         btn("Répondre / Traiter", "mini", () => {
           if (row.querySelector(".inline-reply-box")) return;
